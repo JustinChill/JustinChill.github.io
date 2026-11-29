@@ -104,6 +104,11 @@ cover `loading` hints; `--check` exits 1 if the order is stale).
 - `loading="lazy" decoding="async"` on **below-the-fold** images only, never
   on the cover or anything in the first viewport.
 - Add `width`/`height` when known. Local `src` paths must exist.
+- Local paths must match the file name's letter case exactly. GitHub Pages is
+  case-sensitive but macOS is not, so `Intel_logo.svg` for `intel_logo.svg`
+  works locally and breaks live. The audit checks this for `<img>`,
+  `<script>`, `<link>`, CSS `url()` (page and `style.css`) and
+  `imgs/`, `data/`, `fonts/`, `js/` paths quoted in inline scripts.
 
 ## Sitemap and robots
 

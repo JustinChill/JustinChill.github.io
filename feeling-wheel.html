@@ -17,7 +17,7 @@
   </script>
 
   <title>The Feeling Wheel | Justin Chill</title>
-  <meta name="description" content="An interactive sunburst visualization of Gloria Willcox's Feeling Wheel, helping individuals identify, verbalize, and navigate emotions across primary, secondary, and tertiary categories.">
+  <meta name="description" content="Gloria Willcox’s Feeling Wheel, drawn with D3: six core feelings in the middle, each fanning out into more exact words, with a list of all 78.">
   <meta name="author" content="Justin Chill">
   <meta name="robots" content="all">
 
@@ -26,8 +26,8 @@
   <meta content="JustinChill" property="og:site_name">
   <meta content="article" property="og:type">
   <meta content="https://justinchill.com/feeling-wheel.html" property="og:url">
-  <meta content="The Feeling Wheel | Justin Chill" property="og:title">
-  <meta content="An interactive sunburst visualization of Gloria Willcox's Feeling Wheel, helping individuals identify, verbalize, and navigate emotions across primary, secondary, and tertiary categories." property="og:description">
+  <meta content="The Feeling Wheel" property="og:title">
+  <meta content="Gloria Willcox’s Feeling Wheel, drawn with D3: six core feelings in the middle, each fanning out into more exact words, with a list of all 78." property="og:description">
   <meta content="https://justinchill.com/blog.html" property="og:see_also">
   <meta property="og:locality" content="New York">
   <meta property="og:region" content="NY">
@@ -38,12 +38,12 @@
   		property="og:image:alt">
 
   <meta name="datePublished" content="2025-06-16">
-  <meta name="dateModified" content="2025-08-06">
+  <meta name="dateModified" content="2026-11-28">
 
   <!-- Twitter tags -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="The Feeling Wheel | Justin Chill">
-  <meta name="twitter:description" content="An interactive sunburst visualization of Gloria Willcox's Feeling Wheel, helping individuals identify, verbalize, and navigate emotions across primary, secondary, and tertiary categories.">
+  <meta name="twitter:title" content="The Feeling Wheel">
+  <meta name="twitter:description" content="Gloria Willcox’s Feeling Wheel, drawn with D3: six core feelings in the middle, each fanning out into more exact words, with a list of all 78.">
   <meta content="https://justinchill.com/imgs/cover/feelwheel_cover.webp" property="twitter:image">
 
   <link rel="canonical" href="https://justinchill.com/feeling-wheel.html">
@@ -56,53 +56,91 @@
   <meta name="theme-color" content="#4C63B6">
   <meta name="color-scheme" content="light dark">
 
-  <style type="text/css">
-		#wheel {
-			font: 500 12.5px/1 var(--font-ui, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
-			margin: 1.5rem auto;
-			max-width: 800px;
-			user-select: none;
-		}
+  <style>
+    /* The wheel, its tag and its title share one 760px column */
+    #wheel,
+    .wheel-width {
+      max-width: 760px;
+    }
 
-		#wheel svg {
-			display: block;
-			max-width: 100%;
-			height: auto;
-			transform-origin: center center;
-			animation: wheel-enter 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-			will-change: transform, opacity;
-		}
+    #wheel .plot svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+    }
 
-		#wheel path {
-			transition: fill-opacity 0.25s ease, filter 0.25s ease;
-			cursor: pointer;
-		}
+    @media (prefers-reduced-motion: no-preference) {
+      #wheel .plot svg {
+        animation: wheel-enter .85s cubic-bezier(.16, 1, .3, 1) both;
+      }
+    }
 
-		#wheel path:hover {
-			fill-opacity: 1 !important;
-			filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.25));
-		}
+    @keyframes wheel-enter {
+      from {
+        opacity: 0;
+        transform: scale(.94) rotate(-6deg);
+      }
+    }
 
-		@keyframes wheel-enter {
-			from {
-				opacity: 0;
-				transform: scale(0.9) rotate(-8deg);
-			}
-			to {
-				opacity: 1;
-				transform: scale(1) rotate(0deg);
-			}
-		}
+    #wheel path.segment {
+      transition: fill-opacity .2s ease;
+    }
 
-		@media (prefers-reduced-motion: reduce) {
-			#wheel svg {
-				animation: none;
-			}
-			#wheel path {
-				transition: none;
-			}
-		}
-	</style>
+    #wheel path.segment:hover {
+      fill-opacity: 1;
+    }
+
+    /* The colors stay pastel in both themes, so the words stay dark */
+    #wheel svg text,
+    html[data-theme="dark"] #wheel svg text {
+      fill: #1f1f1f !important;
+      font-family: var(--font-main);
+    }
+
+    /* Every feeling, as a list under the wheel */
+    .feelings {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem 1.5rem;
+      margin: 1rem 0 1.5rem;
+    }
+
+    article .feelings>div {
+      grid-column: auto;
+      padding-left: .75rem;
+      border-left: 4px solid var(--c);
+    }
+
+    article .feelings h3 {
+      margin: 0 0 .25rem;
+      font-size: 1.0625rem;
+      font-weight: 600;
+    }
+
+    article .feelings ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    article .feelings li {
+      margin: 0;
+      font-size: .9375rem;
+      line-height: 1.5;
+    }
+
+    .feelings li span {
+      color: var(--muted-color);
+      font-size: inherit;
+    }
+
+    @media (max-width: 760px) {
+      .feelings {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+  </style>
 
   <script type="application/ld+json">
 {
@@ -110,9 +148,9 @@
   "@type": "BlogPosting",
   "headline": "The Feeling Wheel",
   "alternativeHeadline": "Tell me how that feels",
-  "description": "An interactive sunburst visualization of Gloria Willcox's Feeling Wheel, helping individuals identify, verbalize, and navigate emotions across primary, secondary, and tertiary categories.",
+  "description": "Gloria Willcox’s Feeling Wheel, drawn with D3: six core feelings in the middle, each fanning out into more exact words, with a list of all 78.",
   "datePublished": "2025-06-16",
-  "dateModified": "2025-08-06",
+  "dateModified": "2026-11-28",
   "inLanguage": "en-US",
   "articleSection": "Psychology",
   "keywords": [
@@ -148,13 +186,18 @@
     {
       "@type": "Person",
       "name": "Tiffany France",
-      "url": "https://observablehq.com/@tiffylou/feeling-wheel"
+      "url": "https://observablehq.com/@tiffanyfrance/feeling-wheel"
+    },
+    {
+      "@type": "Person",
+      "name": "Mike Bostock",
+      "url": "https://observablehq.com/@mbostock/emotion-wheel"
     }
   ],
   "citation": [
     {
       "@type": "ScholarlyArticle",
-      "name": "The Feeling Wheel: A Tool for Expanding Awareness of Feelings and Increasing Spontaneity and Intimacy",
+      "name": "The Feeling Wheel",
       "headline": "The Feeling Wheel",
       "author": {
         "@type": "Person",
@@ -175,7 +218,7 @@
         "@type": "Person",
         "name": "Tiffany France"
       },
-      "url": "https://observablehq.com/@tiffylou/feeling-wheel",
+      "url": "https://observablehq.com/@tiffanyfrance/feeling-wheel",
       "publisher": "Observable"
     }
   ],
@@ -207,355 +250,209 @@
 
 <body>
   <a class="skip-link screen-reader-text" href="#content">Skip to content</a>
-	<nav class="nav" role="navigation">
-		<div class="nav__list">
-			<a href="index.html" class="nav__item" aria-label="Homepage">Home</a>
-			<a href="blog.html" class="nav__item" aria-label="Blog section">Blog</a>
-			<a href="now.html" class="nav__item" aria-label="Now page">Now</a>
-		
+  <nav class="nav" aria-label="Main">
+    <div class="nav__list">
+      <a href="index.html" class="nav__item" aria-label="Homepage">Home</a>
+      <a href="blog.html" class="nav__item" aria-label="Blog section">Blog</a>
+      <a href="now.html" class="nav__item" aria-label="Now page">Now</a>
+    
       <!-- Theme Toggle Button -->
-      <button id="theme-toggle" class="nav__item focus:outline-none flex items-center justify-center p-0.5" aria-label="Toggle theme" style="background: transparent; border: none; cursor: pointer;">
+      <button id="theme-toggle" class="nav__item focus:outline-none flex items-center justify-center p-0.5" aria-label="Toggle theme" aria-pressed="false" style="background: transparent; border: none; cursor: pointer;">
         <span id="theme-toggle-light-icon" class="hidden">
           <!-- Sun Icon -->
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m12.728 12.728l.707.707M12 8a4 4 0 100 8 4 4 0 000-8z"></path>
           </svg>
         </span>
         <span id="theme-toggle-dark-icon" class="hidden">
           <!-- Moon Icon -->
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
           </svg>
         </span>
       </button>
     </div>
-		<div class="nav__list">
-			<a href="https://linkedin.com/in/justinrichardhill/" class="nav__item" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-			<a href="#" class="nav__item js-email-link">Email</a>
-		</div>
-	</nav>
+    <div class="nav__list">
+      <a href="https://linkedin.com/in/justinrichardhill/" class="nav__item" target="_blank" rel="noopener noreferrer">LinkedIn<span class="visually-hidden"> (opens in new tab)</span></a>
+      <a href="#" class="nav__item js-email-link">Email</a>
+    </div>
+  </nav>
 
-	<main role="main" id="content">
+	<main id="content">
 		<article>
 			<div class="article-hero">
 				<p class="article-category">Post</p>
 				<h1 class="article-title">The Feeling Wheel</h1>
 				<h2 class="article-subtitle">Tell me how that feels</h2>
 			</div>
-			<figure id="wheel"
-				aria-label="A circular emotion wheel displaying various emotions organized by intensity and grouped into categories: sad, mad, scared, joyful, powerful, and peaceful. Each segment includes related emotions from light to intense.">
-			</figure>
-			<p>Designed by psychotherapist Gloria Willcox<a href="#Willcox" aria-describedby="footnote-label" id="Willcox-ref"></a>, the Feeling Wheel is a visual aid that helps people
-				recognize, talk about, and change their feelings. In her professional experience, Willcox found that
-				people seemed to find themselves at a loss for words when describing how they feel, usually handicapped
-				in their ability to verbalize their emotions by learned behaviors of what is and is not acceptable when
-				it comes to sharing feelings.</p>
-			<h2>Anatomy</h2>
-			<p>The Feeling Wheel is composed of an inner circle with six segments corresponding to six primary feelings:
-				mad, sad, scared, joyful, powerful, and peaceful. It has two outer concentric circles describing
-				secondary feelings that relate to the primary ones, painted in lighter shades than their counterparts.
-			</p>
-			<p>This graphic was originally adapted from <a href="https://observablehq.com/@tiffylou/feeling-wheel">Tiffany
-					France</a>.</p>
+      <span class="header-tag mid-size wheel-width"><img src="imgs/tag.svg" alt="" aria-hidden="true"></span>
+      <h3 class="mid-size wheel-width">Six feelings, and 72 more exact ones</h3>
+      <figure id="wheel" class="mid-size"
+        aria-label="A wheel of 78 feelings in three rings. In the middle are six core feelings: mad, scared, joyful, powerful, peaceful, and sad. Each fans out into six more exact feelings, and each of those into one more on the outside. Every feeling is listed below.">
+        <div class="plot" aria-hidden="true"></div>
+      </figure>
+      <p>Ask someone how they feel and the answer is often “fine,” “bad,” or a shrug. The psychotherapist Gloria Willcox saw
+        that in her practice: her clients had trouble putting feelings into words, often because they had learned early on
+        which ones it was all right to show. In 1982 she published the Feeling Wheel to give them the vocabulary.<a
+          href="#Willcox" aria-describedby="footnote-label" id="Willcox-ref" aria-label="Footnote 1: Willcox"></a></p>
+      <h2>How to read it</h2>
+      <p>The six feelings in the middle are the broad ones: mad, scared, joyful, powerful, peaceful, and sad. Willcox began with
+        four, mad, sad, scared, and glad, and split glad into three.<a href="#France" aria-describedby="footnote-label"
+          id="France-ref" aria-label="Footnote 2: Tiffany France"></a> Each of the six fans out into six narrower feelings,
+        and each of those has one more on the outside, so the farther you go from the center, the more exact the word.</p>
+      <p>Start wherever you are. If “mad” is too blunt, the ring around it offers hurt, hostile, angry, rage, hateful, and
+        critical. Willcox also left blank spaces in the outer ring for words of your own.<a href="#Feelz"
+          aria-describedby="footnote-label" id="Feelz-ref" aria-label="Footnote 3: All the Feelz"></a></p>
+      <h2>All the feelings</h2>
+      <div class="feelings">
+        <div style="--c: #E57373">
+          <h3>Mad</h3>
+          <ul>
+            <li>Hurt <span>· jealous</span></li>
+            <li>Hostile <span>· selfish</span></li>
+            <li>Angry <span>· frustrated</span></li>
+            <li>Rage <span>· furious</span></li>
+            <li>Hateful <span>· irritated</span></li>
+            <li>Critical <span>· skeptical</span></li>
+          </ul>
+        </div>
+        <div style="--c: #BA68C8">
+          <h3>Scared</h3>
+          <ul>
+            <li>Rejected <span>· bewildered</span></li>
+            <li>Confused <span>· discouraged</span></li>
+            <li>Helpless <span>· insignificant</span></li>
+            <li>Submissive <span>· weak</span></li>
+            <li>Insecure <span>· foolish</span></li>
+            <li>Anxious <span>· embarrassed</span></li>
+          </ul>
+        </div>
+        <div style="--c: #FFD54F">
+          <h3>Joyful</h3>
+          <ul>
+            <li>Excited <span>· daring</span></li>
+            <li>Sexy <span>· fascinating</span></li>
+            <li>Energetic <span>· stimulating</span></li>
+            <li>Playful <span>· amused</span></li>
+            <li>Creative <span>· extravagant</span></li>
+            <li>Aware <span>· delightful</span></li>
+          </ul>
+        </div>
+        <div style="--c: #FFB74D">
+          <h3>Powerful</h3>
+          <ul>
+            <li>Proud <span>· cheerful</span></li>
+            <li>Respected <span>· satisfied</span></li>
+            <li>Appreciated <span>· valuable</span></li>
+            <li>Hopeful <span>· worthwhile</span></li>
+            <li>Important <span>· intelligent</span></li>
+            <li>Faithful <span>· confident</span></li>
+          </ul>
+        </div>
+        <div style="--c: #81C784">
+          <h3>Peaceful</h3>
+          <ul>
+            <li>Nurturing <span>· thankful</span></li>
+            <li>Trusting <span>· sentimental</span></li>
+            <li>Loving <span>· serene</span></li>
+            <li>Intimate <span>· responsive</span></li>
+            <li>Thoughtful <span>· relaxed</span></li>
+            <li>Content <span>· pensive</span></li>
+          </ul>
+        </div>
+        <div style="--c: #64B5F6">
+          <h3>Sad</h3>
+          <ul>
+            <li>Sleepy <span>· apathetic</span></li>
+            <li>Bored <span>· inferior</span></li>
+            <li>Lonely <span>· inadequate</span></li>
+            <li>Depressed <span>· miserable</span></li>
+            <li>Ashamed <span>· stupid</span></li>
+            <li>Guilty <span>· bashful</span></li>
+          </ul>
+        </div>
+      </div>
+      <p>This version is drawn with D3, after Tiffany France’s notebook, which builds on Mike Bostock’s <a
+          href="https://observablehq.com/@mbostock/emotion-wheel" target="_blank" rel="noopener">Emotion Wheel</a>.</p>
 		</article>
 	</main>
 	<footer>
 		<h2 id="footnote-label">Footnotes</h2>
-		<ol>
-			<li id="Willcox"><strong>Transactional Analysis Journal</strong>, Gloria Willcox (1982) <a
-					href="https://www.tandfonline.com/doi/abs/10.1177/036215378201200411"><em>The Feeling Wheel</em></a>
-				<a href="#Willcox-ref" aria-label="Back to content">↩</a></li>
-		</ol>
-		<div>
-			<p>Justin Chill &copy; 2026</p>
-			<span><a href="https://github.com/JustinChill/JustinChill.github.io" target="_blank" rel="noopener noreferrer"><img
-						src="imgs/github.svg" alt="GitHub logo" class="icon" loading="lazy" decoding="async">Source code</a></span>
-		</div>
+    <ol>
+      <li id="Willcox"><strong>Gloria Willcox</strong>, <a href="https://doi.org/10.1177/036215378201200411" target="_blank"
+          rel="noopener"><em>The Feeling Wheel</em></a>, Transactional Analysis Journal 12, no. 4 (1982): 274–276. <a
+          href="#Willcox-ref" aria-label="Back to content">↩</a></li>
+      <li id="France"><strong>Tiffany France</strong>, <a href="https://observablehq.com/@tiffanyfrance/feeling-wheel"
+          target="_blank" rel="noopener"><em>Feeling Wheel</em></a>, Observable. <a href="#France-ref"
+          aria-label="Back to content">↩</a></li>
+      <li id="Feelz"><strong>All the Feelz</strong>, <a href="https://allthefeelz.app/feeling-wheel/" target="_blank"
+          rel="noopener"><em>The Feeling Wheel</em></a> <a href="#Feelz-ref" aria-label="Back to content">↩</a></li>
+    </ol>
+    <div>
+      <p>Justin Chill &copy; 2026</p>
+      <span><a href="https://github.com/JustinChill/JustinChill.github.io" target="_blank" rel="noopener noreferrer"><img src="imgs/github.svg"
+            alt="" class="icon" width="16" height="16" loading="lazy" decoding="async">Source code<span class="visually-hidden"> (opens in new tab)</span></a></span>
+    </div>
 	</footer>
 	<script src="https://cdn.jsdelivr.net/npm/d3@7.9.2/dist/d3.min.js"></script>
-	<script>
-		(function () {
-			const data = {
-				"children": [{
-					"name": "Mad",
-					"children": [{
-						"name": "Hurt",
-						"children": [{
-							"name": "Jealous"
-						}]
-					}, {
-						"name": "Hostile",
-						"children": [{
-							"name": "Selfish"
-						}]
-					}, {
-						"name": "Angry",
-						"children": [{
-							"name": "Frustrated"
-						}]
-					}, {
-						"name": "Rage",
-						"children": [{
-							"name": "Furious"
-						}]
-					}, {
-						"name": "Hateful",
-						"children": [{
-							"name": "Irritated"
-						}]
-					}, {
-						"name": "Critical",
-						"children": [{
-							"name": "Skeptical"
-						}]
-					}]
-				}, {
-					"name": "Scared",
-					"children": [{
-						"name": "Rejected",
-						"children": [{
-							"name": "Bewildered"
-						}]
-					}, {
-						"name": "Confused",
-						"children": [{
-							"name": "Discouraged"
-						}]
-					}, {
-						"name": "Helpless",
-						"children": [{
-							"name": "Insignificant"
-						}]
-					}, {
-						"name": "Submissive",
-						"children": [{
-							"name": "Weak"
-						}]
-					}, {
-						"name": "Insecure",
-						"children": [{
-							"name": "Foolish"
-						}]
-					}, {
-						"name": "Anxious",
-						"children": [{
-							"name": "Embarrassed"
-						}]
-					}]
-				}, {
-					"name": "Joyful",
-					"children": [{
-						"name": "Excited",
-						"children": [{
-							"name": "Daring"
-						}]
-					}, {
-						"name": "Sexy",
-						"children": [{
-							"name": "Fascinating"
-						}]
-					}, {
-						"name": "Energetic",
-						"children": [{
-							"name": "Stimulating"
-						}]
-					}, {
-						"name": "Playful",
-						"children": [{
-							"name": "Amused"
-						}]
-					}, {
-						"name": "Creative",
-						"children": [{
-							"name": "Extravagant"
-						}]
-					}, {
-						"name": "Aware",
-						"children": [{
-							"name": "Delightful"
-						}]
-					}]
-				}, {
-					"name": "Powerful",
-					"children": [{
-						"name": "Proud",
-						"children": [{
-							"name": "Cheerful"
-						}]
-					}, {
-						"name": "Respected",
-						"children": [{
-							"name": "Satisfied"
-						}]
-					}, {
-						"name": "Appreciated",
-						"children": [{
-							"name": "Valuable"
-						}]
-					}, {
-						"name": "Hopeful",
-						"children": [{
-							"name": "Worthwhile"
-						}]
-					}, {
-						"name": "Important",
-						"children": [{
-							"name": "Intelligent"
-						}]
-					}, {
-						"name": "Faithful",
-						"children": [{
-							"name": "Confident"
-						}]
-					}]
-				}, {
-					"name": "Peaceful",
-					"children": [{
-						"name": "Nurturing",
-						"children": [{
-							"name": "Thankful"
-						}]
-					}, {
-						"name": "Trusting",
-						"children": [{
-							"name": "Sentimental"
-						}]
-					}, {
-						"name": "Loving",
-						"children": [{
-							"name": "Serene"
-						}]
-					}, {
-						"name": "Intimate",
-						"children": [{
-							"name": "Responsive"
-						}]
-					}, {
-						"name": "Thoughtful",
-						"children": [{
-							"name": "Relaxed"
-						}]
-					}, {
-						"name": "Content",
-						"children": [{
-							"name": "Pensive"
-						}]
-					}]
-				}, {
-					"name": "Sad",
-					"children": [{
-						"name": "Sleepy",
-						"children": [{
-							"name": "Apathetic"
-						}]
-					}, {
-						"name": "Bored",
-						"children": [{
-							"name": "Inferior"
-						}]
-					}, {
-						"name": "Lonely",
-						"children": [{
-							"name": "Inadequate"
-						}]
-					}, {
-						"name": "Depressed",
-						"children": [{
-							"name": "Miserable"
-						}]
-					}, {
-						"name": "Ashamed",
-						"children": [{
-							"name": "Stupid"
-						}]
-					}, {
-						"name": "Guilty",
-						"children": [{
-							"name": "Bashful"
-						}]
-					}]
-				}]
-			};
+  <script>
+    (function () {
+      const data = {"children": [{"name": "Mad", "children": [{"name": "Hurt", "children": [{"name": "Jealous"}]}, {"name": "Hostile", "children": [{"name": "Selfish"}]}, {"name": "Angry", "children": [{"name": "Frustrated"}]}, {"name": "Rage", "children": [{"name": "Furious"}]}, {"name": "Hateful", "children": [{"name": "Irritated"}]}, {"name": "Critical", "children": [{"name": "Skeptical"}]}]}, {"name": "Scared", "children": [{"name": "Rejected", "children": [{"name": "Bewildered"}]}, {"name": "Confused", "children": [{"name": "Discouraged"}]}, {"name": "Helpless", "children": [{"name": "Insignificant"}]}, {"name": "Submissive", "children": [{"name": "Weak"}]}, {"name": "Insecure", "children": [{"name": "Foolish"}]}, {"name": "Anxious", "children": [{"name": "Embarrassed"}]}]}, {"name": "Joyful", "children": [{"name": "Excited", "children": [{"name": "Daring"}]}, {"name": "Sexy", "children": [{"name": "Fascinating"}]}, {"name": "Energetic", "children": [{"name": "Stimulating"}]}, {"name": "Playful", "children": [{"name": "Amused"}]}, {"name": "Creative", "children": [{"name": "Extravagant"}]}, {"name": "Aware", "children": [{"name": "Delightful"}]}]}, {"name": "Powerful", "children": [{"name": "Proud", "children": [{"name": "Cheerful"}]}, {"name": "Respected", "children": [{"name": "Satisfied"}]}, {"name": "Appreciated", "children": [{"name": "Valuable"}]}, {"name": "Hopeful", "children": [{"name": "Worthwhile"}]}, {"name": "Important", "children": [{"name": "Intelligent"}]}, {"name": "Faithful", "children": [{"name": "Confident"}]}]}, {"name": "Peaceful", "children": [{"name": "Nurturing", "children": [{"name": "Thankful"}]}, {"name": "Trusting", "children": [{"name": "Sentimental"}]}, {"name": "Loving", "children": [{"name": "Serene"}]}, {"name": "Intimate", "children": [{"name": "Responsive"}]}, {"name": "Thoughtful", "children": [{"name": "Relaxed"}]}, {"name": "Content", "children": [{"name": "Pensive"}]}]}, {"name": "Sad", "children": [{"name": "Sleepy", "children": [{"name": "Apathetic"}]}, {"name": "Bored", "children": [{"name": "Inferior"}]}, {"name": "Lonely", "children": [{"name": "Inadequate"}]}, {"name": "Depressed", "children": [{"name": "Miserable"}]}, {"name": "Ashamed", "children": [{"name": "Stupid"}]}, {"name": "Guilty", "children": [{"name": "Bashful"}]}]}]};
+      const color = d3.scaleOrdinal(['Mad', 'Scared', 'Joyful', 'Powerful', 'Peaceful', 'Sad'],
+        ['#E57373', '#BA68C8', '#FFD54F', '#FFB74D', '#81C784', '#64B5F6']);
+      const box = document.querySelector("#wheel .plot");
+      const root = d3.partition().size([2 * Math.PI, 3])(d3.hierarchy(data).count());
+      const core = d => { while (d.depth > 1) d = d.parent; return d; };
 
-			const width = 800;
-			const radius = width / 2;
+      // The middle, then two rings of words, wide enough for the longest ones on a desktop.
+      // Phones give the six core feelings a little more room
+      const rings = R => (R > 250 ? [.08, .38, .69, 1] : [.06, .41, .705, 1]).map(f => f * R);
 
-			const partition = data => d3.partition()
-				.size([2 * Math.PI, radius])
-				(d3.hierarchy(data).count());
+      function draw(width) {
+        const R = width / 2;
+        const ring = rings(R);
+        const arc = d3.arc().startAngle(d => d.x0).endAngle(d => d.x1)
+          .padAngle(.004).padRadius(R / 2)
+          .innerRadius(d => ring[d.depth - 1]).outerRadius(d => ring[d.depth] - 1);
+        const svg = d3.create("svg").attr("viewBox", [-R, -R, width, width]).attr("width", width).attr("height", width);
+        svg.append("circle").attr("r", R).attr("fill", "#fff");
+        svg.append("g").selectAll("path").data(root.descendants().slice(1)).join("path")
+          .attr("class", "segment")
+          .attr("fill", d => color(core(d).data.name))
+          .attr("fill-opacity", d => [0, .9, .65, .45][d.depth])
+          .attr("d", arc)
+          .append("title").text(d => d.ancestors().map(n => n.data.name).filter(Boolean).reverse().join(" → "));
+        const size = d => d.depth === 1 ? (R > 250 ? 15 : 11) : (R > 250 ? 13 : 10);
+        const labels = svg.append("g").attr("pointer-events", "none").attr("text-anchor", "middle")
+          .selectAll("text").data(root.descendants().slice(1)).join("text")
+          .attr("transform", d => {
+            const a = (d.x0 + d.x1) / 2 * 180 / Math.PI, r = (ring[d.depth - 1] + ring[d.depth]) / 2;
+            return `rotate(${a - 90}) translate(${r},0) rotate(${a < 180 ? 0 : 180})`;
+          })
+          .attr("dy", "0.35em")
+          .attr("font-size", size)
+          .attr("font-weight", d => d.depth === 1 ? 600 : 400)
+          .text(d => d.data.name);
+        return svg.node();
+      }
 
-			const color = d3.scaleOrdinal()
-				.domain(['Mad', 'Scared', 'Joyful', 'Powerful', 'Peaceful', 'Sad'])
-				.range(['#E57373', '#BA68C8', '#FFD54F', '#FFB74D', '#81C784', '#64B5F6']);
-
-			const arc = d3.arc()
-				.startAngle(d => d.x0)
-				.endAngle(d => d.x1)
-				.padAngle(d => Math.min((d.x1 - d.x0) / 2, 0.005))
-				.padRadius(radius / 2)
-				.innerRadius(d => d.y0)
-				.outerRadius(d => d.y1 - 1);
-
-			const root = partition(data);
-
-			const svg = d3.select("#wheel").append("svg")
-				.attr("viewBox", `0 0 ${width} ${width}`)
-				.attr("width", "100%")
-				.attr("height", "auto")
-				.attr("role", "img")
-				.attr("aria-label", "Interactive Feeling Wheel by Gloria Willcox");
-
-			const g = svg.append("g")
-				.attr("transform", `translate(${radius}, ${radius})`);
-
-			const innerRadius = root.y1 || (radius / 4);
-
-			// White circular backdrop donut (leaving center hollow) to preserve vibrant pastel colors and ensure high text contrast
-			g.append("path")
-				.attr("d", d3.arc()
-					.innerRadius(innerRadius)
-					.outerRadius(radius)
-					.startAngle(0)
-					.endAngle(2 * Math.PI)())
-				.attr("fill", "#ffffff");
-
-			const paths = g.append("g")
-				.selectAll("path")
-				.data(root.descendants().slice(1))
-				.enter().append("path")
-				.attr("fill", d => {
-					let p = d;
-					while (p.depth > 1) p = p.parent;
-					return color(p.data.name);
-				})
-				.attr("fill-opacity", d => {
-					// Outer concentric circles are painted in lighter shades (lower opacity)
-					if (d.depth === 1) return 0.9;
-					if (d.depth === 2) return 0.65;
-					return 0.45;
-				})
-				.attr("d", arc);
-
-			// Add hover tooltip <title> for accessibility and UX
-			paths.append("title")
-				.text(d => d.ancestors().map(n => n.data.name).filter(Boolean).reverse().join(" → "));
-
-			g.append("g")
-				.attr("pointer-events", "none")
-				.attr("text-anchor", "middle")
-				.selectAll("text")
-				.data(root.descendants().slice(1))
-				.enter().append("text")
-				.attr("transform", function (d) {
-					const x = (d.x0 + d.x1) / 2 * 180 / Math.PI;
-					const y = (d.y0 + d.y1) / 2;
-					return `rotate(${x - 90}) translate(${y},0) rotate(${x < 180 ? 0 : 180})`;
-				})
-				.attr("dy", "0.35em")
-				.attr("fill", "#222")
-				.text(d => d.data.name);
-		})();
-	</script>
+      let drawn = 0;
+      function render() {
+        const width = Math.round(box.getBoundingClientRect().width);
+        if (!width || width === drawn) return;
+        drawn = width;
+        box.replaceChildren(draw(width));
+        // Drop any word too long for its ring (narrow screens); the list below has them all
+        const ring = rings(width / 2);
+        box.querySelectorAll("text").forEach(el => {
+          const d = d3.select(el).datum();
+          if (el.getComputedTextLength() > ring[d.depth] - ring[d.depth - 1] - 5) el.remove();
+        });
+      }
+      render();
+      window.addEventListener("resize", render);
+    })();
+  </script>
   <script src="js/site.js" defer></script>
 </body>
 

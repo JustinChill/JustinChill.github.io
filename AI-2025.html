@@ -41,7 +41,7 @@
         property="og:image:alt">
 
     <meta name="datePublished" content="2025-12-02">
-    <meta name="dateModified" content="2026-01-20">
+    <meta name="dateModified" content="2026-11-29">
 
     <!-- Twitter tags -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -55,12 +55,7 @@
     <link rel="canonical" href="https://justinchill.com/AI-2025.html">
     <link rel="preload" href="fonts/CamphorPro-Regular.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/CamphorPro-Heavy.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="style.css" />
-    <link
-        href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&family=Merriweather:ital,wght@0,300;0,400;0,700;1,300&display=swap"
-        rel="stylesheet">
     <link rel="icon" href="favicon.ico">
     <link type="text/plain" href="humans.txt" rel="author">
 
@@ -80,8 +75,6 @@
             --accent-secondary: #4285F4;
             --gray-light: #f8f9fa;
             --gray-medium: #767676;
-            --font-serif: "Merriweather", Georgia, serif;
-            --font-sans: "Lato", Helvetica, Arial, sans-serif;
             --max-width: 680px;
             --MTgray6: #f2f2f2;
             --MTgray25: #bebebe;
@@ -267,6 +260,14 @@
         .circle.red-filled h2,
         .circle.red-filled p {
             color: white;
+        }
+
+        /* Circles keep their size where there is room and shrink, staying round, where there isn't */
+        .diagram-container .circle {
+            height: auto;
+            aspect-ratio: 1;
+            flex-shrink: 1;
+            min-width: 0;
         }
 
         /* Diagram Utilities */
@@ -548,7 +549,7 @@
         }
 
         .MTmini .intel {
-            background-image: url("imgs/Intel_logo.svg");
+            background-image: url("imgs/intel_logo.svg");
         }
 
         .MTmini .tsmc {
@@ -557,10 +558,6 @@
 
         .MTmini .msft {
             background-image: url("imgs/msft_logo.svg");
-        }
-
-        .MTmini .apple {
-            background-image: url("imgs/apple_logo.svg");
         }
 
         .MTmini .amazon {
@@ -641,6 +638,11 @@
             /* Removes extra space below inline elements */
         }
 
+        /* The Cursor wordmark is black: show it as a light silhouette in the dark */
+        html[data-theme="dark"] #chart-cursor image {
+            filter: brightness(0) invert(0.9);
+        }
+
         /* The AI Stack table */
         #chart-ai-stack {
             overflow-x: auto;
@@ -649,11 +651,13 @@
         }
 
         #chart-ai-stack svg {
-            min-width: 620px;
+            min-width: 600px;
         }
 
+        /* On phones the table scrolls sideways; its caption stays put */
         #chart-ai-stack figcaption {
-            white-space: nowrap;
+            position: sticky;
+            left: 0;
         }
 
         /* Chart headings hierarchy */
@@ -687,7 +691,7 @@
   "alternativeHeadline": "Analysis of Benedict Evans' Thesis: Platform Shifts, Capex, and the Generative AI Deployment Phase",
   "description": "An in-depth analysis of Benedict Evans' 'AI Eats the World' thesis on the Generative AI platform shift, exploring Big Tech capex, GPU bottlenecks, model commoditization, Jevons paradox, enterprise adoption, and autonomous vehicles.",
   "datePublished": "2025-12-02",
-  "dateModified": "2026-01-20",
+  "dateModified": "2026-11-29",
   "inLanguage": "en-US",
   "articleSection": "Technology",
   "genre": "Technology Analysis",
@@ -1084,7 +1088,7 @@
                     style="background-color: var(--highlight-cell); color: var(--text-color); padding: 0.15em 0.35em; border-radius: 3px;">Highlighted
                     cells</span> show new
                 entries since last year.</p>
-            <figure id="chart-ai-stack" aria-label="Table showing The AI Stack competition">
+            <figure id="chart-ai-stack" tabindex="0" aria-label="Table of which of nine AI companies make each of nine kinds of product, from server chips to humanoid robots; highlighted cells are new since last year.">
                 <figcaption class="right">* Hardware or software for humanoids &bull; Source: <a
                         href="https://www.theinformation.com/articles/openai-meta-ai-rivals-ramp-turf-wars-partnerships-three-charts">The&nbsp;Information</a>
                 </figcaption>
@@ -1093,18 +1097,8 @@
             <h2>Another platform shift, or more?</h2>
             <p>We know this will get better, but we don’t know how much</p>
             <figure id="chart-unexpected"
-                aria-label="A line chart showing overlapping S-curves of technology adoption.">
+                aria-label="The same S-curves of mainframes, PCs, the web and mobile, with generative AI’s curve forking: it might level off or keep climbing.">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 450">
-                    <defs>
-                        <marker id="arrowGray" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto"
-                            markerUnits="strokeWidth">
-                            <path d="M0,0 L0,6 L9,3 z" fill="#757575" />
-                        </marker>
-                        <marker id="arrowRed" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto"
-                            markerUnits="strokeWidth">
-                            <path d="M0,0 L0,6 L9,3 z" fill="#D93025" />
-                        </marker>
-                    </defs>
 
                     <rect width="100%" height="100%" fill="var(--bg-color, white)" />
 
@@ -1153,16 +1147,16 @@
                     class="MTmini"><span class="msft"></span>Microsoft</span>, <span class="MTmini"><span
                         class="meta"></span>Meta</span>, <span class="MTmini"><span
                         class="google"></span>Alphabet</span>, <span class="MTmini"><span
-                        class="amazon"></span>Amazon</span>) are projected to spend over <strong>$330 billion</strong>
+                        class="amazon"></span>Amazon</span>) are projected to spend about <strong>$385 billion</strong>
                 in 2025 alone on AI infrastructure. This level of spending is driven by FOMO and the existential threat
                 of missing the next platform.</p>
 
             <blockquote>
-                <p>"The risk of under-investing is significantly greater than the risk of over-investing."</p>
+                <p>“The risk of underinvesting is dramatically greater than the risk of overinvesting.”</p>
                 <cite>&mdash; Sundar Pichai, Q2 2024</cite>
             </blockquote>
             <h3>FOMO drives a capex surge</h3>
-            <p>~$400bn in 2025 for the big four alone (for comparison, global telecoms is ~$300bn).</p>
+            <p>~$385bn in 2025 for the big four alone (for comparison, global telecoms is ~$300bn).</p>
             <span class="header-tag" aria-hidden="true"><img src="imgs/tag.svg" alt="" aria-hidden="true" loading="lazy" decoding="async"></span>
             <h3>Moore Money, Moore Problems</h3>
             <h4>Big Tech Capex ($bn)</h4>
@@ -1333,7 +1327,7 @@
                         class="nvidia"></span>Nvidia</span> chips with <span class="MTmini"><span
                         class="nvidia"></span>Nvidia's</span>
                 cashflow…</p>
-            <figure id="chart-circular-revenue" aria-label="Stacked bar chart showing Hyperscaler Leases">
+            <figure id="chart-circular-revenue" aria-label="Network diagram of the money flowing between OpenAI, Nvidia, Oracle, AMD, Broadcom and the hyperscalers.">
                 <figcaption class="right">Data: <a href="https://www.sec.gov/edgar/searchedgar/companysearch"
                         target="_blank" rel="noopener">Company Reports</a></figcaption>
             </figure>
@@ -1399,7 +1393,7 @@
             <p>Adoption is also uneven globally. The US leads significantly in the usage of generative AI tools, while
                 developed markets like Japan lag significantly behind.</p>
             <q style="text-align: center;">Everyone is already using this!</q>
-            <h2>3. Usage and Adoption</h2>
+            <h2>Usage and Adoption</h2>
             <p>Despite the hype, we are early. ChatGPT has roughly 800 million weekly active users, but usage intensity
                 varies. Surveys suggest that for many, AI is a "sometimes" tool rather than a daily habit.</p>
             <span class="header-tag" aria-hidden="true"><img src="imgs/tag.svg" alt="" aria-hidden="true" loading="lazy" decoding="async"></span>
@@ -1413,10 +1407,11 @@
             <p>New tools like Cursor are seeing explosive growth, challenging traditional IDEs.</p>
             <span class="header-tag" aria-hidden="true"><img src="imgs/tag.svg" alt="" aria-hidden="true" loading="lazy" decoding="async"></span>
             <h3>Point and click</h3>
-            <h4>Cursor Growth (<small>ARR $m</small>)</h4>
-            <figure id="chart-cursor" aria-label="Line chart showing Cursor growth">
-                <figcaption class="right">Data: <a href="https://www.cursor.com" target="_blank" rel="noopener">Company
-                        Reports</a>
+            <h4>Cursor annualized revenue, 2025</h4>
+            <figure id="chart-cursor" role="img" aria-label="Line chart of Cursor’s annualized revenue: about $100 million in January 2025, $500 million in June and $1 billion in November.">
+                <figcaption class="right">Data: Anysphere, June and November 2025 (via <a
+                        href="https://www.bloomberg.com/news/articles/2025-06-05/anysphere-hailed-as-fastest-growing-startup-ever-raises-900-million"
+                        target="_blank" rel="noopener">Bloomberg</a>); January 2025 as reported in the press.
                 </figcaption>
             </figure>
 
@@ -1516,16 +1511,16 @@
             <p>Everything, everywhere, yesterday (on other people’s balance sheets), before the market slips away</p>
 
             <div class="diagram-container mid-size">
-                <section class="circle dark">
+                <section class="circle dark circle-sm">
                     <p>Infra deals<br>with Oracle,<br>Nvidia, Intel,<br>Broadcom,<br>AMD...</p>
                 </section>
-                <section class="circle dark">
+                <section class="circle dark circle-sm">
                     <p>Ecommerce<br>integrations,<br>ads, vertical<br>data sets</p>
                 </section>
-                <section class="circle dark">
+                <section class="circle dark circle-sm">
                     <p>App platform,<br>social video,<br>web browser</p>
                 </section>
-                <section class="circle red-filled">
+                <section class="circle red-filled circle-sm">
                     <p>Robots<br>Jony Ive<br>Biotech</p>
                 </section>
             </div>
@@ -1659,25 +1654,25 @@
             <p>We have no indication that error rates will go away, so where’s the human in the loop?</p>
 
             <div class="diagram-container mid-size diagram-spaced">
-                <section class="circle dark circle-md">
+                <section class="circle dark circle-sm">
                     <p>Do ‘errors’ matter?</p>
                 </section>
 
                 <div class="arrow" role="presentation"></div>
 
-                <section class="circle dark circle-md">
+                <section class="circle dark circle-sm">
                     <p>Can you automate verification?</p>
                 </section>
 
                 <div class="arrow" role="presentation"></div>
 
-                <section class="circle dark circle-md">
+                <section class="circle dark circle-sm">
                     <p>Is human verification efficient?</p>
                 </section>
 
                 <div class="arrow" role="presentation"></div>
 
-                <section class="circle red-filled circle-md">
+                <section class="circle red-filled circle-sm">
                     <p>How much do we need to wrap the LLM in software?</p>
                 </section>
             </div>
@@ -1723,7 +1718,7 @@
                             <p class="like-value">1.6K</p>
                         </div>
                         <div class="created">
-                            <time datetime="2024-09-17T17:15:56.000Z">1:15 PM · Feb 7, 2025</time>
+                            <time datetime="2025-01-26">Jan 26, 2025</time>
                         </div>
                     </div>
                 </div>
@@ -1896,8 +1891,8 @@
                 </figcaption>
             </figure>
             <blockquote>
-                <p>“AI is whatever machines can’t do yet”</p>
-                <cite>&mdash; Larry Tesler, 1970</cite>
+                <p>“Intelligence is whatever machines haven’t done yet”</p>
+                <cite>&mdash; Larry Tesler, around 1970</cite>
             </blockquote>
             <p>Watch Benedict Evans deliver this presentation at SuperAI Singapore 2025:</p>
             <figure class="video-figure"
@@ -1949,7 +1944,7 @@
         const colorAccent = "#D93025";
         const colorHighlight = "#4285F4";
         const colorGray = "#ccc";
-        const fontFamily = "Lato, sans-serif";
+        const fontFamily = "var(--font-main)";
         var element = d3.select('figure').node();
         var width = element.getBoundingClientRect().width; // get width of article so graphic is responsive
         var size = 12;
@@ -2146,7 +2141,7 @@
             height: 350,
             marginTop: 40,
             style: {
-                fontFamily: "Lato, sans-serif",
+                fontFamily: "var(--font-main)",
                 fontSize: "12px",
             },
             y: {
@@ -2614,7 +2609,7 @@
             height: 350,
             marginRight: 0,
             style: {
-                fontFamily: "Lato, sans-serif",
+                fontFamily: "var(--font-main)",
                 fontSize: size,
             },
             y: {
@@ -2719,7 +2714,7 @@
             width: width,
             height: 350,
             style: {
-                fontFamily: "Lato, sans-serif",
+                fontFamily: "var(--font-main)",
                 fontSize: "12px",
             },
             y: {
@@ -3195,7 +3190,7 @@
             },
             marks: [
                 Plot.axisY({
-                    tickFormat: (d) => d === 0 ? "0" : (d >= 1000 ? `${d}B` : `$${d}M`),
+                    tickFormat: (d) => d === 0 ? "0" : `$${d}bn`,
                     tickSize: 0, // don’t draw ticks
                     ticks: [0, 100, 200, 300, 400, 500],
                     dx: 2, // offset right
@@ -4541,7 +4536,7 @@
                 nice: true,
                 tickSize: 0,
                 ticks: 4,
-                tickFormat: (d) => d === 0 ? "0" : (d >= 1000 ? `${d / 1000}B` : `$${d}M`),
+                tickFormat: (d) => d === 0 ? "0" : `$${d}bn`,
             },
             fx: {
                 label: null,
@@ -5312,7 +5307,7 @@
                 label: "$bn",
                 nice: true,
                 tickSize: 0,
-                tickFormat: (d) => d === 0 ? "0" : (d >= 1000 ? `${d / 1000}B` : `$${d}M`),
+                tickFormat: (d) => d === 0 ? "0" : `$${d}bn`,
             },
             fx: {
                 label: null,
@@ -6201,7 +6196,7 @@
                 nice: true,
                 ticks: 4,
                 tickSize: 0,
-                tickFormat: (d) => d === 0 ? "$0" : (d >= 1000 ? `${d / 1000}B` : `$${d}M`),
+                tickFormat: (d) => d === 0 ? "$0" : `$${d}bn`,
             },
             x: {
                 label: null,
@@ -8438,7 +8433,7 @@
                 }),
                 Plot.image([0], {
                     frameAnchor: "top-right",
-                    src: "imgs/Y_Combinator_.logo.svg",
+                    src: "./imgs/Y_Combinator_.logo.svg",
                     title: "Y Combinator logo",
                     width: 40,
                     dx: -20,
@@ -10268,91 +10263,94 @@
             ]
         }));
 
-        // Chart: Cursor Growth (New)
-        const cursorData = [{
-            date: new Date("2023-01-01"),
-            val: 0.1
-        },
-        {
-            date: new Date("2023-06-01"),
-            val: 0.5
-        },
-        {
-            date: new Date("2024-01-01"),
-            val: 2.0
-        },
-        {
-            date: new Date("2024-06-01"),
-            val: 8.0
-        },
-        {
-            date: new Date("2024-10-01"),
-            val: 15.0
-        },
-        {
-            date: new Date("2025-01-01"),
-            val: 30.0
-        },
-        {
-            date: new Date("2025-06-01"),
-            val: 60.0
-        },
-        {
-            date: new Date("2025-11-01"),
-            val: 100.0
-        }
+        // Chart: Cursor annualized revenue ($m). June and November 2025 are Anysphere's own figures;
+        // January 2025 is as reported by the press.
+        const cursorData = [
+            { date: new Date("2025-01-15"), val: 100, label: "$100M" },
+            { date: new Date("2025-06-05"), val: 500, label: "$500M" },
+            { date: new Date("2025-11-13"), val: 1000, label: "$1bn" }
         ];
 
         document.getElementById("chart-cursor").append(Plot.plot({
             width: width,
             height: 300,
             marginLeft: 0,
+            marginRight: 30,
             style: {
                 fontFamily: fontFamily,
                 fontSize: size,
             },
             x: {
-                label: null
+                label: null,
+                domain: [new Date("2025-01-01"), new Date("2025-12-01")],
+                ticks: 4
             },
             y: {
                 grid: true,
                 label: null,
-                nice: true,
-                ticks: 4,
+                domain: [0, 1100],
+                ticks: [0, 250, 500, 750, 1000],
                 tickSize: 0,
             },
             marks: [
                 Plot.axisY({
-                    tickFormat: (d) => d === 0 ? "0" : (d >= 1000 ? `${d}B` : `$${d}M`),
+                    tickFormat: (d) => d === 0 ? "0" : (d >= 1000 ? `$${d / 1000}bn` : `$${d}M`),
                     tickSize: 0, // don’t draw ticks
-                    ticks: 4,
+                    ticks: [0, 250, 500, 750, 1000],
                     dx: 2, // offset right
                     dy: -4, // offset up
                     lineAnchor: "bottom", // draw labels above grid lines
                     textAnchor: "start",
                 }),
-                Plot.line(cursorData, {
-                    x: "date",
-                    y: "val",
-                    strokeWidth: 3.75,
-                    stroke: "#593380",
-                    curve: "catmull-rom",
-                }),
                 Plot.areaY(cursorData, {
                     x: "date",
                     y: "val",
-                    fill: "url(#gradient)",
-                    curve: "catmull-rom",
+                    fill: "#593380",
                     fillOpacity: 0.1,
+                }),
+                Plot.line(cursorData, {
+                    x: "date",
+                    y: "val",
+                    strokeWidth: 3,
+                    stroke: "#593380",
+                }),
+                Plot.dot(cursorData, {
+                    x: "date",
+                    y: "val",
+                    r: 5,
+                    fill: "#593380",
+                    stroke: "var(--bg-color, white)",
+                    strokeWidth: 2,
+                }),
+                // First label to the right of its dot (clear of the axis), the others to the left
+                Plot.text(cursorData.slice(0, 1), {
+                    x: "date",
+                    y: "val",
+                    text: "label",
+                    dx: 8,
+                    dy: 2,
+                    textAnchor: "start",
+                    fontWeight: "bold",
+                }),
+                Plot.text(cursorData.slice(1), {
+                    x: "date",
+                    y: "val",
+                    text: "label",
+                    dx: -8,
+                    dy: -10,
+                    textAnchor: "end",
+                    fontWeight: "bold",
                 }),
                 Plot.tip(cursorData, Plot.pointerX({
                     x: "date",
-                    y: "val"
+                    y: "val",
+                    title: (d) => `${d3.utcFormat("%B %Y")(d.date)}\n${d.label} a year`
                 })),
-                Plot.image([0], {
-                    x: new Date("2024-06-01"),
-                    src: "https://cdn.prod.website-files.com/66d7fce027e564db2ca93b06/6743094de405ccdd2bd06625_Cusor-Logo.svg",
-                    width: 140,
+                Plot.image([{ date: new Date("2025-03-20"), val: 850 }], {
+                    x: "date",
+                    y: "val",
+                    src: "./imgs/Cusor-Logo.svg", // Plot reads a bare path as a field name, so start it with ./
+                    width: 120,
                     title: "Cursor logo",
                 }),
             ]
@@ -10546,7 +10544,7 @@
             marginBottom: width < 600 ? 60 : 30,
             marginRight: 0,
             style: {
-                fontFamily: "Lato, sans-serif",
+                fontFamily: "var(--font-main)",
                 fontSize: "12px",
             },
             x: {
@@ -10685,7 +10683,7 @@
         const companies = ["Google", "Microsoft", "Amazon", "OpenAI", "Meta", "xAI/Tesla", "Nvidia", "Apple", "Anthropic"];
         const categories = ["AI Server Chips", "AI Training Clusters", "Cloud AI Server Rentals", "API for AI App Devs", "State-of-the-Art LLM", "Enterprise AI Apps", "Consumer AI Apps", "Wearable AI Device", "Humanoid Robot*"];
 
-        const stackWidth = Math.max(width, 620);
+        const stackWidth = Math.max(width, 600);
 
         document.getElementById("chart-ai-stack").append(Plot.plot({
             width: stackWidth,
@@ -10694,7 +10692,7 @@
             marginRight: 15,
             marginLeft: 85,
             style: {
-                fontFamily: "Lato, sans-serif",
+                fontFamily: "var(--font-main)",
                 fontSize: "11px",
             },
             x: {
@@ -10849,7 +10847,7 @@
             marginTop: 40,
             marginRight: 0,
             style: {
-                fontFamily: "Lato, sans-serif",
+                fontFamily: "var(--font-main)",
                 fontSize: "12px",
             },
             x: {
@@ -10910,7 +10908,7 @@
             width: width,
             marginRight: 100, // Extra space for annotations
             style: {
-                fontFamily: "Lato, sans-serif",
+                fontFamily: "var(--font-main)",
                 fontSize: "12px"
             },
             y: {
@@ -11021,7 +11019,7 @@
                 projection: "albers-usa",
                 width: waymoWidth,
                 style: {
-                    fontFamily: "Lato, sans-serif",
+                    fontFamily: "var(--font-main)",
                     fontSize: "12px",
                     backgroundColor: "transparent",
                 },

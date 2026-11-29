@@ -12,11 +12,17 @@ Checks, per root *.html page:
     exactly Person or Organization (Google rejects other types there)
   * every <img> with a relative local src points to an existing file
   * every <img> has an alt attribute (empty alt is fine)
+  * local file references match the file's letter case exactly: <img>,
+    <script>, <link>, <source>, <video>/<audio>, CSS url() in <style> blocks
+    and style attributes, and imgs/, data/, fonts/ or js/ paths quoted in
+    inline scripts (GitHub Pages is case-sensitive; macOS is not, so a
+    mismatch works locally and breaks on the live site)
   * every page with <meta name="robots" content="all"> has a canonical link
     and a meta description
   * external scripts from cdn.jsdelivr.net/npm/ or unpkg.com/ pin a full
     x.y.z version (not bare, not @latest, not major-only)
-Plus sitemap.xml consistency in both directions.
+Plus the same letter-case check on url() references in style.css, and
+sitemap.xml consistency in both directions.
 
 Standard library only. Output is one line per finding: "file: message".
 """
@@ -25,6 +31,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import sys
 import urllib.parse
@@ -44,6 +51,13 @@ CDN_RE = re.compile(
     r"(?P<rest>/.*)?$"
 )
 PINNED_RE = re.compile(r"^\d+\.\d+\.\d+(?:[-+.][0-9A-Za-z.+-]+)?$")
+CSS_URL_RE = re.compile(r"""url\(\s*["']?([^"')\s]+)""")
+# Site file paths quoted in inline JavaScript, e.g. d3.csv("data/x.csv") or src: "./imgs/x.svg".
+# Template literals with ${...} are skipped: their final name isn't known until run time.
+SCRIPT_PATH_RE = re.compile(r"""["'`]((?:\./)?(?:imgs|data|fonts|js)/[^"'`$\s]+\.[A-Za-z0-9]+)["'`]""")
+# Tags whose src/href attributes name a local file (besides <img>, which has its own checks).
+REF_ATTRS = {"script": ("src",), "link": ("href",), "source": ("src",), "video": ("src", "poster"),
+             "audio": ("src",), "track": ("src",), "embed": ("src",), "object": ("data",)}
 
 
 class PageParser(HTMLParser):
@@ -56,8 +70,10 @@ class PageParser(HTMLParser):
         self.links: list[dict[str, str | None]] = []
         self.scripts: list[dict[str, str | None]] = []
         self.jsonld: list[tuple[int, str]] = []
-        self._ld_line: int | None = None
-        self._ld_buf: list[str] = []
+        # (line, what, path) for every other local file reference, checked for letter case
+        self.refs: list[tuple[int, str, str]] = []
+        self._block: tuple[str, int, bool] | None = None  # (tag, line, is_jsonld)
+        self._block_buf: list[str] = []
 
     def handle_starttag(self, tag, attrs):
         a = {k.lower(): v for k, v in attrs}
@@ -70,22 +86,41 @@ class PageParser(HTMLParser):
             self.links.append(a)
         elif tag == "script":
             self.scripts.append(a)
-            if (a.get("type") or "").strip().lower() == "application/ld+json":
-                self._ld_line = line
-                self._ld_buf = []
+            if not a.get("src"):
+                is_ld = (a.get("type") or "").strip().lower() == "application/ld+json"
+                self._block = ("script", line, is_ld)
+                self._block_buf = []
+        elif tag == "style":
+            self._block = ("style", line, False)
+            self._block_buf = []
+        for attr in REF_ATTRS.get(tag, ()):
+            if a.get(attr):
+                self.refs.append((line, f"<{tag}> {attr}", a[attr]))
+        if a.get("style"):
+            for m in CSS_URL_RE.finditer(a["style"]):
+                self.refs.append((line, "style url()", m.group(1)))
 
     def handle_startendtag(self, tag, attrs):
         self.handle_starttag(tag, attrs)
 
     def handle_data(self, data):
-        if self._ld_line is not None:
-            self._ld_buf.append(data)
+        if self._block is not None:
+            self._block_buf.append(data)
 
     def handle_endtag(self, tag):
-        if tag == "script" and self._ld_line is not None:
-            self.jsonld.append((self._ld_line, "".join(self._ld_buf)))
-            self._ld_line = None
-            self._ld_buf = []
+        if self._block is None or tag != self._block[0]:
+            return
+        kind, start, is_ld = self._block
+        text = "".join(self._block_buf)
+        self._block = None
+        self._block_buf = []
+        if is_ld:
+            self.jsonld.append((start, text))
+            return
+        pattern = CSS_URL_RE if kind == "style" else SCRIPT_PATH_RE
+        what = "CSS url()" if kind == "style" else "script path"
+        for m in pattern.finditer(text):
+            self.refs.append((start + text.count("\n", 0, m.start()), what, m.group(1)))
 
 
 def meta_value(metas, name: str) -> str | None:
@@ -159,6 +194,54 @@ def local_src_path(src: str) -> str | None:
     return s.lstrip("/") if s else None
 
 
+_DIR_NAMES: dict[str, list[str]] = {}
+
+
+def _names_in(directory: str) -> list[str]:
+    if directory not in _DIR_NAMES:
+        try:
+            _DIR_NAMES[directory] = os.listdir(directory)
+        except OSError:
+            _DIR_NAMES[directory] = []
+    return _DIR_NAMES[directory]
+
+
+def spelled_on_disk(rel: str, base: Path) -> str | None:
+    """How a path relative to `base` is spelled on disk, matching letter case loosely.
+
+    Returns None when nothing matches in any case. Reads directory listings rather
+    than asking the filesystem, so it behaves the same on case-insensitive macOS
+    and case-sensitive Linux.
+    """
+    norm = os.path.normpath(rel)
+    if norm.startswith(".."):
+        return None  # outside the site
+    current = str(base)
+    spelled: list[str] = []
+    for part in Path(norm).parts:
+        names = _names_in(current)
+        if part not in names:
+            folded = [n for n in names if n.lower() == part.lower()]
+            if not folded:
+                return None
+            part = folded[0]
+        spelled.append(part)
+        current = os.path.join(current, part)
+    return "/".join(spelled)
+
+
+def case_mismatch(ref: str, base: Path) -> str | None:
+    """If `ref` names a local file that exists only under different letter case,
+    return the on-disk spelling; otherwise None (fine, external, or missing)."""
+    rel = local_src_path(ref)
+    if rel is None:
+        return None
+    actual = spelled_on_disk(rel, base)
+    if actual is None or actual == Path(os.path.normpath(rel)).as_posix():
+        return None
+    return actual
+
+
 def check_cdn_pin(src: str) -> str | None:
     m = CDN_RE.match(src.strip())
     if not m:
@@ -208,6 +291,14 @@ def audit_page(path: Path, findings: list[str]) -> bool:
                 target = path.parent / rel
                 if not target.is_file():
                     report(f"line {line}: <img> src {src!r} does not exist")
+                else:
+                    p.refs.append((line, "<img> src", src))
+
+    # Letter case of local file references (GitHub Pages is case-sensitive)
+    for line, what, ref in p.refs:
+        actual = case_mismatch(ref, path.parent)
+        if actual:
+            report(f"line {line}: {what} {ref!r} differs in letter case from the file on disk, {actual!r}")
 
     # Indexable-page head requirements
     robots = (meta_value(p.metas, "robots") or "").strip().lower()
@@ -230,6 +321,19 @@ def audit_page(path: Path, findings: list[str]) -> bool:
                 report(msg)
 
     return is_indexable(path, p.metas)
+
+
+def audit_stylesheet(path: Path, findings: list[str]) -> None:
+    """Letter-case check for url() references in a stylesheet."""
+    if not path.is_file():
+        return
+    text = path.read_text(encoding="utf-8", errors="replace")
+    for m in CSS_URL_RE.finditer(text):
+        actual = case_mismatch(m.group(1), path.parent)
+        if actual:
+            line = text.count("\n", 0, m.start()) + 1
+            findings.append(f"{path}: line {line}: url() {m.group(1)!r} differs in letter case "
+                            f"from the file on disk, {actual!r}")
 
 
 def audit_sitemap(indexable: set[str], findings: list[str]) -> None:
@@ -283,6 +387,7 @@ def main(argv: list[str]) -> int:
     for page in pages:
         if audit_page(page, findings):
             indexable.add(page.name)
+    audit_stylesheet(Path("style.css"), findings)
     audit_sitemap(indexable, findings)
 
     for line in findings:

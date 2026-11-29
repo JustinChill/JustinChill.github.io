@@ -39,7 +39,7 @@
   <meta content="US Presidents assassinations graphic." property="og:image:alt">
 
   <meta name="datePublished" content="2024-10-06">
-  <meta name="dateModified" content="2026-11-26">
+  <meta name="dateModified" content="2026-11-28">
 
   <!-- Twitter tags -->
   <meta name="twitter:card" content="summary_large_image">
@@ -73,8 +73,8 @@
     }
 
     #line .notes line {
-      stroke: currentColor;
-      stroke-opacity: .5;
+      stroke: var(--text-color);
+      stroke-opacity: .55;
     }
 
     #legend .legend-label {
@@ -126,7 +126,7 @@
   "headline": "U.S. Presidential Assassination Attempts & Plots",
   "description": "A data visualization timeline of U.S. presidential assassination attempts and plots, from Andrew Jackson in 1835 to modern day.",
   "datePublished": "2024-10-06",
-  "dateModified": "2026-11-26",
+  "dateModified": "2026-11-28",
   "author": {
     "@type": "Person",
     "name": "Justin Chill",
@@ -433,8 +433,11 @@ Donald J. Trump,2024,Republican,Survived,Yes,https://upload.wikimedia.org/wikipe
         // Never cover a dot or another label. Of the rest, take the spot that crosses the fewest lines
         // (label or leader), then the closest; the order above breaks ties
         const onDot = b => dots.some(([qx, qy]) => qx > b.x - 5 && qx < b.x + b.w + 5 && qy > b.y - 5 && qy < b.y + b.h + 5);
+        // A label must sit nearer its own dot than any other, or it reads as the other one's
+        const gap = (b, [qx, qy]) => Math.hypot(Math.max(b.x - qx, 0, qx - b.x - b.w), Math.max(b.y - qy, 0, qy - b.y - b.h));
+        const misleads = b => dots.some(q => (q[0] !== px || q[1] !== py) && gap(b, q) < gap(b, [px, py]) + 4);
         const cost = (b, i) => 40 * lines.filter(l => crosses(b, l)).length
-          + (b.leader ? 30 * lines.filter(l => meets(l, b.leader)).length + 4 : 0) + b.d * .5 + i * .01;
+          + (b.leader ? 30 * lines.filter(l => meets(l, b.leader)).length + 4 : 0) + (misleads(b) ? 100 : 0) + b.d * .5 + i * .01;
         const pool = spots.map((b, i) => [b, i]).filter(([b]) => inside(b) && !clashes(b) && !onDot(b) && !(b.leader && taken.some(t => crosses(t, b.leader))));
         const best = d3.least(pool, ([b, i]) => cost(b, i));
         if (!best) continue;
