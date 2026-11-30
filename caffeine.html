@@ -38,7 +38,7 @@
     property="og:image:alt">
 
   <meta name="datePublished" content="2024-09-06">
-  <meta name="dateModified" content="2025-08-06">
+  <meta name="dateModified" content="2026-11-29">
 
   <!-- Twitter tags -->
   <meta name="twitter:card" content="summary_large_image">
@@ -83,6 +83,31 @@
       width: 100vw;
       margin-left: calc(50% - 50vw);
       margin-bottom: 2rem;
+    }
+
+    /* On wide screens the side nav is fixed over the top of the page. Over the brown banner the site's pale nav
+       was a light box, so on this page it's coffee-coloured: it blends into the banner, and below it reads as a
+       brown panel on the page. */
+    /* (html[data-theme] and !important so this also beats style.css's dark-mode nav rules) */
+    @media (min-width: 1024px) {
+      html[data-theme] nav.nav {
+        background-color: #4e342e !important;
+        border-radius: 12px;
+      }
+
+      html[data-theme] nav.nav .nav__item,
+      html[data-theme] nav.nav #theme-toggle {
+        color: rgba(255, 255, 255, 0.82) !important;
+      }
+
+      html[data-theme] nav.nav .nav__item:hover,
+      html[data-theme] nav.nav #theme-toggle:hover {
+        color: #ffffff !important;
+      }
+
+      html[data-theme] nav.nav :focus-visible {
+        outline-color: #ffffff;
+      }
     }
 
     .caffeine-banner .article-hero {
@@ -835,7 +860,7 @@
   "headline": "Caffeine Overload: Analyzing Caffeine in Foods",
   "description": "An exploratory data visualization comparing caffeine content (in mg) across food, beverage, and over-the-counter medication categories—including energy drinks, coffee, tea, soft drinks, and chocolate—using data from NCBI and Wikipedia.",
   "datePublished": "2024-09-06",
-  "dateModified": "2025-08-06",
+  "dateModified": "2026-11-29",
   "inLanguage": "en-US",
   "articleSection": "Data Visualization",
   "keywords": [
@@ -897,30 +922,30 @@
 
 <body>
   <a class="skip-link screen-reader-text" href="#content">Skip to content</a>
-  <nav class="nav" role="navigation">
+  <nav class="nav" aria-label="Main">
     <div class="nav__list">
       <a href="index.html" class="nav__item" aria-label="Homepage">Home</a>
       <a href="blog.html" class="nav__item" aria-label="Blog section">Blog</a>
       <a href="now.html" class="nav__item" aria-label="Now page">Now</a>
     
       <!-- Theme Toggle Button -->
-      <button id="theme-toggle" class="nav__item focus:outline-none flex items-center justify-center p-0.5" aria-label="Toggle theme" style="background: transparent; border: none; cursor: pointer;">
+      <button id="theme-toggle" class="nav__item focus:outline-none flex items-center justify-center p-0.5" aria-label="Toggle theme" aria-pressed="false" style="background: transparent; border: none; cursor: pointer;">
         <span id="theme-toggle-light-icon" class="hidden">
           <!-- Sun Icon -->
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m12.728 12.728l.707.707M12 8a4 4 0 100 8 4 4 0 000-8z"></path>
           </svg>
         </span>
         <span id="theme-toggle-dark-icon" class="hidden">
           <!-- Moon Icon -->
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
           </svg>
         </span>
       </button>
     </div>
     <div class="nav__list">
-      <a href="https://linkedin.com/in/justinrichardhill/" class="nav__item" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://linkedin.com/in/justinrichardhill/" class="nav__item" target="_blank" rel="noopener noreferrer">LinkedIn<span class="visually-hidden"> (opens in new tab)</span></a>
       <a href="#" class="nav__item js-email-link">Email</a>
     </div>
   </nav>
@@ -1008,25 +1033,30 @@
       <h3>Amount of caffeine (mg.) in different foods</h3>
       <figure id="caffeine_bar"
         aria-label="Bar chart showing the amount of caffeine (in mg) for various food items, ranging from energy drinks to chocolate.">
-        <figcaption class="right">Data: <a href="https://en.wikipedia.org/wiki/Caffeine">Wikipedia</a></figcaption>
+        <figcaption class="right">Data: <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4462044/table/T2/?report=objectonly">National Center for Biotechnology Information</a>, via r/dataisbeautiful’s July 2019 DataViz Battle.</figcaption>
       </figure>
 
       <p>The Reddit community <a href="https://www.reddit.com/r/dataisbeautiful/">Dataisbeautiful</a> used to host a
-        "data visualization" battle, in which readers are challenged to work with a new dataset. July 2019's data battle
-        challenges us to visualize the amount of caffeine in different foods. Data provided by the <a
+        "data visualization" battle, in which readers were challenged to work with a new dataset. July 2019's battle
+        asked for the amount of caffeine in different foods. Data provided by the <a
           href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4462044/table/T2/?report=objectonly">National Center for
           Biotechnology Information</a>.</p>
+      <p>Two things to keep in mind. The amounts are per serving, and a 16-ounce energy drink is a bigger serving than an
+        8-ounce cup of coffee. And the list is a snapshot: it still has OK Soda, which Coca-Cola dropped in the 1990s, and
+        some medicines have changed their doses since; two Excedrin Extra Strength tablets now hold 130 mg.</p>
       <span class="header-tag"><img src="imgs/tag.svg" alt="" aria-hidden="true" loading="lazy" decoding="async"></span>
       <h3>Caffeine distribution by class</h3>
       <figure id="caffeine_box"
         aria-label="Box plot compares caffeine content (mg) across five classes: Energy Drink, Medication, Hot Drink, Soft Drink, and Chocolate. Ranges vary, with Energy Drinks showing the highest and most variable caffeine levels.">
+        <figcaption class="right">Same data as above, in milligrams per serving.</figcaption>
       </figure>
-      <p>It's clear that energy drinks contain the most amount of caffeine, on average, than any other category.</p>
+      <p>Energy drinks contain more caffeine per serving, on average, than any other category. Milligrams per serving, and servings differ: a cup of coffee or tea, a can or bottle of soda or energy drink, one dose of a medicine.</p>
 
       <span class="header-tag"><img src="imgs/tag.svg" alt="" aria-hidden="true" loading="lazy" decoding="async"></span>
       <h3>Caffeine in the "Hot Drink" class</h3>
       <figure id="caffeine_class"
-        aria-label="Bar chart comparing caffeine levels in different hot drinks, specifically highlighting the difference between teas and coffees.">
+        aria-label="Bar chart of caffeine in eight hot drinks: percolated coffee 120 mg, drip coffee 100, instant coffee 90, black tea 70, green tea 35, hot cocoa 13, brewed decaf 5 and instant decaf 3.">
+        <figcaption class="right">Same data as above, in milligrams per serving.</figcaption>
       </figure>
       <p>Looking at the difference in caffeine levels between teas and coffee.</p>
 
@@ -1034,6 +1064,7 @@
       <h3>Caffeine amount by class</h3>
       <figure id="caffeine_facet"
         aria-label="Facet plot showing the distribution of caffeine content within each food category (Energy Drink, Medication, Hot Drink, Soft Drink, Chocolate).">
+        <figcaption class="right">Same data as above, in milligrams per serving.</figcaption>
       </figure>
       <p>This view of the data helps to better show the distribution within each category.</p>
 
@@ -1070,7 +1101,7 @@
     <div>
       <p>Justin Chill &copy; 2026</p>
       <span><a href="https://github.com/JustinChill/JustinChill.github.io" target="_blank" rel="noopener noreferrer"><img src="imgs/github.svg"
-            alt="GitHub logo" class="icon" loading="lazy" decoding="async">Source code</a></span>
+            alt="" class="icon" width="16" height="16" loading="lazy" decoding="async">Source code<span class="visually-hidden"> (opens in new tab)</span></a></span>
     </div>
   </footer>
   <script src="https://cdn.jsdelivr.net/npm/d3@7.9.2/dist/d3.min.js"></script>
@@ -1183,6 +1214,7 @@
         color: {
           type: "categorical",
           scheme: scheme,
+          legend: true,
         },
         y: {
           label: null,
@@ -1254,46 +1286,53 @@
         ]
       };
 
+      const hotDrinks = caffeineData.filter(d => d.Class === "Hot Drink");
       const caffeine_class = {
         width: width,
-        marginBottom: isMobile ? 95 : 75,
-        marginLeft: isMobile ? 35 : 45,
-        marginRight: 15,
+        marginLeft: isMobile ? 130 : 150,
+        marginRight: isMobile ? 50 : 60,
         style: {
           fontSize: (isMobile ? 11 : size) + "px",
           background: "transparent",
         },
         x: {
-          tickRotate: -35,
-          tickSize: 0,
-          label: null,
-          lineWidth: 8,
+          grid: true,
+          nice: true,
+          label: "Caffeine (mg) →",
         },
         y: {
-          grid: true,
+          label: null,
           tickSize: 0,
-          anchor: "left",
-          labelAnchor: "top",
-          ticks: 4,
-          nice: true,
+          domain: d3.sort(hotDrinks, d => -d["Caffeine (mg)"]).map(d => d.Item),
+        },
+        color: {
+          type: "categorical",
+          scheme: scheme,
+          // every class, in the same (alphabetical) order as the other charts, so hot drinks keep their colour
+          domain: [...new Set(caffeineData.map(d => d.Class))].sort(),
         },
         marks: [
-          Plot.barY(caffeineData.filter(d => (d.Class === "Hot Drink")), {
-            x: "Item",
-            y: "Caffeine (mg)",
+          Plot.barX(hotDrinks, {
+            x: "Caffeine (mg)",
+            y: "Item",
+            inset: 1,
             fill: "Class",
             tip: {
               opacity: 1,
               textPadding: 10,
               lineHeight: 1.65,
             },
-            sort: {
-              x: "-y"
-            }
+          }),
+          Plot.text(hotDrinks, {
+            x: "Caffeine (mg)",
+            y: "Item",
+            text: (d) => `${d["Caffeine (mg)"]} mg`,
+            textAnchor: "start",
+            fill: "currentColor",
+            dx: 5
           })
         ]
       };
-
       const caffeine_facet = {
         width: Math.max(width - 20, 300),
         marginLeft: isMobile ? 35 : 45,

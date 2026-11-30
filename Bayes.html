@@ -32,21 +32,17 @@
   <meta property="og:locality" content="New York">
   <meta property="og:region" content="NY">
   <meta property="og:country_name" content="USA">
-  <meta
-    content="https://ik.imagekit.io/upgrad1/abroad-images/imageCompo/images/Importance_of_Bayes_Theorem_visual_selection_3_AA5S99.png"
-    property="og:image">
-  <meta content="In praise of Bayes." property="og:image:alt">
+  <meta content="https://justinchill.com/imgs/cover/bayes_town_cover.webp" property="og:image">
+  <meta content="A town of 10,000 people split by a test that is 99% accurate: 100 are sick and 99 of them test positive; 9,900 are healthy and 99 of them test positive too, so a positive test means a 50% chance of being sick." property="og:image:alt">
 
   <meta name="datePublished" content="2024-05-16">
-  <meta name="dateModified" content="2025-08-06">
+  <meta name="dateModified" content="2026-11-30">
 
   <!-- Twitter tags -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Bayes’ Theorem: Intuition, Math &amp; Examples">
   <meta name="twitter:description" content="An intuitive guide to Bayes’ Theorem with interactive calculators, medical diagnosis examples, the Blue Cab problem, and real-world applications.">
-  <meta
-    content="https://ik.imagekit.io/upgrad1/abroad-images/imageCompo/images/Importance_of_Bayes_Theorem_visual_selection_3_AA5S99.png"
-    property="twitter:image">
+  <meta name="twitter:image" content="https://justinchill.com/imgs/cover/bayes_town_cover.webp">
 
   <link rel="canonical" href="https://justinchill.com/Bayes.html">
   <link rel="preload" href="fonts/CamphorPro-Regular.woff2" as="font" type="font/woff2" crossorigin>
@@ -59,71 +55,143 @@
   <meta name="color-scheme" content="light dark">
 
   <style type="text/css">
-    :root {
-      --darkGrey: rgba(166, 158, 176);
-      --lightGrey: rgba(239, 239, 242);
-      --gold: rgba(242, 226, 205);
-      --medGrey: rgba(218, 218, 227);
-    }
-
-    pre:before {
-      content: none;
-    }
-
-    form#bayesForm {
+    /* The calculator and the town of 10,000 it draws */
+    .bayes {
+      --pos: #c2410c;
+      margin: var(--spacer-3) 0;
+      padding: 1rem;
+      border: 1px solid color-mix(in srgb, var(--text-color) 15%, transparent);
       border-radius: 8px;
-      box-shadow: var(--shadow, 0 4px 12px rgba(0, 0, 0, 0.1));
-      background-color: var(--lightGrey);
-      border: 1px solid var(--medGrey);
-      padding: 20px;
-      margin: 1.5rem 0;
-      max-width: 480px;
+      background: var(--surface-subtle);
     }
 
-    .form-group {
-      margin-bottom: 12px;
+    html[data-theme="dark"] .bayes {
+      --pos: #fb923c;
+    }
+
+    .bayes__form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+      gap: 0.75rem;
+    }
+
+    .bayes__form label {
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      justify-content: space-between;
+      gap: 0.3rem;
+      font-family: var(--font-main);
+      font-size: 0.85rem;
+      line-height: 1.25;
+      color: var(--text-color);
     }
 
-    .form-group label {
-      font-weight: 600;
-      font-size: 0.95rem;
+    .bayes__unit {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: inherit;
     }
 
-    .form-group input {
-      padding: 8px 12px;
-      border: 1px solid var(--darkGrey);
-      border-radius: 4px;
+    .bayes__form input {
+      width: 6rem;
+      padding: 0.35rem 0.5rem;
       font-size: 1rem;
+      color: var(--text-color);
+      background: var(--bg-color);
+      border: 1px solid var(--muted-color);
+      border-radius: 4px;
+    }
+
+    .tree {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      row-gap: 2rem;
+      column-gap: 0.4rem;
+      margin: 1.5rem 0 1.25rem;
+      text-align: center;
+    }
+
+    .tree__lines {
+      position: absolute;
+      inset: 0;
       width: 100%;
-      box-sizing: border-box;
+      height: 100%;
+      overflow: visible;
     }
 
-    .btn-calculate {
-      padding: 8px 16px;
-      background-color: var(--theme-color, #4C63B6);
-      color: #fff;
-      border: none;
-      border-radius: 4px;
-      font-size: 1rem;
-      font-weight: 600;
-      cursor: pointer;
-      margin-top: 8px;
+    .tree__lines line {
+      stroke: var(--muted-color);
+      stroke-width: 1.5;
     }
 
-    .btn-calculate:hover {
-      opacity: 0.9;
+    .tree__node {
+      position: relative;
+      justify-self: center;
+      min-width: 0;
+      padding: 0.35rem 0.5rem;
+      border: 1px solid color-mix(in srgb, var(--text-color) 25%, transparent);
+      border-radius: 6px;
+      background: var(--bg-color);
+      font-family: var(--font-main);
+      font-size: 0.8rem;
+      line-height: 1.2;
+      color: var(--text-color);
     }
 
-    #result {
-      font-weight: 500;
-      margin-top: 12px;
-      padding: 12px 16px;
-      background-color: rgba(76, 99, 182, 0.08);
-      border-left: 4px solid var(--theme-color, #4C63B6);
-      border-radius: 4px;
+    .tree__node b {
+      display: block;
+      font-size: 1.1rem;
+      font-weight: 800;
+    }
+
+    .tree__node.is-pos {
+      border-color: var(--pos);
+      background: color-mix(in srgb, var(--pos) 14%, var(--bg-color));
+    }
+
+    .tree__node.is-pos b {
+      color: var(--pos);
+    }
+
+    .tree__all {
+      grid-column: 1 / -1;
+    }
+
+    .tree__sick {
+      grid-column: 1 / 3;
+    }
+
+    .tree__well {
+      grid-column: 3 / 5;
+    }
+
+    @media (max-width: 420px) {
+      .tree {
+        column-gap: 0.25rem;
+      }
+
+      .tree__node {
+        padding: 0.3rem 0.25rem;
+      }
+
+      .tree__node b {
+        font-size: 1rem;
+      }
+    }
+
+    .bayes__result {
+      margin: 0;
+      font-family: var(--font-main);
+    }
+
+    .bayes__result b {
+      color: var(--pos);
+    }
+
+    .math {
+      overflow-x: auto;
     }
   </style>
 
@@ -134,7 +202,7 @@
   "headline": "Bayes’ Theorem: Intuition, Math & Examples",
   "description": "An intuitive guide to Bayes’ Theorem with interactive calculators, medical diagnosis examples, the Blue Cab problem, and real-world applications.",
   "datePublished": "2024-05-16",
-  "dateModified": "2025-08-06",
+  "dateModified": "2026-11-30",
   "author": {
     "@type": "Person",
     "name": "Justin Chill",
@@ -156,37 +224,59 @@
     ]
   },
   "mainEntityOfPage": "https://justinchill.com/Bayes.html",
-  "image": "https://ik.imagekit.io/upgrad1/abroad-images/imageCompo/images/Importance_of_Bayes_Theorem_visual_selection_3_AA5S99.png"
+  "image": "https://justinchill.com/imgs/cover/bayes_town_cover.webp",
+  "citation": [
+    {
+      "@type": "Article",
+      "headline": "What is Bayes's theorem, and how can it be used to assign probabilities to questions such as the existence of God? What scientific value does it have?",
+      "author": { "@type": "Person", "name": "Chris Wiggins" },
+      "publisher": { "@type": "Organization", "name": "Scientific American" },
+      "datePublished": "2006-12-04",
+      "url": "https://www.scientificamerican.com/article/what-is-bayess-theorem-an/"
+    },
+    {
+      "@type": "Article",
+      "headline": "An Intuitive (and Short) Explanation of Bayes' Theorem",
+      "publisher": { "@type": "Organization", "name": "BetterExplained" },
+      "url": "https://betterexplained.com/articles/an-intuitive-and-short-explanation-of-bayes-theorem/"
+    },
+    {
+      "@type": "Book",
+      "name": "Thinking, Fast and Slow",
+      "author": { "@type": "Person", "name": "Daniel Kahneman" },
+      "datePublished": "2011"
+    }
+  ]
 }
   </script>
 </head>
 
 <body>
   <a class="skip-link screen-reader-text" href="#content">Skip to content</a>
-  <nav class="nav" role="navigation">
+  <nav class="nav" aria-label="Main">
     <div class="nav__list">
       <a href="index.html" class="nav__item" aria-label="Homepage">Home</a>
       <a href="blog.html" class="nav__item" aria-label="Blog section">Blog</a>
       <a href="now.html" class="nav__item" aria-label="Now page">Now</a>
     
       <!-- Theme Toggle Button -->
-      <button id="theme-toggle" class="nav__item focus:outline-none flex items-center justify-center p-0.5" aria-label="Toggle theme" style="background: transparent; border: none; cursor: pointer;">
+      <button id="theme-toggle" class="nav__item focus:outline-none flex items-center justify-center p-0.5" aria-label="Toggle theme" aria-pressed="false" style="background: transparent; border: none; cursor: pointer;">
         <span id="theme-toggle-light-icon" class="hidden">
           <!-- Sun Icon -->
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m12.728 12.728l.707.707M12 8a4 4 0 100 8 4 4 0 000-8z"></path>
           </svg>
         </span>
         <span id="theme-toggle-dark-icon" class="hidden">
           <!-- Moon Icon -->
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
           </svg>
         </span>
       </button>
     </div>
     <div class="nav__list">
-      <a href="https://linkedin.com/in/justinrichardhill/" class="nav__item" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://linkedin.com/in/justinrichardhill/" class="nav__item" target="_blank" rel="noopener noreferrer">LinkedIn<span class="visually-hidden"> (opens in new tab)</span></a>
       <a href="#" class="nav__item js-email-link">Email</a>
     </div>
   </nav>
@@ -197,234 +287,196 @@
         <p class="article-category">Post</p>
         <h1 class="article-title">What is Bayes’ Theorem?</h1>
       </div>
-      <img
-        src="https://ik.imagekit.io/upgrad1/abroad-images/imageCompo/images/Importance_of_Bayes_Theorem_visual_selection_3_AA5S99.png"
-        alt="Importance of Bayes Theorem visual diagram" loading="lazy" class="rounded">
-      <p>Bayes’ Theorem is a way of finding a probability when we know certain other probabilities. </p>
-      <p>Suppose a patient goes to see their doctor. The doctor performs a test with 99 percent reliability&mdash;that
-        is, 99% of people who are sick test positive and 99% of healthy people test negative. The doctor knows that only
-        1% of the people in the country are sick. Now the question is: if the patient tests positive, what are the
-        chances the patient is sick?</p>
-      <p>The intuitive answer is 99 percent, but the <strong>correct answer is 50 percent</strong>. Bayes provides us a
-        framework to understand why. He stated the defining relationship expressing the probability you test positive
-        AND are sick as the product of the likelihood that you test positive GIVEN that you are sick and the "prior"
-        probability that you are sick. Said another way, the probability the patient is sick, prior to specifying a
-        particular patient and administering the test. Bayes’s theorem defines the relationship between <em>what we
-          know</em> and <em>what we want to know</em> in this problem. What we are given (what we know) is
-        <code>p(+|s)</code>, which a mathematician would read as "<em>the probability of testing positive given that you
-          are sick</em>". What we want to know is <code>p(s|+)</code>, or "<em>the probability of being sick given that
-          you tested positive</em>."</p>
-      <img src="https://betterexplained.com/ColorizedMath/img/Bayes_Theorem.png" alt="Bayes Theorem annotated." loading="lazy" decoding="async" />
-      <p>Rather than relying on Bayes's math to help us with this, let's consider another example. Imagine that the
-        above story takes place in a small city, with 10,000 people. From the prior <code>p(s)=0.01</code>, we know that
-        1 percent, or 100 people, are sick, and 9,900 are healthy. If we administer the test to everyone, the most
-        probable result is that 99 of the 100 sick people test positive. Since the test has a 1 percent error rate,
-        however, <strong>it is also probable</strong> that 99 of the healthy people test positive. Now if the doctor
-        sends everyone who tests positive to the hospital, there will be an equal number of healthy and sick patients.
-        If you meet one, even though you are armed with the information that the patient tested positive, there is only
-        a 50 percent chance this person is <em>actually</em> sick.</p>
+      <p>Bayes’ theorem tells you how much a piece of evidence should change your mind. It turns what you usually know,
+        how likely the evidence is if something is true, into what you want to know: how likely that something is, now
+        that you have seen the evidence.</p>
+      <p>Take a doctor with a test that is 99% accurate. It catches 99 of every 100 sick people and clears 99 of every
+        100 healthy ones. One person in 100 has the disease. A patient tests positive. How likely is it that they are
+        sick?</p>
+      <p>Most people say 99%. The answer is <strong>50%</strong>.</p>
+
+      <h2>Count people, not percentages</h2>
+      <p>Picture a town of 10,000. One in 100 is sick, so 100 people are sick and 9,900 are well. Test everyone. The
+        test finds 99 of the 100 sick people. It also wrongly flags 1% of the healthy ones, which is another 99 people.
+        That makes 198 positive results, and only half of them belong to someone who is sick.</p>
+      <figure class="bayes" aria-labelledby="bayes-cap">
+        <form class="bayes__form" id="bayesForm">
+          <label for="probDisease">Share of people who are sick
+            <span class="bayes__unit"><input type="number" id="probDisease" value="1" min="0" max="100" step="any"
+                inputmode="decimal"> %</span></label>
+          <label for="truePositive">Sick people who test positive
+            <span class="bayes__unit"><input type="number" id="truePositive" value="99" min="0" max="100" step="any"
+                inputmode="decimal"> %</span></label>
+          <label for="falsePositive">Healthy people who test positive
+            <span class="bayes__unit"><input type="number" id="falsePositive" value="1" min="0" max="100" step="any"
+                inputmode="decimal"> %</span></label>
+        </form>
+        <div class="tree" id="tree" aria-hidden="true">
+          <svg class="tree__lines"></svg>
+          <div class="tree__node tree__all" data-node="all"><b data-n="all">10,000</b> people</div>
+          <div class="tree__node tree__sick" data-node="sick"><b data-n="sick">100</b> sick</div>
+          <div class="tree__node tree__well" data-node="well"><b data-n="well">9,900</b> healthy</div>
+          <div class="tree__node is-pos" data-node="tp"><b data-n="tp">99</b> test positive</div>
+          <div class="tree__node" data-node="fn"><b data-n="fn">1</b> test negative</div>
+          <div class="tree__node is-pos" data-node="fp"><b data-n="fp">99</b> test positive</div>
+          <div class="tree__node" data-node="tn"><b data-n="tn">9,801</b> test negative</div>
+        </div>
+        <p class="bayes__result" id="result" aria-live="polite">Of 10,000 people, 100 are sick and 99 of them test
+          positive. 9,900 are healthy and 99 of them test positive too. So of the 198 positive tests, 99 are sick:
+          <b>50%</b>.</p>
+        <figcaption id="bayes-cap">A town of 10,000 people, all tested. Change the numbers to see the counts move.
+        </figcaption>
+      </figure>
+      <p>Nothing is wrong with the test. What drags the answer down is how rare the disease is: 1% of 9,900 healthy
+        people is as many as 99% of 100 sick ones. That starting share, how common the condition is before anyone is
+        tested, is called the <em>prior</em> or the base rate, and it matters as much as the test.</p>
+      <p>Move the doctor to a town where one person in 200 is sick, with the same test, and a positive result now
+        means only a one-in-three chance of being sick (set the first box to 0.5). The test hasn’t changed; the prior
+        has, and the doctor has to update it.</p>
+
+      <h2>The formula</h2>
+      <p>Write S for sick and + for a positive test. Bayes’ theorem says:</p>
+      <div class="math">\[ P(S \mid +) = \frac{P(+ \mid S)\,P(S)}{P(+)} \]</div>
       <ul>
-        <li>
-          <p><strong>Tests are not the event.</strong> We have a cancer <em>test</em>, separate from the event of
-            actually having cancer. We have a <em>test</em> for spam, separate from the event of actually having a spam
-            message.</p>
-        </li>
+        <li>\(P(S)\) is the prior: 1% of people are sick.</li>
+        <li>\(P(+ \mid S)\) is the likelihood: 99% of sick people test positive.</li>
+        <li>\(P(+)\) is the share of everyone who tests positive, sick or not:
+          \(0.99 \times 0.01 + 0.01 \times 0.99 = 0.0198\)</li>
+        <li>\(P(S \mid +)\), the posterior, is the answer: \(0.0099 / 0.0198 = 50\%\)</li>
       </ul>
-      <p>Now imagine the doctor moves to another country, performing the same test, with the same likelihood
-        <code>(p(+|s))</code>, and, for that matter, the same success rate for healthy people, which we might call
-        <code>p(-|h)</code>, "<em>the probability of scoring negative given that one is healthy</em>." In our example
-        city, however, we suppose that only one in every 200 people is sick. If a new patient tests positive, it is
-        actually more probable that the patient is healthy than sick. The doctor needs to update the prior.</p>
-      <form id="bayesForm">
-        <div class="form-group">
-          <label for="probDisease">P(D): Probability of Disease (%)</label>
-          <input type="number" id="probDisease" name="probDisease" value="1" min="0" max="100" step="any" required>
-        </div>
+      <p>The town above is the same sum done with people instead of fractions: 99 out of 198.</p>
 
-        <div class="form-group">
-          <label for="truePositive">P(T | D): True Positive Rate (%)</label>
-          <input type="number" id="truePositive" name="truePositive" value="99" min="0" max="100" step="any" required>
-        </div>
+      <h2>The blue cab</h2>
+      <p>Daniel Kahneman tells another version in <cite>Thinking, Fast and Slow</cite>, from his work with Amos
+        Tversky<a href="#kahneman" aria-describedby="footnote-label" id="kahneman-ref"></a>. A cab hits someone at
+        night and drives off. The city’s cabs are 85% Green and 15% Blue. A witness says the cab was Blue, and when
+        tested in the same conditions the witness named the colour correctly 80% of the time. How likely is it that
+        the cab really was Blue?</p>
+      <p>Count 100 cabs. 15 are Blue, and the witness would call 12 of them Blue. 85 are Green, and the witness would
+        wrongly call 17 of them Blue. Of the 29 cabs the witness would call Blue, 12 are: <strong>41%</strong>. The
+        witness is right four times in five, but Blue cabs are so few that a “Blue” sighting is still more likely wrong
+        than right.</p>
+      <p>Evidence adds up, though. If a second witness, just as reliable and independent of the first, also says
+        Blue, start from 41% instead of 15% and the chance rises to 74%. Make Blue cabs rarer instead, 1% of the fleet,
+        and one 80%-reliable witness leaves you at about 4%.</p>
 
-        <div class="form-group">
-          <label for="falsePositive">P(T | ~D): False Positive Rate (%)</label>
-          <input type="number" id="falsePositive" name="falsePositive" value="1" min="0" max="100" step="any" required>
-        </div>
+      <h2>Can it weigh the existence of God?</h2>
+      <p>People have tried, as Chris Wiggins explained in <cite>Scientific American</cite><a href="#wiggins"
+          aria-describedby="footnote-label" id="wiggins-ref"></a>. The philosopher Richard Swinburne put the
+        probability that God exists above 50% in 1979, starting from even odds because there are two choices, God or
+        no God. In 2003 he put the probability of the resurrection at about 97%. Richard Dawkins objected in
+        <cite>The God Delusion</cite>. His quarrel was not with the theorem, whose proof is short and sound, but with
+        the inputs, which he called “personal judgments, turned into numbers for the sake of the exercise.” He also
+        disputed the even odds: people have believed in countless gods and spirits, and every extra option shrinks the
+        prior for any one of them.</p>
+      <p>Thomas Bayes, a Presbyterian minister, stayed out of it. He died in 1761, and his essay was read to the Royal
+        Society by his friend Richard Price in 1763. It works through a problem about chance, with balls rolled across
+        a table, and never mentions God (<a href="https://bayes.wustl.edu/Manual/an.essay.pdf">read it here</a>).</p>
 
-        <button type="button" class="btn-calculate" onclick="calculateBayes()">Calculate</button>
-      </form>
-      <p id="result"></p>
-      <h2>What is the probability of the existence of God? What scientific value does it have?</h2>
-      <p>Scientific analysis of religion is always a popular topic. In Richard Dawkins's book, <em>The God
-          Delusion,</em> he argues specifically <strong>against</strong> the use of Bayes's theorem for assigning a
-        probability to God's existence. Arguments employing Bayes's theorem calculate the probability of God given our
-        experiences in the world (the existence of evil, religious experiences, etc.) and assign numbers to the
-        likelihood of these facts given existence or nonexistence of God, as well as to the prior belief of God's
-        existence--the probability we would assign to the existence of God if we had no data from our experiences.
-        Dawkins's argument is not with the veracity of Bayes's theorem itself, whose proof is direct and unassailable,
-        but rather with the lack of data to put into this formula by those employing it to argue for the existence of
-        God. The equation is perfectly accurate, but the numbers inserted are, to quote Dawkins, "<em>not measured
-          quantities but personal judgments, turned into numbers for the sake of the exercise</em>."</p>
-      <p>This is mildly salacious but hardly novel. Richard Swinburne, for example, a philosopher of science turned
-        philosopher of religion (and Dawkins's colleague at Oxford), estimated the probability of God's existence to be
-        more than 50 percent in 1979 and, in 2003, <a href="https://philpapers.org/rec/SWIITA">calculated the
-          probability</a> of the resurrection [presumably of both Jesus and his followers] to be "something like 97
-        percent." (Swinburne assigns God a prior probability of 50 percent since there are only two choices: God exists
-        or does not. Dawkins, on the other hand, believes "<em>there's an infinite number of things that some people at
-          one time or another have believed in ... God, Flying Spaghetti Monster, fairies, or whatever</em>," which
-        would correspondingly lower each outcome's prior probability.) In reviewing the history of Bayes's theorem and
-        theology, one might wonder what Reverend Bayes had to say about this, and whether Bayes introduced his theorem
-        as part of a similar argument for the existence of God. But the good reverend said nothing on the subject, and
-        his theorem was introduced <a href="https://www.britannica.com/topic/Bayess-theorem">posthumously</a> as part of
-        his solution to predicting the probability of an event given specific conditions. In fact, while there is plenty
-        of material on lotteries and hyperbolic logarithms, there is no mention of God in Bayes's "<em>Essay towards
-          Solving a Problem in the Doctrine of Chances,</em>" presented after his death to the Royal Society of London
-        in 1763 (<a href="https://bayes.wustl.edu/Manual/an.essay.pdf">read it here</a>).</p>
-      <p>One primary scientific value of Bayes's theorem today is in comparing models to data and selecting the best
-        model given those data. For example, imagine two mathematical models, A and B, from which one can calculate the
-        likelihood of any data given the model <code>(p(D|A)</code> and <code>p(D|B))</code>. For example, model A might
-        be one in which spacetime is 11-dimensional, and model B one in which spacetime is 26-dimensional. Once I have
-        performed a quantitative measurement and obtained some data D, one needs to calculate the relative probability
-        of the two models: <code>p(A|D)/p(B|D)</code>. Note that just as in relating <code>p(+|s)</code> to
-        <code>p(s|+)</code>, I can equate this relative probability to <code>p(D|A)p(A)/p(D|B)p(B)</code>. To some, this
-        relationship is the source of deep joy; to others, maddening frustration.</p>
-      <p>The source of this frustration is the unknown priors, <code>p(A)</code> and <code>p(B)</code>. What does it
-        mean to have prior belief about the probability of a mathematical model? Answering this question opens up a
-        bitter internecine can of worms between "the Bayesians" and "the frequentists," a mathematical gang war which
-        I'll steer clear of here. To oversimplify, "Bayesian probability" is an interpretation of probability as the
-        degree of belief in a hypothesis; "frequentist probability is an interpretation of probability as the frequency
-        of a particular outcome in a large number of experimental trials. In the case of our original doctor, estimating
-        the prior can mean the difference between more-than-likely and less-than-likely prognosis. In the case of model
-        selection, particularly when two disputants have strong prior beliefs that are diametrically opposed (belief
-        versus nonbelief), Bayes's theorem can lead to more conflict than clarity.</p>
-      <h2>Blue Cab Hit and Run</h2>
-      <p>Another practical example of using Bayes’ Theorem comes from Daniel Kahneman's book, <em>Thinking Fast and
-          Slow</em>.</p>
-      <p><em>A cab was involved in a hit and run accident at night. Two cab companies, the Green and the Blue, operate
-          in the city. 85% of the cabs in the city are Green and 15% are Blue. A witness identified the cab as Blue. The
-          court tested the reliability of the witness under the same circumstances that existed on the night of the
-          accident and concluded that the witness correctly identified each one of the two colors 80% of the time and
-          failed 20% of the time. What is the probability that the cab involved in the accident was Blue rather than
-          Green knowing that this witness identified it as Blue?</em></p>
+      <h2>Choosing between theories</h2>
+      <p>Scientists use the same rule to compare models. If two theories, A and B, each say how likely some data D
+        are, then once you have the data, the odds of A against B are the odds you gave them beforehand, multiplied by
+        how much better A predicted what you saw:</p>
+      <div class="math">\[ \frac{P(A \mid D)}{P(B \mid D)} = \frac{P(D \mid A)}{P(D \mid B)} \times
+        \frac{P(A)}{P(B)} \]</div>
+      <p>The catch is the last fraction. What does it mean to favour one theory over another before seeing any data?
+        That question splits statisticians. Bayesians treat probability as a degree of belief, so a prior is fair
+        game. Frequentists treat it as how often something happens over many trials, and distrust priors that come from
+        opinion. When two sides start from opposite priors, the theorem can sharpen a disagreement as easily as settle
+        it.</p>
+      <p>It is everywhere all the same. Whenever a probability is built up by adding cases together, like everyone who
+        tests positive, sick or well, Bayes is at work, in medical screening, spam filters and search engines alike.</p>
 
-      <h2>How it Works</h2>
-      <ul>
-
-        <li>The base rate (Bayesian prior) probability is 0.15 because 15% of the cars are blue.</li>
-        <li>The hit rate is 0.80 because the reliability of the witness is 80% correct identification.</li>
-        <li>The false alarm rate is 0.20 because the witness is incorrect 20% of the time.</li>
-        <li>
-          Bayes’ formula: <code>(x * y) / ((x * y) + z * (1 - x))</code><br>
-          x = base rate<br>
-          y = hit rate<br>
-          z = false alarm rate
-        </li>
-
-      </ul>
-
-      <p>
-        If we plug the base rate for the blue cabs (15%), 80% hit rate, and 20% miss rate, we see the probability the hit-and-run
-        cab was blue is only 41%. Thus, even though the witness is correct 80% of the time, the actual
-        probability the cab was blue is 41%. The theorem results are most influenced and weighted by the base rate
-        (prior probability). The result is more likely to be near the base rate. This is true even if an evidence event
-        seems to be strong proof of the hypothesis. A base rate of 1% will result in 3.88% probability of hypothesis with
-        a hit rate at 80%. If a base rate probability is less than 1%, even with a 90% hit rate probability, the resulting
-        probability will only be 8.3%. It will take many new evidence events to even increase the hypothesis probability
-        to greater than 50%. <br> <br>
-
-        If the result hypothesis is entered as the new base rate, and the other variables remain the same, one can get
-        an intuition of how the probability of the hypothesis becomes more certain given the mounting evidence. The base
-        rate must be as accurate, and relevant to the real-life situation, as possible. If one doesn't know the hit
-        rate, or false alarm rate, estimates can be supplied for these variables.
-      </p>
-      <p>More generally, Bayes’s theorem is used in any calculation in which a "marginal" probability is calculated
-        (e.g., <code>p(+)</code>, the probability of testing positive in the example) from likelihoods (e.g.,
-        <code>p(+|s)</code> and <code>p(+|h)</code>, the probability of testing positive given being sick or healthy)
-        and prior probabilities <code>p(s)</code> and <code>p(h)</code>: <code>p(+)=p(+|s)p(s)+p(+|h)p(h)</code>. Such a
-        calculation is so general that almost every application of probability or statistics must invoke Bayes’s theorem
-        at some point. In that sense, Bayes’s theorem is at the heart of everything from genetics to Google, from health
-        insurance to hedge funds. It is a central relationship for thinking concretely about uncertainty, and--given
-        quantitative data, which is sadly not always a given--for using mathematics as a tool for thinking clearly about
-        the world.</p>
       <h2>TL;DR</h2>
       <ul>
-        <li>
-          <p><strong>Tests are distinct from the event.</strong> We have a cancer <em>test</em>, separate from the
-            <em>event</em> of actually having cancer. We have a <em>test</em> for spam, separate from the event of
-            actually having a spam message.</p>
-        </li>
-        <li>
-          <p><strong>Tests are flawed.</strong> Tests detect things that don’t exist (false positive), and miss things
-            that do exist (false negative). People often use test results without adjusting for test errors.</p>
-        </li>
-        <li>
-          <p><strong>False positives skew results.</strong> Suppose you are searching for something really rare (1 in a
-            million). Even with a good test, it’s likely that a positive result is really a <em>false positive</em> on
-            somebody in the 999,999.</p>
-        </li>
-        <li>
-          <p><strong>People prefer natural numbers.</strong> Saying “100 in 10,000” rather than “1%” helps people work
-            through the numbers with fewer errors, especially with multiple percentages (“Of those 100, 80 will test
-            positive” rather than “80% of the 1% will test positive”).</p>
-        </li>
-        <li>
-          <p><strong>Even science is a test</strong>. At a philosophical level, scientific experiments are “potentially
-            flawed tests” and need to be treated accordingly. There is a <em>test</em> for a chemical, or a phenomenon,
-            and there is the <em>event</em> of the phenomenon itself. Our tests and measuring equipment have a rate of
-            error to be accounted for.</p>
-        </li>
+        <li><strong>A test is not the thing it tests for.</strong> A positive screening result is not cancer, and a
+          message flagged as spam is not always spam.</li>
+        <li><strong>Tests fail both ways.</strong> They flag things that aren’t there and miss things that are, so read
+          a result with both errors in mind.</li>
+        <li><strong>Rare things breed false alarms.</strong> When almost nobody has a condition, a good test’s small
+          error rate, applied to everybody else, can outnumber the true cases.</li>
+        <li><strong>Count people.</strong> “99 of 198” is easier to reason with than “99% of 1%”.</li>
+        <li><strong>Every measurement is a test.</strong> Experiments and instruments make errors too, and their results
+          deserve the same care.</li>
       </ul>
+      <p>This list follows BetterExplained’s short explanation of the theorem<a href="#better"
+          aria-describedby="footnote-label" id="better-ref"></a>.</p>
     </article>
   </main>
   <footer>
+    <h2 id="footnote-label">Footnotes</h2>
+    <ol>
+      <li id="kahneman">Daniel Kahneman, <cite>Thinking, Fast and Slow</cite> (2011), chapter 16, “Causes Trump
+        Statistics”. The cab problem comes from Tversky and Kahneman’s research.<a href="#kahneman-ref"
+          aria-label="Back to content">↩</a></li>
+      <li id="wiggins">Chris Wiggins, <a href="https://www.scientificamerican.com/article/what-is-bayess-theorem-an/">“What
+          is Bayes’s theorem, and how can it be used to assign probabilities to questions such as the existence of
+          God?”</a>, <cite>Scientific American</cite>, December 4, 2006. This post’s doctor, God and model-choice
+        examples follow his answer.<a href="#wiggins-ref" aria-label="Back to content">↩</a></li>
+      <li id="better"><a href="https://betterexplained.com/articles/an-intuitive-and-short-explanation-of-bayes-theorem/">“An
+          Intuitive (and Short) Explanation of Bayes’ Theorem”</a>, BetterExplained.<a href="#better-ref"
+          aria-label="Back to content">↩</a></li>
+    </ol>
+
     <div>
       <p>Justin Chill &copy; 2026</p>
       <span><a href="https://github.com/JustinChill/JustinChill.github.io" target="_blank" rel="noopener noreferrer"><img src="imgs/github.svg"
-            alt="GitHub logo" class="icon" loading="lazy" decoding="async">Source code</a></span>
+            alt="" class="icon" width="16" height="16" loading="lazy" decoding="async">Source code<span class="visually-hidden"> (opens in new tab)</span></a></span>
     </div>
   </footer>
 
   <script type="text/javascript">
-    function calculateBayes() {
-      // Get input values
-      const probDisease = parseFloat(document.getElementById('probDisease').value) / 100;
-      const truePositive = parseFloat(document.getElementById('truePositive').value) / 100;
-      const falsePositive = parseFloat(document.getElementById('falsePositive').value) / 100;
+    (function () {
+      const ids = ["probDisease", "truePositive", "falsePositive"];
+      const inputs = ids.map(id => document.getElementById(id));
+      const tree = document.getElementById("tree");
+      const result = document.getElementById("result");
+      const TOWN = 10000;
 
-      if (isNaN(probDisease) || isNaN(truePositive) || isNaN(falsePositive)) {
-        document.getElementById('result').textContent = 'Please enter valid numerical values.';
-        return;
-      }
+      // Expected counts, so they can come out as halves of people: keep one decimal place rather than round them
+      // into totals that no longer add up
+      const count = n => n.toLocaleString("en-US", { maximumFractionDigits: 1 });
+      const pct = n => n.toLocaleString("en-US", { maximumFractionDigits: 1 }) + "%";
+      const share = el => Math.min(100, Math.max(0, parseFloat(el.value))) / 100;
 
-      // Calculate the probability of not having the disease
-      const probNoDisease = 1 - probDisease;
-
-      // Calculate the total probability of testing positive
-      const probTestPositive = (truePositive * probDisease) + (falsePositive * probNoDisease);
-
-      if (probTestPositive === 0) {
-        document.getElementById('result').textContent = 'Probability of testing positive is zero.';
-        return;
-      }
-
-      // Apply Bayes' Theorem
-      const probDiseaseGivenPositive = (truePositive * probDisease) / probTestPositive;
-
-      // Display the result as a percentage
-      document.getElementById('result').textContent =
-        `The probability of having the disease given a positive test result is approximately ${(probDiseaseGivenPositive * 100).toFixed(2)}%.`;
-    }
-
-    // Attach live listeners and compute initial result
-    document.addEventListener('DOMContentLoaded', () => {
-      ['probDisease', 'truePositive', 'falsePositive'].forEach(id => {
-        const input = document.getElementById(id);
-        if (input) {
-          input.addEventListener('input', calculateBayes);
+      function update() {
+        const [prior, hit, falseAlarm] = inputs.map(share);
+        if ([prior, hit, falseAlarm].some(Number.isNaN)) {
+          result.textContent = "Enter a number from 0 to 100 in each box.";
+          return;
         }
-      });
-      calculateBayes();
-    });
+        const n = { all: TOWN, sick: TOWN * prior, well: TOWN * (1 - prior) };
+        n.tp = n.sick * hit; n.fn = n.sick - n.tp;
+        n.fp = n.well * falseAlarm; n.tn = n.well - n.fp;
+        for (const [key, value] of Object.entries(n)) tree.querySelector(`[data-n="${key}"]`).textContent = count(value);
+        const positives = n.tp + n.fp;
+        result.innerHTML = positives === 0
+          ? "Nobody tests positive."
+          : `Of 10,000 people, ${count(n.sick)} are sick and ${count(n.tp)} of them test positive. ` +
+            `${count(n.well)} are healthy and ${count(n.fp)} of them test positive too. ` +
+            `So of the ${count(positives)} positive tests, ${count(n.tp)} are sick: <b>${pct(100 * n.tp / positives)}</b>.`;
+      }
+
+      // Lines from each box to the two below it, redrawn whenever the boxes move
+      const edges = [["all", "sick"], ["all", "well"], ["sick", "tp"], ["sick", "fn"], ["well", "fp"], ["well", "tn"]];
+      const svg = tree.querySelector(".tree__lines");
+      function drawLines() {
+        const box = tree.getBoundingClientRect();
+        const at = key => tree.querySelector(`[data-node="${key}"]`).getBoundingClientRect();
+        svg.setAttribute("viewBox", `0 0 ${box.width} ${box.height}`);
+        svg.innerHTML = edges.map(([from, to]) => {
+          const a = at(from), b = at(to);
+          return `<line x1="${a.left + a.width / 2 - box.left}" y1="${a.bottom - box.top}" ` +
+            `x2="${b.left + b.width / 2 - box.left}" y2="${b.top - box.top}"/>`;
+        }).join("");
+      }
+
+      inputs.forEach(input => input.addEventListener("input", () => { update(); drawLines(); }));
+      document.getElementById("bayesForm").addEventListener("submit", e => e.preventDefault());
+      new ResizeObserver(drawLines).observe(tree);
+      update();
+      drawLines();
+    })();
   </script>
   <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
   <script src="js/site.js" defer></script>

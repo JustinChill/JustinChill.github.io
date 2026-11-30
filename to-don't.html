@@ -23,7 +23,7 @@
 
   <!-- Article metadata -->
   <meta property="article:published_time" content="2025-03-06">
-  <meta property="article:modified_time" content="2026-08-25">
+  <meta property="article:modified_time" content="2026-11-30">
   <meta property="article:author" content="Justin Chill">
   <meta property="article:section" content="Web Development">
 
@@ -44,7 +44,7 @@
   		property="og:image:alt">
 
   <meta name="datePublished" content="2025-03-06">
-  <meta name="dateModified" content="2026-08-25">
+  <meta name="dateModified" content="2026-11-30">
 
   <!-- Twitter tags -->
   <meta name="twitter:card" content="summary_large_image">
@@ -110,11 +110,6 @@
 			background: hsl(212, 92%, 43%);
 		}
 
-		[role=progressbar] p {
-			position: absolute;
-			clip: rect(0, 0, 0, 0);
-		}
-
 		.dontlist ul {
 			margin: 10px 0 0;
 			padding: 0;
@@ -128,19 +123,6 @@
 
 		.dontlist span:hover {
 			cursor: pointer;
-		}
-
-		.dontlist>li+li {
-			margin-top: 10px;
-		}
-
-		.dontlist>input {
-			display: block;
-			position: absolute;
-			top: 50%;
-			left: 0;
-			margin: 0;
-			transform: translateY(-50%);
 		}
 
 		input:checked+span {
@@ -183,7 +165,7 @@
 			line-height: 2rem;
 			color: white;
 			font-weight: bold;
-			font-family: "Lato", sans-serif;
+			font-family: var(--font-main);
 			text-align: center;
 			margin-right: 0.7rem;
 		}
@@ -211,7 +193,7 @@
       }
     },
     "datePublished": "2025-03-06",
-    "dateModified": "2026-08-25",
+    "dateModified": "2026-11-30",
     "inLanguage": "en-US",
     "isAccessibleForFree": true,
     "articleSection": "Web Development",
@@ -254,7 +236,7 @@
       {
         "@type": "Thing",
         "name": "WAI-ARIA progressbar",
-        "sameAs": "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/ARIA_Techniques/Using_the_progressbar_role"
+        "sameAs": "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/progressbar_role"
       }
     ]
   }
@@ -263,33 +245,33 @@
 
 <body>
   <a class="skip-link screen-reader-text" href="#content">Skip to content</a>
-	<nav class="nav" role="navigation">
-		<div class="nav__list">
-			<a href="index.html" class="nav__item" aria-label="Homepage">Home</a>
-			<a href="blog.html" class="nav__item" aria-label="Blog section">Blog</a>
-			<a href="now.html" class="nav__item" aria-label="Now page">Now</a>
-		
+  <nav class="nav" aria-label="Main">
+    <div class="nav__list">
+      <a href="index.html" class="nav__item" aria-label="Homepage">Home</a>
+      <a href="blog.html" class="nav__item" aria-label="Blog section">Blog</a>
+      <a href="now.html" class="nav__item" aria-label="Now page">Now</a>
+    
       <!-- Theme Toggle Button -->
-      <button id="theme-toggle" class="nav__item focus:outline-none flex items-center justify-center p-0.5" aria-label="Toggle theme" style="background: transparent; border: none; cursor: pointer;">
+      <button id="theme-toggle" class="nav__item focus:outline-none flex items-center justify-center p-0.5" aria-label="Toggle theme" aria-pressed="false" style="background: transparent; border: none; cursor: pointer;">
         <span id="theme-toggle-light-icon" class="hidden">
           <!-- Sun Icon -->
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m12.728 12.728l.707.707M12 8a4 4 0 100 8 4 4 0 000-8z"></path>
           </svg>
         </span>
         <span id="theme-toggle-dark-icon" class="hidden">
           <!-- Moon Icon -->
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
           </svg>
         </span>
       </button>
     </div>
-		<div class="nav__list">
-			<a href="https://linkedin.com/in/justinrichardhill/" class="nav__item" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-			<a href="#" class="nav__item js-email-link">Email</a>
-		</div>
-	</nav>
+    <div class="nav__list">
+      <a href="https://linkedin.com/in/justinrichardhill/" class="nav__item" target="_blank" rel="noopener noreferrer">LinkedIn<span class="visually-hidden"> (opens in new tab)</span></a>
+      <a href="#" class="nav__item js-email-link">Email</a>
+    </div>
+  </nav>
 
 	<main role="main" id="content">
 		<article>
@@ -299,13 +281,12 @@
 				<h2 class="article-subtitle">Building an interactive, accessible checklist</h2>
 			</div>
 
-			<section class="dontlist"
-				aria-label="A checklist titled Don't do these things with music-inspired items. The list includes: chasing waterfalls, forgetting about Dre, tripping, fearing the reaper, and more, with a selected blue cap emoji next to Trip.">
-				<h2>Don't do these things</h2>
+			<section class="dontlist" aria-labelledby="dontlist-title">
+				<h2 id="dontlist-title">Don't do these things</h2>
 				<div role="progressbar" aria-label="Task completion progress" aria-valuenow="1" aria-valuemin="0"
 					aria-valuemax="10" aria-describedby="progress-text">
 					<div></div>
-					<p id="progress-text"><span id="percentage">10%</span>
+					<p id="progress-text" class="visually-hidden" aria-live="polite"><span id="percentage">10%</span>
 						of your tasks are completed.
 					</p>
 				</div>
@@ -362,7 +343,7 @@
 					</li>
 				</ul>
 			</section>
-			<p>Remember the <mark id="someInput">x</mark> simple to-don'ts above, and you
+			<p>Remember the <mark id="someInput">10</mark> simple to-don'ts above, and you
 				should be pretty much set for life.</p>
 			<p>Building a list of items is pretty straightforward using <strong>HTML</strong>, <strong>CSS</strong>, and
 				<strong>JavaScript</strong>. The HTML contains the structure for the items and the progress bar.
@@ -371,7 +352,7 @@
 			<p>To build the list above, follow these four steps:</p>
 			<div class="column">
 				<p>Create HTML <code>input</code> elements for each item in your list.</p>
-				<p>Use JavaScript to find and count the number of inputs. Total&nbsp;=&nbsp;<mark id="mark2">x</mark>.</p>
+				<p>Use JavaScript to find and count the number of inputs. Total&nbsp;=&nbsp;<mark id="mark2">10</mark>.</p>
 				<p>The progress bar uses <code>role="progressbar"</code> to be accessible<a href="#bar"
 						aria-describedby="footnote-label" id="bar-ref"></a>. The width of the bar is calculated as:
 					<b>percentage&nbsp;=&nbsp;(checked&nbsp;/&nbsp;total)&nbsp;*&nbsp;100</b>.
@@ -387,16 +368,16 @@
 		<h2 id="footnote-label">Footnotes</h2>
 		<ol>
 			<li id="bar">For more information on using the <code>progressbar</code> role attribute, see the <a
-					href="https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/ARIA_Techniques/Using_the_progressbar_role">MDN
+					href="https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/progressbar_role">MDN
 					Web Docs</a>.<a href="#bar-ref" aria-label="Back to content">↩</a></li>
 
 		</ol>
-		<div>
-			<p>Justin Chill &copy; 2026</p>
-			<span><a href="https://github.com/JustinChill/JustinChill.github.io" target="_blank" rel="noopener noreferrer"><img
-						src="imgs/github.svg" alt="GitHub logo" class="icon" loading="lazy" decoding="async">Source code</a></span>
-		</div>
-	</footer>
+    <div>
+      <p>Justin Chill &copy; 2026</p>
+      <span><a href="https://github.com/JustinChill/JustinChill.github.io" target="_blank" rel="noopener noreferrer"><img src="imgs/github.svg"
+            alt="" class="icon" width="16" height="16" loading="lazy" decoding="async">Source code<span class="visually-hidden"> (opens in new tab)</span></a></span>
+    </div>
+  </footer>
 
 	<script type="text/javascript">
 		const progress = document.querySelector("[role=progressbar]");
