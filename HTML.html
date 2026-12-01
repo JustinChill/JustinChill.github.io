@@ -35,19 +35,19 @@
   <meta property="og:locality" content="NY">
   <meta property="og:region" content="NY">
   <meta property="og:country_name" content="USA">
-  <meta
-    content="https://cdn.hashnode.com/res/hashnode/image/upload/v1678817386288/b197a079-e1d4-49e1-88c2-ad187da9cae9.jpeg?w=1600&h=840&fit=crop&crop=entropy&auto=compress,format&format=webp"
-    property="og:image">
+  <meta content="https://justinchill.com/imgs/cover/html_cover.webp" property="og:image">
+  <meta content="1600" property="og:image:width">
+  <meta content="840" property="og:image:height">
   <meta
     content="Gradient background with purple to red transition. On the left, white text reads HTML BASICS: WHAT IS HTML? On the right, the HTML5 logo is displayed, featuring a stylized number 5 on a shield."
     property="og:image:alt">
 
   <meta property="article:published_time" content="2025-07-04">
-  <meta property="article:modified_time" content="2026-08-20">
+  <meta property="article:modified_time" content="2026-11-30">
   <meta property="article:author" content="Justin Chill">
   <meta property="article:section" content="Web Development">
   <meta name="datePublished" content="2025-07-04">
-  <meta name="dateModified" content="2026-08-20">
+  <meta name="dateModified" content="2026-11-30">
 
   <!-- Twitter tags -->
   <meta name="twitter:card" content="summary_large_image">
@@ -56,9 +56,7 @@
   <meta name="twitter:title" content="Frontend Fundamentals: HTML | Justin Chill">
   <meta name="twitter:description"
     content="A comprehensive guide to Hypertext Markup Language (HTML), exploring the origins of the web at CERN, the client-server model, URLs, web servers, frontend foundations, text formatting, links, images, tables, forms, semantic markup, and the Document Object Model (DOM).">
-  <meta
-    content="https://cdn.hashnode.com/res/hashnode/image/upload/v1678817386288/b197a079-e1d4-49e1-88c2-ad187da9cae9.jpeg?w=1600&h=840&fit=crop&crop=entropy&auto=compress,format&format=webp"
-    property="twitter:image">
+  <meta name="twitter:image" content="https://justinchill.com/imgs/cover/html_cover.webp">
   <meta name="twitter:image:alt"
     content="Gradient background with purple to red transition. On the left, white text reads HTML BASICS: WHAT IS HTML? On the right, the HTML5 logo is displayed, featuring a stylized number 5 on a shield.">
 
@@ -66,7 +64,6 @@
   <link rel="preload" href="fonts/CamphorPro-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/CamphorPro-Heavy.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css" />
-  <link href="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/themes/prism.min.css" rel="stylesheet">
   <link rel="icon" href="favicon.ico">
   <link type="text/plain" href="humans.txt" rel="author">
 
@@ -454,11 +451,228 @@
       line-height: inherit;
     }
 
-    p img {
-      float: left;
-      border-radius: 4px;
-      padding: var(--spacer-1);
-      width: 50%;
+    /* ---------- Diagrams (HTML and CSS, no images) ---------- */
+    .diagram {
+      --c1: #1f6fd1;
+      --c2: #2e8540;
+      --c3: #b85c00;
+      --c4: #7a4fb5;
+    }
+
+    html[data-theme="dark"] .diagram {
+      --c1: #82b4ff;
+      --c2: #7cc98a;
+      --c3: #f0a35e;
+      --c4: #c3a3f0;
+    }
+
+    .diagram code,
+    .diagram span {
+      font-size: inherit;
+      line-height: inherit;
+    }
+
+    /* client and server */
+    .cs {
+      display: grid;
+      grid-template-columns: 1fr minmax(8.5rem, 1.25fr) 1fr;
+      align-items: center;
+      gap: var(--spacer-2);
+      font-family: var(--font-ui), var(--font-main);
+      font-size: clamp(.8rem, 2.6vw, 1rem);
+    }
+
+    .cs-box {
+      border: 1px solid var(--rule-color);
+      border-radius: var(--radius-lg);
+      background: var(--surface-subtle);
+      padding: var(--spacer-2) var(--spacer-1);
+      text-align: center;
+      overflow-wrap: anywhere;
+    }
+
+    .cs-box b {
+      display: block;
+      font-size: 1.15em;
+      color: var(--heading-color);
+    }
+
+    .cs-box small {
+      display: block;
+      color: var(--muted-color);
+      font-size: .85em;
+    }
+
+    .cs-msgs {
+      display: grid;
+      gap: var(--spacer-3);
+    }
+
+    .cs-msg {
+      position: relative;
+      text-align: center;
+      padding-bottom: 4px;
+      border-bottom: 2px solid var(--muted-color);
+    }
+
+    .cs-msg code {
+      display: block;
+      font-size: .9em;
+      color: var(--text-color);
+      background: none;
+      padding: 0;
+    }
+
+    .cs-msg small {
+      display: block;
+      color: var(--muted-color);
+      font-size: .85em;
+    }
+
+    /* arrowheads: the request points to the server, the response back to the browser */
+    .cs-msg::after {
+      content: "";
+      position: absolute;
+      bottom: -7px;
+      border: 6px solid transparent;
+    }
+
+    .cs-req::after {
+      right: -4px;
+      border-left: 9px solid var(--muted-color);
+      border-right-width: 0;
+    }
+
+    .cs-res::after {
+      left: -4px;
+      border-right: 9px solid var(--muted-color);
+      border-left-width: 0;
+    }
+
+    /* labelled parts of a URL or an element: the code on top, a coloured bar and a name under each part */
+    .anatomy {
+      display: grid;
+      justify-content: center;
+      column-gap: 0;
+      row-gap: 6px;
+      margin: var(--spacer-2) 0 var(--spacer-1);
+      font-family: Consolas, Monaco, "Andale Mono", "Ubuntu Mono", monospace;
+      font-size: clamp(.8rem, 3.5vw, 1.15rem);
+    }
+
+    /* the pieces sit flush, so they read as one line of code */
+    .anatomy .bit {
+      grid-row: 1;
+      white-space: pre;
+      color: var(--heading-color);
+      font-size: inherit;
+      padding: 0;
+      margin: 0;
+      border: 0;
+      border-radius: 0;
+      background: none;
+    }
+
+    .anatomy .lbl {
+      position: relative;
+      margin: 0 2px;
+      height: 1.6em;
+      border-top: 4px solid var(--c, var(--muted-color));
+    }
+
+    .anatomy .lbl span {
+      position: absolute;
+      left: 50%;
+      top: 2px;
+      transform: translateX(-50%);
+      white-space: nowrap;
+      font-family: var(--font-ui), var(--font-main);
+      font-size: .75em;
+      color: var(--muted-color);
+    }
+
+    .parts {
+      display: grid;
+      grid-template-columns: max-content 1fr;
+      gap: 4px var(--spacer-2);
+      font-size: var(--type-scale--1);
+    }
+
+    .parts dt code {
+      font-size: inherit;
+      border-left: 4px solid var(--c);
+      padding-left: 6px;
+    }
+
+    /* the DOM as a tree */
+    .tree,
+    .tree ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .tree {
+      font-family: Consolas, Monaco, "Andale Mono", "Ubuntu Mono", monospace;
+      font-size: clamp(.85rem, 3vw, 1rem);
+      line-height: 2;
+    }
+
+    /* the site sets the font and size of every list; nested ones here keep the tree's */
+    .tree ul {
+      margin-left: .6em;
+      font-family: inherit;
+      font-size: inherit;
+      line-height: inherit;
+    }
+
+    .tree ul li {
+      position: relative;
+      padding-left: 1.6em;
+    }
+
+    .tree ul li::before,
+    .tree ul li::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      border-color: var(--rule-color);
+      border-style: solid;
+      border-width: 0;
+    }
+
+    /* the stem down from the parent, and the branch out to this node */
+    .tree ul li::before {
+      top: 0;
+      bottom: 0;
+      border-left-width: 2px;
+    }
+
+    .tree ul li:last-child::before {
+      bottom: auto;
+      height: 1em;
+    }
+
+    .tree ul li::after {
+      top: 1em;
+      width: 1.2em;
+      border-top-width: 2px;
+    }
+
+    .tree .node {
+      display: inline-block;
+      padding: 0 .5em;
+      border-radius: var(--radius);
+      background: var(--surface-subtle);
+      border: 1px solid var(--rule-color);
+      line-height: 1.6;
+      color: var(--heading-color);
+    }
+
+    .tree .text {
+      font-family: var(--font-main);
+      font-style: italic;
+      color: var(--muted-color);
     }
 
     /**
@@ -791,11 +1005,11 @@
   "alternativeHeadline": "Understanding Hypertext Markup Language and the Web",
   "description": "A comprehensive guide to Hypertext Markup Language (HTML), exploring the origins of the web at CERN, the client-server model, URLs, web servers, frontend foundations, text formatting, links, images, tables, forms, semantic markup, and the Document Object Model (DOM).",
   "datePublished": "2025-07-04",
-  "dateModified": "2026-08-20",
+  "dateModified": "2026-11-30",
   "inLanguage": "en-US",
   "isAccessibleForFree": true,
   "articleSection": "Web Development",
-  "wordCount": 1850,
+  "wordCount": 3155,
   "url": "https://justinchill.com/HTML.html",
   "mainEntityOfPage": {
     "@type": "WebPage",
@@ -812,7 +1026,9 @@
   },
   "image": {
     "@type": "ImageObject",
-    "url": "https://cdn.hashnode.com/res/hashnode/image/upload/v1678817386288/b197a079-e1d4-49e1-88c2-ad187da9cae9.jpeg?w=1600&h=840&fit=crop&crop=entropy&auto=compress,format&format=webp",
+    "url": "https://justinchill.com/imgs/cover/html_cover.webp",
+    "width": 1600,
+    "height": 840,
     "caption": "Gradient background with purple to red transition. On the left, white text reads HTML BASICS: WHAT IS HTML? On the right, the HTML5 logo is displayed, featuring a stylized number 5 on a shield."
   },
   "author": {
@@ -871,36 +1087,36 @@
 </head>
 
 <body>
-  <a class="skip-link screen-reader-text" href="#main-content">Skip to content</a>
-  <nav class="nav" role="navigation">
+  <a class="skip-link screen-reader-text" href="#content">Skip to content</a>
+  <nav class="nav" aria-label="Main">
     <div class="nav__list">
       <a href="index.html" class="nav__item" aria-label="Homepage">Home</a>
       <a href="blog.html" class="nav__item" aria-label="Blog section">Blog</a>
       <a href="now.html" class="nav__item" aria-label="Now page">Now</a>
     
       <!-- Theme Toggle Button -->
-      <button id="theme-toggle" class="nav__item focus:outline-none flex items-center justify-center p-0.5" aria-label="Toggle theme" style="background: transparent; border: none; cursor: pointer;">
+      <button id="theme-toggle" class="nav__item focus:outline-none flex items-center justify-center p-0.5" aria-label="Toggle theme" aria-pressed="false" style="background: transparent; border: none; cursor: pointer;">
         <span id="theme-toggle-light-icon" class="hidden">
           <!-- Sun Icon -->
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m12.728 12.728l.707.707M12 8a4 4 0 100 8 4 4 0 000-8z"></path>
           </svg>
         </span>
         <span id="theme-toggle-dark-icon" class="hidden">
           <!-- Moon Icon -->
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
           </svg>
         </span>
       </button>
     </div>
     <div class="nav__list">
-      <a href="https://linkedin.com/in/justinrichardhill/" class="nav__item" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://linkedin.com/in/justinrichardhill/" class="nav__item" target="_blank" rel="noopener noreferrer">LinkedIn<span class="visually-hidden"> (opens in new tab)</span></a>
       <a href="#" class="nav__item js-email-link">Email</a>
     </div>
   </nav>
 
-  <main role="main" id="main-content">
+  <main role="main" id="content">
     <article>
       <div class="article-hero">
         <p class="article-category">Frontend Fundamentals</p>
@@ -924,21 +1140,21 @@
 
           <!-- <rect x="0" y="0" width="100%" height="100%" fill="red"></rect> -->
 
-          <g id="hero-illustration">
+          <g>
             <clipPath id="clipPath-2" fill="white">
               <use xlink:href="#path-1"></use>
             </clipPath>
-            <g id="clipPath"></g>
+            <g></g>
             <g class="page-sidebar" clip-path="url(#clipPath-2)">
               <g transform="translate(66.000000, 160.000000)">
                 <g class="page">
                   <clipPath id="clipPath-4" fill="white">
                     <use xlink:href="#path-3"></use>
                   </clipPath>
-                  <g id="clipPath" fill-rule="nonzero"></g>
+                  <g fill-rule="nonzero"></g>
                   <polygon class="background draw" fill="#FFFFFF" fill-rule="nonzero" clip-path="url(#clipPath-4)"
                     points="0 0 248 0 248 187 0 187"></polygon>
-                  <g id="content-1" clip-path="url(#clipPath-4)" fill-rule="nonzero" fill="#CCCCCC">
+                  <g clip-path="url(#clipPath-4)" fill-rule="nonzero" fill="#CCCCCC">
                     <g class="content-group">
                       <g transform="translate(90.000000, 40.000000)">
                         <path class="draw"
@@ -947,14 +1163,13 @@
                       </g>
                     </g>
                   </g>
-                  <rect id="Rectangle" fill="#FFFFFF" clip-path="url(#clipPath-6)" x="0" y="-1" width="248"
+                  <rect fill="#FFFFFF" clip-path="url(#clipPath-6)" x="0" y="-1" width="248"
                     height="27" />
                   <path class="draw frame"
                     d="M0,0 L0,187.475 L248.941,187.475 L248.941,0 L0.001,0 L0,0 Z M245.869,3.073 L245.869,23.05 L3.073,23.05 L3.073,3.073 L245.869,3.073 Z M3.073,26.123 L59.93,26.123 L59.93,184.402 L3.073,184.402 L3.073,26.123 L3.073,26.123 Z M63.003,184.402 L63.003,26.123 L245.869,26.123 L245.869,184.402 L63.004,184.402 L63.003,184.402 Z"
                     fill="#CCCCCC" fill-rule="nonzero" clip-path="url(#clipPath-4)"></path>
                   <path class="draw"
-                    d="M17.874,12.082 C17.874,17.209 10.19,17.209 10.19,12.082 C10.19,6.956 17.874,6.956 17.874,12.082 L17.874,12.082 Z M31.704,12.082 C31.704,17.209 24.02,17.209 24.02,12.082 C24.02,6.956 31.704,6.956 31.704,12.082 L31.704,12.082 Z M45.534,12.082 C45.534,17.209 37.85,17.209 37.85,12.082 C37.85,6.956 45.534,6.956 45.534,12.082 L45.534,12.082 Z M12.59,79.973 L40.25,79.973 L40.25,83.046 L12.59,83.046 L12.59,79.973 Z M12.59,93.803 L51.008,93.803 L51.008,96.876 L12.59,96.876 L12.59,93.803 Z M12.59,107.633 L43.324,107.633 L43.324,110.707 L12.59,110.707 L12.59,107.633 Z M12.59,121.463 L35.64,121.463 L35.64,124.537 L12.59,124.537 L12.59,121.463 Z M12.59,135.293 L43.324,135.293 L43.324,138.367 L12.59,138.367 L12.59,135.293 Z M23.347,64.234 C28.317,64.234 32.807,61.244 34.704,56.647 C36.609746,52.0532923 35.5576015,46.7637492 32.039,43.249 C28.1048127,39.3143931 22.0183453,38.512897 17.1996836,41.2948857 C12.3810219,44.0768744 10.031786,49.748609 11.47205,55.1230486 C12.912314,60.4974881 17.7829223,64.2344197 23.347,64.234 L23.347,64.234 Z M23.347,42.721 C27.0776149,42.7191743 30.4419357,44.9649492 31.871,48.411 C33.288,51.857 32.507,55.831 29.866,58.46 C27.2310828,61.1003091 23.2642066,61.8914735 19.818,60.464 C16.3718933,59.0353863 14.1257464,55.6714942 14.127,51.941 C14.127,46.851 18.257,42.721 23.347,42.721 L23.347,42.721 Z"
-                    id="Shape" fill="#CCCCCC" fill-rule="nonzero" clip-path="url(#clipPath-4)"></path>
+                    d="M17.874,12.082 C17.874,17.209 10.19,17.209 10.19,12.082 C10.19,6.956 17.874,6.956 17.874,12.082 L17.874,12.082 Z M31.704,12.082 C31.704,17.209 24.02,17.209 24.02,12.082 C24.02,6.956 31.704,6.956 31.704,12.082 L31.704,12.082 Z M45.534,12.082 C45.534,17.209 37.85,17.209 37.85,12.082 C37.85,6.956 45.534,6.956 45.534,12.082 L45.534,12.082 Z M12.59,79.973 L40.25,79.973 L40.25,83.046 L12.59,83.046 L12.59,79.973 Z M12.59,93.803 L51.008,93.803 L51.008,96.876 L12.59,96.876 L12.59,93.803 Z M12.59,107.633 L43.324,107.633 L43.324,110.707 L12.59,110.707 L12.59,107.633 Z M12.59,121.463 L35.64,121.463 L35.64,124.537 L12.59,124.537 L12.59,121.463 Z M12.59,135.293 L43.324,135.293 L43.324,138.367 L12.59,138.367 L12.59,135.293 Z M23.347,64.234 C28.317,64.234 32.807,61.244 34.704,56.647 C36.609746,52.0532923 35.5576015,46.7637492 32.039,43.249 C28.1048127,39.3143931 22.0183453,38.512897 17.1996836,41.2948857 C12.3810219,44.0768744 10.031786,49.748609 11.47205,55.1230486 C12.912314,60.4974881 17.7829223,64.2344197 23.347,64.234 L23.347,64.234 Z M23.347,42.721 C27.0776149,42.7191743 30.4419357,44.9649492 31.871,48.411 C33.288,51.857 32.507,55.831 29.866,58.46 C27.2310828,61.1003091 23.2642066,61.8914735 19.818,60.464 C16.3718933,59.0353863 14.1257464,55.6714942 14.127,51.941 C14.127,46.851 18.257,42.721 23.347,42.721 L23.347,42.721 Z" fill="#CCCCCC" fill-rule="nonzero" clip-path="url(#clipPath-4)"></path>
                 </g>
               </g>
             </g>
@@ -964,12 +1179,12 @@
                   <clipPath id="clipPath-6" fill="white">
                     <use xlink:href="#path-5"></use>
                   </clipPath>
-                  <g id="clipPath" fill-rule="nonzero"></g>
+                  <g fill-rule="nonzero"></g>
                   <polygon class="background draw" fill="#FFFFFF" fill-rule="nonzero" clip-path="url(#clipPath-6)"
                     points="0 0 248 0 248 188 0 188"></polygon>
-                  <g id="content" clip-path="url(#clipPath-6)" fill-rule="nonzero" fill="#CCCCCC">
+                  <g clip-path="url(#clipPath-6)" fill-rule="nonzero" fill="#CCCCCC">
                     <g class="content-group">
-                      <g transform="translate(45.000000, 50.000000)" id="Shape">
+                      <g transform="translate(45.000000, 50.000000)">
                         <path class="draw"
                           d="M13,10.9368594 L144,10.9368594 L144,14.0631406 L13,14.0631406 L13,10.9368594 Z M31.2793254,21.8747437 L124.197814,21.8747437 L124.197814,25 L31.2793254,25 L31.2793254,21.8747437 Z M38.8956277,0 L115.058651,0 L115.058651,3.12423124 L38.8956277,3.12423124 L38.8956277,0 Z">
                         </path>
@@ -992,17 +1207,14 @@
                     </g>
 
                   </g>
-                  <rect id="Rectangle" fill="#FFFFFF" clip-path="url(#clipPath-6)" x="0" y="-1" width="248" height="27">
+                  <rect fill="#FFFFFF" clip-path="url(#clipPath-6)" x="0" y="-1" width="248" height="27">
                   </rect>
                   <path class="draw"
-                    d="M19,13.0003933 C19,18.3332022 11,18.3332022 11,13.0003933 C11,7.66653558 19,7.66653558 19,13.0003933 L19,13.0003933 Z"
-                    id="Path" fill="#CCCCCC" clip-path="url(#clipPath-6)"></path>
+                    d="M19,13.0003933 C19,18.3332022 11,18.3332022 11,13.0003933 C11,7.66653558 19,7.66653558 19,13.0003933 L19,13.0003933 Z" fill="#CCCCCC" clip-path="url(#clipPath-6)"></path>
                   <path class="draw"
-                    d="M33,13.0003933 C33,18.3332022 25,18.3332022 25,13.0003933 C25,7.66653558 33,7.66653558 33,13.0003933 L33,13.0003933 Z"
-                    id="Path" fill="#CCCCCC" clip-path="url(#clipPath-6)"></path>
+                    d="M33,13.0003933 C33,18.3332022 25,18.3332022 25,13.0003933 C25,7.66653558 33,7.66653558 33,13.0003933 L33,13.0003933 Z" fill="#CCCCCC" clip-path="url(#clipPath-6)"></path>
                   <path class="draw"
-                    d="M47,13.0003933 C47,18.3332022 39,18.3332022 39,13.0003933 C39,7.66653558 47,7.66653558 47,13.0003933 L47,13.0003933 Z"
-                    id="Path" fill="#CCCCCC" clip-path="url(#clipPath-6)"></path>
+                    d="M47,13.0003933 C47,18.3332022 39,18.3332022 39,13.0003933 C39,7.66653558 47,7.66653558 47,13.0003933 L47,13.0003933 Z" fill="#CCCCCC" clip-path="url(#clipPath-6)"></path>
                   <path class="frame draw"
                     d="M0,0 L0,188 L248,188 L248,0 L0,0 Z M245,3.0170687 L245,24.1283422 L3,24.1283422 L3,3.01604278 L245,3.01604278 L245,3.0170687 Z M3,184.983957 L3,27.144385 L245,27.144385 L245,184.983957 L3,184.983957 Z"
                     fill="#CCCCCC" fill-rule="nonzero" clip-path="url(#clipPath-6)"></path>
@@ -1015,13 +1227,13 @@
                   <clipPath id="clipPath-8" fill="white">
                     <use xlink:href="#path-7"></use>
                   </clipPath>
-                  <g id="clipPath" fill-rule="nonzero"></g>
+                  <g fill-rule="nonzero"></g>
                   <polygon class="background draw" fill="#FFFFFF" fill-rule="nonzero" clip-path="url(#clipPath-8)"
                     points="0 0 361 0 361 272 0 272"></polygon>
-                  <g id="form-content" clip-path="url(#clipPath-8)">
+                  <g clip-path="url(#clipPath-8)">
                     <g transform="translate(-1.000000, 38.000000)">
 
-                      <!-- <g id="Rectangle" fill="none">
+                      <!-- <g fill="none">
                                         <use fill="#FFFFFF" fill-rule="evenodd" xlink:href="#path-9"></use>
                                         <rect stroke="#979797" stroke-width="1" x="0.5" y="0.5" width="360" height="235"></rect>
                                     </g> -->
@@ -1051,36 +1263,33 @@
                           points="107.798 95.496 252.421 95.496 252.421 113.296 107.798 113.296"></polygon>
                       </g>
 
-                      <polygon class="draw" id="Path" fill="#CCCCCC" fill-rule="evenodd"
+                      <polygon class="draw" fill="#CCCCCC" fill-rule="evenodd"
                         points="120.035 42.098 242.408 42.098 242.408 46.548 120.035 46.548"></polygon>
-                      <polygon class="draw" id="Path" fill="#CCCCCC" fill-rule="evenodd"
+                      <polygon class="draw" fill="#CCCCCC" fill-rule="evenodd"
                         points="142.285 57.673 217.934 57.673 217.934 62.123 142.285 62.123"></polygon>
                     </g>
                   </g>
                   <g id="form-sent" clip-path="url(#clipPath-8)">
                     <g transform="translate(0.000000, 35.000000)">
-                      <g id="Rectangle" fill="none">
+                      <g fill="none">
                         <use fill="#FFFFFF" fill-rule="evenodd" xlink:href="#path-10"></use>
                         <rect stroke="#979797" stroke-width="1" x="0.5" y="0.5" width="360" height="235"></rect>
                       </g>
-                      <polygon class="draw" id="Path" fill="#CCCCCC" fill-rule="evenodd"
+                      <polygon class="draw" fill="#CCCCCC" fill-rule="evenodd"
                         points="120 137 242.373 137 242.373 141.45 120 141.45"></polygon>
-                      <polygon class="draw" id="Path" fill="#CCCCCC" fill-rule="evenodd"
+                      <polygon class="draw" fill="#CCCCCC" fill-rule="evenodd"
                         points="142 153 217.649 153 217.649 157.45 142 157.45"></polygon>
                       <path class="check-mark"
-                        d="M174.085404,94.2012352 C173.135757,93.2469041 171.653417,93.2469041 170.706142,94.2012352 C169.816737,95.0950269 169.756495,96.5241401 170.588017,97.4784713 L177.763731,105.285443 C178.178324,105.762597 178.83149,106 179.482297,106 L179.542516,106 C180.195694,106 180.78863,105.762585 181.203211,105.285443 L199.287765,87.1116799 C200.237412,86.1573488 200.237412,84.667696 199.287765,83.7157483 C198.338118,82.7614172 196.855778,82.7614172 195.908503,83.7157483 L179.598014,100.220505 L174.085404,94.2012352 Z"
-                        id="Shape" fill="#10B500" fill-rule="nonzero"></path>
+                        d="M174.085404,94.2012352 C173.135757,93.2469041 171.653417,93.2469041 170.706142,94.2012352 C169.816737,95.0950269 169.756495,96.5241401 170.588017,97.4784713 L177.763731,105.285443 C178.178324,105.762597 178.83149,106 179.482297,106 L179.542516,106 C180.195694,106 180.78863,105.762585 181.203211,105.285443 L199.287765,87.1116799 C200.237412,86.1573488 200.237412,84.667696 199.287765,83.7157483 C198.338118,82.7614172 196.855778,82.7614172 195.908503,83.7157483 L179.598014,100.220505 L174.085404,94.2012352 Z" fill="#10B500" fill-rule="nonzero"></path>
                       <path class="check-mark"
-                        d="M180.5,117 C191.301545,117 200,108.241991 200,97.5 C200,96.215959 198.948572,95.1645308 197.664531,95.1645308 C196.38049,95.1645308 195.329062,96.215959 195.329062,97.5 C195.329062,105.674142 188.674142,112.329062 180.5,112.329062 C172.325858,112.329062 165.670938,105.674142 165.670938,97.5 C165.670938,89.3258578 172.325858,82.6709384 180.5,82.6709384 C181.784041,82.6709384 182.835469,81.6195102 182.835469,80.3354692 C182.835469,79.0514282 181.784041,78 180.5,78 C169.698455,78 161,86.7580095 161,97.5 C161,108.301545 169.698455,117 180.5,117 Z"
-                        id="Shape" fill="#10B500" fill-rule="nonzero"></path>
+                        d="M180.5,117 C191.301545,117 200,108.241991 200,97.5 C200,96.215959 198.948572,95.1645308 197.664531,95.1645308 C196.38049,95.1645308 195.329062,96.215959 195.329062,97.5 C195.329062,105.674142 188.674142,112.329062 180.5,112.329062 C172.325858,112.329062 165.670938,105.674142 165.670938,97.5 C165.670938,89.3258578 172.325858,82.6709384 180.5,82.6709384 C181.784041,82.6709384 182.835469,81.6195102 182.835469,80.3354692 C182.835469,79.0514282 181.784041,78 180.5,78 C169.698455,78 161,86.7580095 161,97.5 C161,108.301545 169.698455,117 180.5,117 Z" fill="#10B500" fill-rule="nonzero"></path>
                     </g>
                   </g>
                   <path class="frame draw"
                     d="M0,0 L0,272 L361,272 L361,0 L0,0 Z M356.543,4.459 L356.543,34.557 L4.457,34.557 L4.457,4.46 L356.543,4.46 L356.543,4.459 Z M4.457,267.541 L4.457,39.016 L356.543,39.016 L356.543,267.541 L4.457,267.541 Z"
                     fill="#CCCCCC" fill-rule="nonzero" clip-path="url(#clipPath-8)"></path>
                   <path class="draw"
-                    d="M26.7,19.468 C26.7,26.885 15.575,26.885 15.575,19.468 C15.575,12.052 26.7,12.052 26.7,19.468 M46.724,19.468 C46.724,26.885 35.599,26.885 35.599,19.468 C35.599,12.052 46.724,12.052 46.724,19.468 M66.749,19.468 C66.749,26.885 55.624,26.885 55.624,19.468 C55.624,12.052 66.749,12.052 66.749,19.468"
-                    id="Shape" fill="#CCCCCC" fill-rule="nonzero" clip-path="url(#clipPath-8)"></path>
+                    d="M26.7,19.468 C26.7,26.885 15.575,26.885 15.575,19.468 C15.575,12.052 26.7,12.052 26.7,19.468 M46.724,19.468 C46.724,26.885 35.599,26.885 35.599,19.468 C35.599,12.052 46.724,12.052 46.724,19.468 M66.749,19.468 C66.749,26.885 55.624,26.885 55.624,19.468 C55.624,12.052 66.749,12.052 66.749,19.468" fill="#CCCCCC" fill-rule="nonzero" clip-path="url(#clipPath-8)"></path>
                 </g>
               </g>
             </g>
@@ -1090,17 +1299,16 @@
                   <clipPath id="clipPath-12" fill="white">
                     <use xlink:href="#path-11"></use>
                   </clipPath>
-                  <g id="clipPath" fill-rule="nonzero"></g>
+                  <g fill-rule="nonzero"></g>
                   <polygon class="background draw" fill="#FFFFFF" fill-rule="nonzero" clip-path="url(#clipPath-12)"
                     points="0 0 358 0 358 269 0 269"></polygon>
                   <path class="draw frame"
                     d="M0,0 L0,269 L358,269 L358,0 L0,0 Z M4,37 L353,37 L353,264 L4,264 L4,37 Z M353.580767,4.40995074 L353.580767,33.0741309 L4.41923301,33.0741309 L4.41923301,4.40995074 L353.580767,4.40995074 Z"
                     fill="#CCCCCC" fill-rule="nonzero" clip-path="url(#clipPath-12)"></path>
                   <path class="draw"
-                    d="M26.838,18.997 C26.838,26.357 15.822,26.357 15.822,18.997 C15.822,11.637 26.838,11.637 26.838,18.997 M46.668,18.997 C46.668,26.357 35.651,26.357 35.651,18.997 C35.651,11.637 46.668,11.637 46.668,18.997 M66.497,18.997 C66.497,26.357 55.481,26.357 55.481,18.997 C55.481,11.637 66.497,11.637 66.497,18.997"
-                    id="Shape" fill="#CCCCCC" fill-rule="nonzero" clip-path="url(#clipPath-12)"></path>
-                  <g id="pagination-dots" clip-path="url(#clipPath-12)" fill="#CCCCCC">
-                    <g transform="translate(156.000000, 235.000000)" id="Path">
+                    d="M26.838,18.997 C26.838,26.357 15.822,26.357 15.822,18.997 C15.822,11.637 26.838,11.637 26.838,18.997 M46.668,18.997 C46.668,26.357 35.651,26.357 35.651,18.997 C35.651,11.637 46.668,11.637 46.668,18.997 M66.497,18.997 C66.497,26.357 55.481,26.357 55.481,18.997 C55.481,11.637 66.497,11.637 66.497,18.997" fill="#CCCCCC" fill-rule="nonzero" clip-path="url(#clipPath-12)"></path>
+                  <g clip-path="url(#clipPath-12)" fill="#CCCCCC">
+                    <g transform="translate(156.000000, 235.000000)">
                       <path class="draw"
                         d="M45.794,5.21 C45.794,8.692 40.596,8.692 40.596,5.21 C40.596,1.745 45.794,1.745 45.794,5.21">
                       </path>
@@ -1115,12 +1323,11 @@
                     </g>
                   </g>
                   <path class="draw"
-                    d="M118,66 L239.18,66 L239.18,70.412 L118,70.412 L118,66 Z M140.033,81.445 L214.943,81.445 L214.943,85.857 L140.033,85.857 L140.033,81.445 Z"
-                    id="headline" fill="#CCCCCC" fill-rule="nonzero" clip-path="url(#clipPath-12)"></path>
-                  <g id="Image-Slider" clip-path="url(#clipPath-12)" fill="#CCCCCC">
+                    d="M118,66 L239.18,66 L239.18,70.412 L118,70.412 L118,66 Z M140.033,81.445 L214.943,81.445 L214.943,85.857 L140.033,85.857 L140.033,81.445 Z" fill="#CCCCCC" fill-rule="nonzero" clip-path="url(#clipPath-12)"></path>
+                  <g clip-path="url(#clipPath-12)" fill="#CCCCCC">
                     <g class="image-slider-group">
 
-                      <g transform="translate(-112.000000, 109.000000)" id="Image">
+                      <g transform="translate(-112.000000, 109.000000)">
                         <path class="draw"
                           d="M0,115.735 L0,1 L180.668,1 L180.668,115.735 L0,115.735 Z M87.082,111.322 L60.643,84.845 L34.204,111.322 L87.082,111.322 Z M72.313,90.309 L93.107,111.323 L145.986,111.323 L98.753,63.832 L72.313,90.309 Z M4.408,5.414 L4.408,5.414 L4.408,111.324 L27.99,111.324 L60.643,78.451 L69.232,87.053 L98.89,57.921 L151.769,110.875 L151.321,111.324 L176.263,111.324 L176.263,5.414 L4.408,5.414 Z M69.094,39.873 C69.094,53.526 48.646,53.526 48.646,39.873 C48.646,26.221 69.095,26.221 69.095,39.873 L69.094,39.873 Z">
                         </path>
@@ -1146,13 +1353,13 @@
                   <clipPath id="clipPath-14" fill="white">
                     <use xlink:href="#path-13"></use>
                   </clipPath>
-                  <g id="clipPath" fill-rule="nonzero"></g>
+                  <g fill-rule="nonzero"></g>
                   <polygon class="background draw" fill="#FFFFFF" fill-rule="nonzero" clip-path="url(#clipPath-14)"
                     points="0 0 459 0 459 346 0 346"></polygon>
-                  <g id="Images-Content" clip-path="url(#clipPath-14)">
+                  <g clip-path="url(#clipPath-14)">
                     <g class="images-container">
 
-                      <g transform="translate(52.000000, 214.000000)" id="Shape">
+                      <g transform="translate(52.000000, 214.000000)">
                         <path class="draw" fill="#ccc"
                           d="M0,91 L102.140079,91 L102.140079,0 L0,0 L0,91 Z M51.6465686,85.3126255 L21.3466457,85.3126255 L36.5081578,70.1158403 L51.6465686,85.3126255 Z M45.9716734,71.716136 L62.70709,54.942146 L92.9407221,85.2463648 L59.6918625,85.2463648 L45.9716734,71.716136 L45.9716734,71.716136 Z M5.67489522,5.68938241 L96.4651836,5.68938241 L96.4651836,80.6061098 L62.8617686,46.9246045 L42.1589473,67.6752389 L36.4840521,61.9878643 L13.3445412,85.3156373 L5.67489522,85.3156373 L5.67489522,5.68938241 Z M43,36.0007262 C43,26.6664246 29,26.6664246 29,36.0007262 C29,45.3330913 43,45.3330913 43,36.0007262 Z"
                           fill-rule="nonzero"></path>
@@ -1175,21 +1382,19 @@
 
                     </g>
                   </g>
-                  <g id="Headline-Content" clip-path="url(#clipPath-14)">
+                  <g clip-path="url(#clipPath-14)">
                     <g class="headline-container" transform="translate(0.000000, 44.000000)">
-                      <rect id="Rectangle" fill="#FFFFFF" fill-rule="evenodd" x="0" y="0" width="459" height="121">
+                      <rect fill="#FFFFFF" fill-rule="evenodd" x="0" y="0" width="459" height="121">
                       </rect>
                       <path class="draw"
-                        d="M151,46 L306.965493,46 L306.965493,51.5690659 L151,51.5690659 L151,46 Z M178.851339,66.0516422 L275.214866,66.0516422 L275.214866,71.6207081 L178.851339,71.6207081 L178.851339,66.0516422 Z"
-                        id="Shape" fill="#CCCCCC" fill-rule="nonzero"></path>
+                        d="M151,46 L306.965493,46 L306.965493,51.5690659 L151,51.5690659 L151,46 Z M178.851339,66.0516422 L275.214866,66.0516422 L275.214866,71.6207081 L178.851339,71.6207081 L178.851339,66.0516422 Z" fill="#CCCCCC" fill-rule="nonzero"></path>
                     </g>
                   </g>
                   <path class="frame draw"
                     d="M0,0 L0,346 L459,346 L459,0 L0,0 Z M453.333136,5.67183597 L453.333136,42.5407704 L5.66586322,42.5407704 L5.66586322,5.67183597 L453.333136,5.67183597 Z M250.018855,161.655328 C248.424924,150.466706 238.862341,142.158016 227.573667,142.158016 C216.284992,142.158016 206.722409,150.466706 205.128478,161.655328 L5.66686444,161.655328 L5.66686444,48.2126064 L453.334137,48.2126064 L453.334137,161.655328 L250.018855,161.655328 Z M244.351991,163.805024 C244.351991,170.695254 240.212977,176.899262 233.859281,179.536116 C227.504168,182.172136 220.184748,180.709868 215.332839,175.834918 C210.46294,170.983347 209.00217,163.649973 211.636361,157.290915 C214.264547,150.934511 220.468862,146.78802 227.352399,146.787515 C231.898946,146.735249 236.276439,148.507466 239.504118,151.707108 C242.750702,154.896421 244.577421,159.256035 244.573259,163.805024 L244.352992,163.805024 L244.351991,163.805024 Z M5.66586322,340.327164 L5.66586322,167.327164 L205.240614,167.327164 C207.211001,178.117657 216.596369,185.938188 227.553642,185.938188 C238.487887,185.938188 247.873256,178.117657 249.843643,167.327164 L453.334137,167.327164 L453.334137,340.327164 L5.66586322,340.327164 Z"
                     fill="#CCCCCC" fill-rule="nonzero" clip-path="url(#clipPath-14)"></path>
                   <path class="draw"
-                    d="M32.4444444,24 C32.4444444,33.3333333 18,33.3333333 18,24 C18,14.6666667 32.4444444,14.6666667 32.4444444,24 M58.0001538,24 C58.0001538,33.3333333 43.5557094,33.3333333 43.5557094,24 C43.5557094,14.6666667 58.0001538,14.6666667 58.0001538,24 M83,24 C83,33.3333333 68.5555556,33.3333333 68.5555556,24 C68.5555556,14.6666667 83,14.6666667 83,24"
-                    id="Shape" fill="#CCCCCC" fill-rule="nonzero" clip-path="url(#clipPath-14)"></path>
+                    d="M32.4444444,24 C32.4444444,33.3333333 18,33.3333333 18,24 C18,14.6666667 32.4444444,14.6666667 32.4444444,24 M58.0001538,24 C58.0001538,33.3333333 43.5557094,33.3333333 43.5557094,24 C43.5557094,14.6666667 58.0001538,14.6666667 58.0001538,24 M83,24 C83,33.3333333 68.5555556,33.3333333 68.5555556,24 C68.5555556,14.6666667 83,14.6666667 83,24" fill="#CCCCCC" fill-rule="nonzero" clip-path="url(#clipPath-14)"></path>
                 </g>
               </g>
             </g>
@@ -1198,648 +1403,624 @@
 
         </svg>
       </section>
-      <p>Tim Berners-Lee, a British scientist, invented the World Wide Web in 1989, while working at
-        <small>CERN</small>. The web was originally conceived and developed to meet the demand for automated
-        information-sharing between scientists in universities and institutes around the world.
-      </p>
-      <p><small>CERN</small>, The European Organization for Nuclear Research, is not an isolated laboratory, but rather
-        a focus for an extensive community that includes more than 10,000 scientists from over 100 countries. Although
-        they typically spend some time on the main campus, the scientists usually work at universities and national
-        laboratories in their home countries. Good contact is therefore essential.</p>
-      <p>The basic idea of the World Wide Web (<small>WWW</small>) was to merge the technologies of personal computers,
-        computer networking and hypertext into a powerful and easy to use global information system.</p>
-      <p>Let's get one thing straight before we go any further: the Web and the Internet are two totally different
-        things:</p>
-      <p><strong>The Internet</strong> is a worldwide network of computers, linked mostly by telephone lines and cables;
-        the Web is just one of many things (called applications) that can run <em>on top of</em> the Internet. When you
-        send an email, you're using the Internet: the internet protocol routes the words you write through the network
-        to your friends. But when you Google for information or buy from Amazon, you're using the Web <em>over</em> the
-        Net. </p>
-      <p><strong>The Web</strong> is the worldwide collection of text pages, digital photographs, music files, videos,
-        and animations you can access over the Internet. What makes the Web so special (and, indeed, gives it its name)
-        is the way all this information is connected together. The basic building blocks of the Web are pages of text,
-        like this one—<strong>Web pages</strong> as we call them. A collection of Web pages on the same computer is
-        called a <strong>website</strong>. Every web page (including this one!) has highlighted phrases called
-        <strong>links</strong> (or hypertext links) all over it. Clicking one of these takes you to another page on this
-        website or another website entirely. So far, so simple!
-      </p>
-      <h2>The Client-Server model</h2>
-      <p><img src="https://cdn-images-1.medium.com/v2/resize:fit:1080/1*qzK0Z9vfDT4fVQu3G9OGPg.png"
-          alt="The Client-Server model" loading="lazy" decoding="async">The client-server model is a network architecture that describes how servers
-        share resources and interact with network devices. For modern enterprises and data centers, many servers
-        facilitate processes like email, printing, internet connections, application hosting, and more.</p>
-      <p>The client-server model describes how network devices like workstations, laptops, and IoT devices — known as
-        clients — make requests to network machines or software capable of completing the request, known as servers.</p>
-      <p>Though servers historically have been physical appliances like rack servers, data center trends show
-        administrators increasingly deploy virtual servers for a range of workloads.</p>
-      <p>Most Internet services are of this client-server type. The action of visiting a website requires client-server
-        architecture, since the web server (such as Wikipedia) serves the web pages to the browser (client). The user's
-        computer and web browser would be considered a client. The computers, databases, and the uses that make up
-        Wikipedia would be considered the server. When the user's web browser requests a particular Wikipedia article,
-        the Wikipedia server collects all the information to be displayed in the Wikipedia database, articulates it on a
-        web page, and sends it on to the client's web browser.</p>
-      <img src="https://assets.serverwatch.com/uploads/2021/07/The-Client-Server-Model-1024x571.png"
-        alt="A diagram showing the client-server model" loading="lazy" decoding="async" />
-      <h2>URLs</h2>
-      <p>There was one more clever thing Berners-Lee thought of—and that was a way for any computer to locate
-        information stored on any other computer. He suggested each web page should have something like a zip code,
-        which he called a <strong>URL</strong> (a Universal or Uniform Resource Locator). The URL is the page address
-        you see in the long bar at the top of your Web browser.</p>
-      <p>The address or URL of this page is:</p>
-      <pre>https://justinchill.com/HTML.html</pre>
-      <h3>URL scheme</h3>
-      <p>A URL is classified by its schema, which generally indicates the network protocol used to retrieve, through the
-        network, the information of the identified resource. A URL begins with the name of its schema, followed by a
-        colon, followed by a specific part of the schema. You'll recognize <strong>HTTP/s</strong>, but there are many
-        different schemas available.</p>
-      <p>Some examples of URL schemes:</p>
-      <ul>
-        <li><strong>http </strong>- Hypertext Transfer Protocol (HTTP) resources.</li>
-        <li><strong>https </strong>- HTTP over Secure Sockets Layer (SSL).</li>
-        <li><strong>ftp </strong>- the File Transfer Protocol.</li>
-        <li><strong>mailto </strong>- email addresses.</li>
-        <li><strong>ldap </strong>- searches the Lightweight Directory Access Protocol (LDAP).</li>
-        <li><strong>file </strong>- resources available on the local system or on a local network.</li>
-        <li><strong>news </strong>- Usenet news groups (newsgroup).</li>
-        <li><strong>telnet </strong>- the Telnet protocol.</li>
-        <li><strong>data </strong>- the schema to insert small pieces of content into a document's data URI scheme</li>
-      </ul>
-      <h2>Web Servers</h2>
-      <p>A web server is software and hardware that uses&nbsp;<a
-          href="https://www.techtarget.com/whatis/definition/HTTP-Hypertext-Transfer-Protocol">HTTP</a>&nbsp;(Hypertext
-        Transfer Protocol) and other protocols to respond to <a
-          href="https://www.techtarget.com/searchenterprisedesktop/definition/client">client</a> requests made over the
-        World Wide Web. The main job of a web server is to display website content through storing, processing and
-        delivering webpages to users. Besides HTTP, web servers also support <a
-          href="https://www.techtarget.com/whatis/definition/SMTP-Simple-Mail-Transfer-Protocol">SMTP</a> (Simple Mail
-        Transfer Protocol) and FTP (File Transfer Protocol), used for email, file transfer and storage.</p>
-      <p>Web server <em>hardware</em> is connected to the internet and allows data to be exchanged with other connected
-        devices, while web server <em>software</em> controls how a user accesses hosted files. The web server process is
-        an example of the&nbsp;<a
-          href="https://www.techtarget.com/searchnetworking/definition/client-server">client/server</a>&nbsp;model. All
-        computers that host websites must have web server software.</p>
+      <p>Every page on the web, this one included, is a text file written in HTML, the HyperText Markup Language. This
+        guide starts with where the web came from and how a page gets from a server to your screen, then walks through
+        the HTML you need to write one.</p>
 
-      <h2>The Frontend</h2>
-      <p>The front end is what you see on the screen — menus, graphics, and other features. You’ll also see the front
-        end called the client-side because that’s who is interacting with it. Front-end developers are primarily
-        responsible for the site’s appearance.</p>
-      <p>A front-end developer uses code that affects how a website looks and how a user interacts with its webpages.
-        That includes simple elements such as buttons that take a visitor to different places within the website, as
-        well as input methods, like a contact form. The programming languages that a front-end developer uses can create
-        a static webpage or a dynamic one. Programming languages they use include:</p>
+      <h2 id="history">Where the web came from</h2>
+      <p>In March 1989 Tim Berners-Lee, a British computer scientist at <small>CERN</small>, the European particle-physics laboratory
+        near Geneva, wrote a proposal for linking documents across computers<a href="#cern" aria-describedby="footnote-label" id="cern-ref"></a>. <small>CERN</small>’s scientists came from
+        universities and institutes all over the world and went home again, and the lab’s information was scattered
+        across machines that couldn’t talk to each other. His idea joined three things that already existed, personal
+        computers, networks and hypertext (text with links in it), into one system anyone could use. He called it the
+        World Wide Web (<small>WWW</small>).</p>
+      <p>By the end of 1990 the first web server, the first browser and the first website were running on a NeXT
+        computer at <small>CERN</small>, at info.cern.ch. In April 1993 <small>CERN</small> put the web’s software in the public domain, so anyone
+        could use it and build on it without paying a fee.</p>
+
+      <h2 id="internet">The web is not the internet</h2>
+      <p>The two words get used interchangeably, but they don’t mean the same thing. <strong>The internet</strong> is the
+        network: billions of devices joined by fiber-optic cable, copper wire, cell towers and satellites, passing data
+        to each other under a shared set of rules, the Internet Protocol. <strong>The web</strong> is one service that
+        runs on that network, alongside email, video calls, online games and much else. Sending an email uses the
+        internet; opening a page in a browser uses the web, over the internet.</p>
+      <p>The web is made of <strong>pages</strong>: files of text that can also pull in pictures, video and sound. A
+        group of related pages under one address is a <strong>website</strong>. What makes it a web is the
+        <strong>links</strong>: any page can point to any other, on the same site or on the far side of the world, and
+        one click follows the link.</p>
+
+      <h2 id="client-server">The client-server model</h2>
+      <p>The web runs on request and response. Your browser is the <strong>client</strong>: it asks for a page. The
+        computer that has the page, the <strong>server</strong>, sends it back. Much of the internet works this way: a
+        mail app is a client of a mail server, and a streaming app is a client of a video server.</p>
+      <figure class="diagram">
+        <div class="cs">
+          <div class="cs-box"><small>Client</small><b>Your browser</b><small>Safari, Chrome, Firefox</small></div>
+          <div class="cs-msgs">
+            <div class="cs-msg cs-req"><small>Request</small><code>GET /HTML.html</code></div>
+            <div class="cs-msg cs-res"><small>Response</small><code>200 OK + HTML</code></div>
+          </div>
+          <div class="cs-box"><small>Server</small><b>justinchill.com</b><small>GitHub Pages</small></div>
+        </div>
+        <figcaption>The browser asks for a page by its path; the server answers with a status code and the page.
+        </figcaption>
+      </figure>
+      <p>Opening this page took several round trips like that. The browser asked justinchill.com’s server for
+        <code>HTML.html</code> and got back the HTML. Reading it, the browser found the stylesheet, fonts and script the
+        page needs, and asked for each of those too. A page is rarely one file; it is a document plus everything it
+        links to.</p>
+      <p>The client and the server don’t need to know how the other works. They only need to agree on the language
+        they speak, which for the web is <strong>HTTP</strong>, the Hypertext Transfer Protocol.</p>
+
+      <h2 id="urls">URLs</h2>
+      <p>Every page, image and file on the web has an address, its <strong>URL</strong> (Uniform Resource Locator), so
+        any computer anywhere can ask for it by name. The URL of this section, which you can see in your browser’s
+        address bar if you follow the link, is:</p>
+      <figure class="diagram">
+        <div class="anatomy" aria-hidden="true" style="grid-template-columns: repeat(4, max-content)">
+          <code class="bit">https://</code><code class="bit">justinchill.com</code><code class="bit">/HTML.html</code><code class="bit">#urls</code>
+          <span class="lbl" style="--c: var(--c1)"><span>scheme</span></span>
+          <span class="lbl" style="--c: var(--c2)"><span>host</span></span>
+          <span class="lbl" style="--c: var(--c3)"><span>path</span></span>
+          <span class="lbl" style="--c: var(--c4)"><span>fragment</span></span>
+        </div>
+        <dl class="parts">
+          <dt><code style="--c: var(--c1)">https://</code></dt>
+          <dd>The <strong>scheme</strong>: how to fetch it.</dd>
+          <dt><code style="--c: var(--c2)">justinchill.com</code></dt>
+          <dd>The <strong>host</strong>: which server to ask.</dd>
+          <dt><code style="--c: var(--c3)">/HTML.html</code></dt>
+          <dd>The <strong>path</strong>: which file on that server.</dd>
+          <dt><code style="--c: var(--c4)">#urls</code></dt>
+          <dd>The <strong>fragment</strong>: a spot on the page. The browser keeps it and scrolls there; it isn’t sent
+            to the server.</dd>
+        </dl>
+      </figure>
+      <p>A URL can also carry a <strong>query</strong>, after a question mark and before any fragment, with extra
+        information for the server: in <code>/search?q=html</code>, the query asks for results for “html”.</p>
+      <h3>Schemes</h3>
+      <p>The part before the colon is the <strong>scheme</strong>. It tells the browser which protocol to use, or what
+        kind of address follows<a href="#schemes" aria-describedby="footnote-label" id="schemes-ref"></a>. These are the ones you’ll meet most:</p>
       <ul>
-        <li>
-          <p><code>HTML</code> - hypertext markup language, tags are used that structure and organize the content of the
-            web.</p>
+        <li><strong>https</strong>: HTTP encrypted with TLS (Transport Layer Security), so nobody between you and the
+          server can read or change what’s sent. Almost every site uses it now.</li>
+        <li><strong>http</strong>: plain, unencrypted HTTP. Browsers mark these pages “Not secure”.</li>
+        <li><strong>mailto</strong>: an email address. Following it opens a new message in your mail app.</li>
+        <li><strong>tel</strong>: a phone number. On a phone, tapping it starts a call.</li>
+        <li><strong>file</strong>: a file on your own computer, such as a page you’re writing before you publish
+          it.</li>
+        <li><strong>data</strong>: the content itself, written into the URL; handy for small things like icons.</li>
+        <li><strong>ftp</strong>: the older File Transfer Protocol. Chrome and Firefox stopped supporting it in
+          2021.</li>
+      </ul>
+
+      <h2 id="servers">Web servers</h2>
+      <p>A <strong>web server</strong> is a program that waits for HTTP requests and answers them. Apache and Nginx are
+        the best known, and the name is also used for the computer the program runs on. When a request comes in, the
+        server works out what’s wanted and sends it back with a <strong>status code</strong>: 200 if all went well, 404
+        if there’s nothing at that address.</p>
+      <p>Some servers send files exactly as they are stored. This site is one: it’s a folder of HTML, CSS and image
+        files that GitHub Pages hands out as they are. Others build each page when it’s asked for, from a database: a
+        shop’s product page, say, or a social-media feed. Either way, what reaches the browser is HTML.</p>
+
+      <h2 id="front-end">The front end</h2>
+      <p>Everything the browser draws, the text, the layout, the buttons and forms, is the <strong>front end</strong>,
+        also called the client side because it runs on your device. The <strong>back end</strong> is what runs on the
+        server. Front-end developers build pages with three languages, each with its own job:</p>
+      <ul>
+        <li><strong>HTML</strong>: the structure and meaning. This is a heading, this is a paragraph, this is a link.
         </li>
-        <li>
-          <p><code>CSS</code> - cascading style sheets, responsible for the format and visual design of the web pages
-            (written in html).</p>
-        </li>
-        <li>
-          <p><code>Javascript</code> - a programming language that can add dynamism to a website.</p>
-        </li>
+        <li><strong>CSS</strong> (Cascading Style Sheets): how it looks. Colors, fonts, spacing and layout. CSS sits in
+          its own files, or in a <code>&lt;style&gt;</code> element, and the HTML points to it.</li>
+        <li><strong>JavaScript</strong>: what it does. It responds to clicks and typing, changes the page, and fetches
+          new data without reloading.</li>
       </ul>
       <aside>
-        <p>Note: HTML and CSS are markup and style languages. Javascript is a programming language.</p>
+        <p>Note: HTML is a markup language and CSS a style language: they describe a page. JavaScript is a programming
+          language: it runs instructions.</p>
       </aside>
 
-      <h2>What is HTML?</h2>
-      <p>HTML is the standard markup language for creating web pages.</p>
-      <ul>
-        <li>HTML stands for Hyper Text Markup Language.</li>
-        <li>HTML is the standard markup language for creating web pages.</li>
-        <li>HTML describes the structure of a web page.</li>
-        <li>HTML consists of a series of elements, like <code>tables</code> and <code>images</code>.</li>
-        <li>HTML elements tell the browser how to display content.</li>
-      </ul>
+      <h2 id="html">What is HTML?</h2>
+      <p>HTML marks up text. It wraps each piece of content in <strong>tags</strong> that say what it is, and the
+        browser reads the tags to decide how to show the content and what it means: what’s a heading, what’s a list,
+        where a link goes. Screen readers and search engines read the same tags.</p>
+      <p>HTML is kept up by the <small>WHATWG</small>, a group of browser makers, as a “living standard” that changes a little at a
+        time rather than in numbered versions<a href="#whatwg" aria-describedby="footnote-label" id="whatwg-ref"></a>. HTML5, the last numbered version, became a standard in
+        2014; the name is still used loosely for modern HTML.</p>
       <h3>A simple HTML document</h3>
-      <div class="language-html">
-        <pre class="language-html">
-<code><span class="token doctype"><span class="token punctuation">&lt;!</span><span class="token doctype-tag">DOCTYPE</span> <span class="token name">html</span><span class="token punctuation">&gt;</span></span>
-<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>html</span><span class="token punctuation">&gt;</span></span>
-<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>head</span><span class="token punctuation">&gt;</span></span>
-<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>title</span><span class="token punctuation">&gt;</span></span>Page Title<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>title</span><span class="token punctuation">&gt;</span></span>
-<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>head</span><span class="token punctuation">&gt;</span></span>
-<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>body</span><span class="token punctuation">&gt;</span></span>
-
-<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h1</span><span class="token punctuation">&gt;</span></span>My First Heading<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h1</span><span class="token punctuation">&gt;</span></span>
-<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">&gt;</span></span>My first paragraph.<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span>
-
-<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>body</span><span class="token punctuation">&gt;</span></span>
+      <pre class="language-html" tabindex="0"><code><span class="token doctype"><span class="token punctuation">&lt;!</span><span class="token doctype-tag">DOCTYPE</span> <span class="token name">html</span><span class="token punctuation">&gt;</span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>html</span> <span class="token attr-name">lang</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>en<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>head</span><span class="token punctuation">&gt;</span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>meta</span> <span class="token attr-name">charset</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>utf-8<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>title</span><span class="token punctuation">&gt;</span></span>My first page<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>title</span><span class="token punctuation">&gt;</span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>head</span><span class="token punctuation">&gt;</span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>body</span><span class="token punctuation">&gt;</span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h1</span><span class="token punctuation">&gt;</span></span>Hello, web<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h1</span><span class="token punctuation">&gt;</span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">&gt;</span></span>This is my first paragraph.<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>body</span><span class="token punctuation">&gt;</span></span>
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>html</span><span class="token punctuation">&gt;</span></span></code></pre>
-      </div>
-      <h3>Example explained</h3>
+      <h3>Line by line</h3>
       <ul>
-        <li>The <strong><code>&lt;!DOCTYPE html&gt;</code></strong> declaration defines this document is an HTML5
-          document.</li>
-        <li>The <strong><code>&lt;html&gt;</code></strong> element is the root, or first, element of an HTML page.</li>
-        <li>The <strong><code>&lt;head&gt;</code></strong> element contains meta information about the HTML page.</li>
-        <li>The <strong><code>&lt;title&gt;</code></strong> element specifies a title for the HTML page (which is
-          displayed in the title bar of the browser or the page tab)</li>
-        <li>The <strong><code>&lt;body&gt;</code></strong> element defines the body of the document and is generally the
-          container for all visible elements.</li>
-        <li>The <strong><code>&lt;h1&gt;</code></strong> element defines a header level one (1).</li>
-        <li>The <strong><code>&lt;p&gt;</code></strong> element defines a paragraph element.</li>
+        <li><strong><code>&lt;!DOCTYPE html&gt;</code></strong> tells the browser to read the file as modern HTML. Without it,
+          browsers fall back to “quirks mode”, imitating the bugs of 1990s browsers.</li>
+        <li><strong><code>&lt;html&gt;</code></strong> holds everything else. Its <code>lang</code> attribute says the page is in
+          English, which screen readers and translation tools use.</li>
+        <li><strong><code>&lt;head&gt;</code></strong> holds information about the page rather than content on it.</li>
+        <li><strong><code>&lt;meta charset&gt;</code></strong> sets the text encoding, so letters like é and symbols like € show up
+          correctly.</li>
+        <li><strong><code>&lt;title&gt;</code></strong> names the page in the browser tab, in bookmarks and in search results.</li>
+        <li><strong><code>&lt;body&gt;</code></strong> holds everything that shows on the page.</li>
+        <li><strong><code>&lt;h1&gt;</code></strong> is the top-level heading. A page normally has one.</li>
+        <li><strong><code>&lt;p&gt;</code></strong> is a paragraph.</li>
       </ul>
-      <h2>What is an HTML element?</h2>
-      <p>An HTML element is defined by a start tag, some content, and an end tag. They may include attributes to offer
-        additional information about their content.</p>
-      <img
-        src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.tutorialrepublic.com%2Flib%2Fimages%2Fhtml-element.png&f=1&nofb=1&ipt=b8372f282aacd7b0257392ef3ada5a60e2da064e8f3ee671005bbfe2eb890344&ipo=images"
-        loading="lazy" decoding="async" alt="An example HTML element" />
-      <h3>Structure</h3>
-      <p>To create a site or a web application, the first thing we must do is write the HTML code that defines the
-        structure of each page.</p>
-      <p>All HTML documents must start with a document type declaration: <code>&lt;!DOCTYPE html&gt;</code>.</p>
-      <p>The HTML document itself begins with <code>&lt;html&gt;</code> and ends with <code>&lt;/html&gt;</code>.</p>
-      <h2>Text and formatting</h2>
-      <h3>Headlines</h3>
-      <p>HTML headers are titles or subtitles that you want to display on a web page.</p>
-      <div class="language-html">
-        <pre
-          class="language-html"><code><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h1</span><span class="token punctuation">&gt;</span></span>Heading 1<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h1</span><span class="token punctuation">&gt;</span></span>
+
+      <h2 id="elements">Anatomy of an element</h2>
+      <p>Most of HTML is <strong>elements</strong>. An element usually has an opening tag, some content and a closing
+        tag with a slash. <strong>Attributes</strong> go inside the opening tag, as <code>name="value"</code> pairs, and
+        add information about the element.</p>
+      <figure class="diagram">
+        <div class="anatomy" aria-hidden="true" style="grid-template-columns: repeat(5, max-content)">
+          <code class="bit">&lt;p </code><code class="bit">class="intro"</code><code class="bit">&gt;</code><code class="bit">Hello, web</code><code class="bit">&lt;/p&gt;</code>
+          <span class="lbl" style="--c: var(--c2); grid-row: 2; grid-column: 2"><span>attribute</span></span>
+          <span class="lbl" style="--c: var(--c1); grid-row: 3; grid-column: 1 / 4"><span>opening tag</span></span>
+          <span class="lbl" style="--c: var(--c3); grid-row: 3; grid-column: 4"><span>content</span></span>
+          <span class="lbl" style="--c: var(--c1); grid-row: 3; grid-column: 5"><span>closing tag</span></span>
+          <span class="lbl" style="--c: var(--c4); grid-row: 4; grid-column: 1 / 6"><span>element</span></span>
+        </div>
+        <dl class="parts">
+          <dt><code style="--c: var(--c1)">&lt;p class="intro"&gt;</code></dt>
+          <dd>The <strong>opening tag</strong> names the element: <code>p</code>, a paragraph.</dd>
+          <dt><code style="--c: var(--c2)">class="intro"</code></dt>
+          <dd>An <strong>attribute</strong>: a name, an equals sign and a value in quotes.</dd>
+          <dt><code style="--c: var(--c3)">Hello, web</code></dt>
+          <dd>The <strong>content</strong>: text, or other elements nested inside.</dd>
+          <dt><code style="--c: var(--c1)">&lt;/p&gt;</code></dt>
+          <dd>The <strong>closing tag</strong>: the same name after a slash.</dd>
+        </dl>
+      </figure>
+      <p>Some elements have no content, so they have no closing tag: <code>&lt;img&gt;</code>, <code>&lt;br&gt;</code>, <code>&lt;hr&gt;</code>,
+        <code>&lt;input&gt;</code> and <code>&lt;meta&gt;</code> are <strong>void elements</strong>. Writing them as <code>&lt;br/&gt;</code> works too, but
+        the slash does nothing.</p>
+
+      <h2 id="text">Text</h2>
+      <h3>Headings</h3>
+      <p><code>&lt;h1&gt;</code> to <code>&lt;h6&gt;</code> are six levels of heading, from most to least important. Use them in order, like an
+        outline: an <code>&lt;h2&gt;</code> for each section, an <code>&lt;h3&gt;</code> for a part of a section. Screen-reader users jump
+        between headings to find their way around, and search engines use them to understand the page, so choose a
+        level for its place in the outline, not for its size. CSS sets the size.</p>
+      <pre class="language-html" tabindex="0"><code><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h1</span><span class="token punctuation">&gt;</span></span>Heading 1<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h1</span><span class="token punctuation">&gt;</span></span>
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h2</span><span class="token punctuation">&gt;</span></span>Heading 2<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h2</span><span class="token punctuation">&gt;</span></span>
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h3</span><span class="token punctuation">&gt;</span></span>Heading 3<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h3</span><span class="token punctuation">&gt;</span></span>
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h4</span><span class="token punctuation">&gt;</span></span>Heading 4<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h4</span><span class="token punctuation">&gt;</span></span>
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h5</span><span class="token punctuation">&gt;</span></span>Heading 5<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h5</span><span class="token punctuation">&gt;</span></span>
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h6</span><span class="token punctuation">&gt;</span></span>Heading 6<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h6</span><span class="token punctuation">&gt;</span></span></code></pre>
-      </div>
-      <p>Titles are important because search engines use titles to index the structure and content of their web pages.
-      </p>
-      <p>Users often flip through a page for their titles. It is important to use titles to show the structure of the
-        document.</p>
       <h3>Paragraphs</h3>
-      <div class="language-html">
-        <pre
-          class="language-html"><code><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">&gt;</span></span>This is a paragraph.<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span>
-<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">&gt;</span></span>This is another paragraph.<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span></code></pre>
-      </div>
+      <p><code>&lt;p&gt;</code> marks a paragraph. Browsers put space between paragraphs and ignore extra spaces and line breaks
+        inside one, so the way the HTML is laid out doesn’t change how the text looks.</p>
+      <pre class="language-html" tabindex="0"><code><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">&gt;</span></span>The web runs on request and response.<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">&gt;</span></span>A browser asks; a server answers.<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span></code></pre>
       <h3>Span</h3>
-      <p>An HTML tag without any specific meaning. Commonly used together with the attributes <code>class</code> or
-        <code>id</code> to help target elements and add unique characteristics.
-      </p>
-      <div class="language-html">
-        <pre
-          class="language-html"><code><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">&gt;</span></span> This is a paragraph, blah, blah, blah. <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span>
-<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">&gt;</span></span> This is another paragraph, <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>span</span><span class="token punctuation">&gt;</span></span>blah, blah, blah.<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>span</span><span class="token punctuation">&gt;</span></span> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span></code></pre>
-      </div>
+      <p><code>&lt;span&gt;</code> means nothing on its own. It wraps a few words so that CSS or JavaScript can single them out,
+        usually by a <code>class</code> or <code>id</code>.</p>
+      <pre class="language-html" tabindex="0"><code><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">&gt;</span></span>Status: <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>span</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>status<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>online<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>span</span><span class="token punctuation">&gt;</span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span></code></pre>
       <h3>Horizontal rules</h3>
-      <p>The <code>&lt;hr&gt;</code> element is used to separate content (or define a change) in an HTML page</p>
-      <div class="language-html">
-        <pre
-          class="language-html"><code><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h1</span><span class="token punctuation">&gt;</span></span>This is heading 1<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h1</span><span class="token punctuation">&gt;</span></span>
-<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">&gt;</span></span>This is some text.<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span>
+      <p><code>&lt;hr&gt;</code> marks a change of topic between paragraphs, a thematic break. Browsers draw it as a line.</p>
+      <pre class="language-html" tabindex="0"><code><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">&gt;</span></span>That’s the client side.<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span>
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>hr</span><span class="token punctuation">&gt;</span></span>
-<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h2</span><span class="token punctuation">&gt;</span></span>This is heading 2<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h2</span><span class="token punctuation">&gt;</span></span>
-<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">&gt;</span></span>This is some other text.<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span>
-<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>hr</span><span class="token punctuation">&gt;</span></span></code></pre>
-      </div>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">&gt;</span></span>Now for the server.<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span></code></pre>
       <h3>Line breaks</h3>
-      <p>The <code>&lt;br&gt;</code> HTML element defines a line break. Use <code>&lt;br&gt;</code> if you want a line
-        break (a new line) without starting a new paragraph.</p>
-      <div class="language-html">
-        <pre
-          class="language-html"><code><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">&gt;</span></span>This is<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>br</span><span class="token punctuation">&gt;</span></span>a paragraph<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>br</span><span class="token punctuation">&gt;</span></span>with line breaks.<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span></code></pre>
-      </div>
-      <h3>Pre-formatted text</h3>
-      <p>The <code>&lt;pre&gt;</code> HTML element defines pre-formatted text. The text within a
-        <code>&lt;pre&gt;</code> element is displayed in a fixed-width font (usually Courier), and it preserves both
-        spaces and line breaks.
-      </p>
-      <div class="language-html">
-        <pre class="language-html"><code><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>pre</span><span class="token punctuation">&gt;</span></span>
-  My Bonnie lies over the ocean.
-
-  My Bonnie lies over the sea.
-
-  My Bonnie lies over the ocean.
-
-  Oh, bring back my Bonnie to me.
-<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>pre</span><span class="token punctuation">&gt;</span></span>
-</code></pre>
-      </div>
+      <p><code>&lt;br&gt;</code> starts a new line without starting a new paragraph. It’s for breaks that belong to the content,
+        like the lines of an address or a poem, not for adding space.</p>
+      <pre class="language-html" tabindex="0"><code><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">&gt;</span></span>Roses are red,<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>br</span><span class="token punctuation">&gt;</span></span>links are blue,<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>br</span><span class="token punctuation">&gt;</span></span>this page loaded<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>br</span><span class="token punctuation">&gt;</span></span>in a second or two.<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span></code></pre>
+      <h3>Preformatted text</h3>
+      <p><code>&lt;pre&gt;</code> shows text exactly as it’s written, spaces and line breaks included, in a monospaced font. It
+        suits text whose layout carries meaning, such as code or a plain-text table.</p>
+      <pre class="language-html" tabindex="0"><code><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>pre</span><span class="token punctuation">&gt;</span></span>
+Format   Introduced
+------   ----------
+GIF            1987
+PNG            1996
+WebP           2010
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>pre</span><span class="token punctuation">&gt;</span></span></code></pre>
       <h3>Formatting</h3>
-      <p>The formatting elements were designed to display special types of text:</p>
+      <p>These elements mark words within a sentence. Each says something about what the words are, not how they
+        should look; browsers simply have a default look for each.</p>
       <ul>
-        <li><strong><code>&lt;b&gt;</code></strong> - The Bring Attention To element. Should not be used for styling
-          text or signifying importance (<a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/b">MDN</a>)
-        </li>
-        <li><strong><code>&lt;strong&gt;</code></strong> - important text</li>
-        <li><strong><code>&lt;i&gt;</code></strong> - The Idiomatic Text element. Should not be used for italics (<a
-            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/i">MDN</a>).</li>
-        <li><strong><code>&lt;em&gt;</code></strong> - Text emphasized</li>
-        <li><strong><code>&lt;mark&gt;</code></strong> - Marked text</li>
-        <li><strong><code>&lt;small&gt;</code></strong> - Smaller text</li>
-        <li><strong><code>&lt;del&gt;</code></strong> - deleted text</li>
-        <li><strong><code>&lt;ins&gt;</code></strong> - inserted text</li>
-        <li><strong><code>&lt;sub&gt;</code></strong> - Subscript text</li>
-        <li><strong><code>&lt;sup&gt;</code></strong> - Superscript text</li>
+        <li><strong><code>&lt;strong&gt;</code></strong>: important, serious or urgent. Bold by default.</li>
+        <li><strong><code>&lt;em&gt;</code></strong>: stressed, the word you’d say with more weight. Italic by default.</li>
+        <li><strong><code>&lt;b&gt;</code></strong>: drawn to the reader’s attention without being more important, such as
+          keywords or product names (<a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/b"
+            target="_blank" rel="noopener"><small>MDN</small></a>).</li>
+        <li><strong><code>&lt;i&gt;</code></strong>: set apart from the text around it: a technical term, a phrase in another
+          language, the name of a ship, a thought (<a
+            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/i" target="_blank"
+            rel="noopener"><small>MDN</small></a>).</li>
+        <li><strong><code>&lt;mark&gt;</code></strong>: highlighted because it’s relevant, like the matches in search
+          results.</li>
+        <li><strong><code>&lt;small&gt;</code></strong>: side comments and fine print.</li>
+        <li><strong><code>&lt;del&gt;</code></strong> and <strong><code>&lt;ins&gt;</code></strong>: text taken out of a document and text
+          added to it.</li>
+        <li><strong><code>&lt;sub&gt;</code></strong> and <strong><code>&lt;sup&gt;</code></strong>: subscript and superscript, as in
+          H<sub>2</sub>O and E = mc<sup>2</sup>.</li>
+        <li><strong><code>&lt;code&gt;</code></strong>: computer code, in a monospaced font.</li>
       </ul>
-      <div class="language-html">
-        <pre class="language-html"><code><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">&gt;</span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>b</span><span class="token punctuation">&gt;</span></span>This text is bold<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>b</span><span class="token punctuation">&gt;</span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span>
-<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">&gt;</span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>strong</span><span class="token punctuation">&gt;</span></span>This text is strong<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>strong</span><span class="token punctuation">&gt;</span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span>
-<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">&gt;</span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>i</span><span class="token punctuation">&gt;</span></span>This text is italic<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>i</span><span class="token punctuation">&gt;</span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span>
-<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">&gt;</span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>em</span><span class="token punctuation">&gt;</span></span>This text is emphasized<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>em</span><span class="token punctuation">&gt;</span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span>
-<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>small</span><span class="token punctuation">&gt;</span></span>This is some smaller text.<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>small</span><span class="token punctuation">&gt;</span></span>
-<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">&gt;</span></span>This is<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>sub</span><span class="token punctuation">&gt;</span></span> subscript<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>sub</span><span class="token punctuation">&gt;</span></span> and <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>sup</span><span class="token punctuation">&gt;</span></span>superscript<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>sup</span><span class="token punctuation">&gt;</span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span>
-<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">&gt;</span></span>My favorite color is <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>del</span><span class="token punctuation">&gt;</span></span>blue<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>del</span><span class="token punctuation">&gt;</span></span> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>ins</span><span class="token punctuation">&gt;</span></span>red<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>ins</span><span class="token punctuation">&gt;</span></span>.<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span>
-      </code></pre>
-      </div>
-      <h2>Lists</h2>
-      <p>HTML lists allow web developers to group a set of related items into lists.</p>
-      <h3>Unordered Lists</h3>
-      <p>An unordered list starts with the <code>&lt;ul&gt;</code> tag. Each list item starts with the
-        <code>&lt;li&gt;</code> tag.
-      </p>
-      <p>Items in the list will be marked with bullets (small black circles) by default.</p>
-      <div class="language-html">
-        <pre class="language-html"><code><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>ul</span><span class="token punctuation">&gt;</span></span>
-  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>li</span><span class="token punctuation">&gt;</span></span>Coffee<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>li</span><span class="token punctuation">&gt;</span></span>
-  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>li</span><span class="token punctuation">&gt;</span></span>Tea<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>li</span><span class="token punctuation">&gt;</span></span>
-  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>li</span><span class="token punctuation">&gt;</span></span>Milk<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>li</span><span class="token punctuation">&gt;</span></span>
-<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>ul</span><span class="token punctuation">&gt;</span></span>
-      </code></pre>
-      </div>
-      <h3>Ordered Lists</h3>
-      <p>An ordered list starts with the <code>&lt;ol&gt;</code> tag. Each list item starts with the
-        <code>&lt;li&gt;</code> tag.
-      </p>
-      <p>Items in the list will be marked with numbers by default:</p>
-      <div class="language-html">
-        <pre
-          class="language-html"><code><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>ol</span><span class="token punctuation">&gt;</span></span>
-  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>li</span><span class="token punctuation">&gt;</span></span>Coffee<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>li</span><span class="token punctuation">&gt;</span></span>
-  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>li</span><span class="token punctuation">&gt;</span></span>Tea<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>li</span><span class="token punctuation">&gt;</span></span>
-  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>li</span><span class="token punctuation">&gt;</span></span>Milk<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>li</span><span class="token punctuation">&gt;</span></span>
+      <pre class="language-html" tabindex="0"><code><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">&gt;</span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>strong</span><span class="token punctuation">&gt;</span></span>Warning:<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>strong</span><span class="token punctuation">&gt;</span></span> this deletes the file.<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">&gt;</span></span>I <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>em</span><span class="token punctuation">&gt;</span></span>said<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>em</span><span class="token punctuation">&gt;</span></span> the blue one.<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">&gt;</span></span>Type <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>b</span><span class="token punctuation">&gt;</span></span>yes<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>b</span><span class="token punctuation">&gt;</span></span> to confirm.<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">&gt;</span></span>A certain <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>i</span> <span class="token attr-name">lang</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>fr<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>je ne sais quoi<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>i</span><span class="token punctuation">&gt;</span></span>.<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">&gt;</span></span>Results for <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>mark</span><span class="token punctuation">&gt;</span></span>HTML<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>mark</span><span class="token punctuation">&gt;</span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">&gt;</span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>small</span><span class="token punctuation">&gt;</span></span>Prices include tax.<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>small</span><span class="token punctuation">&gt;</span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">&gt;</span></span>Meet on <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>del</span><span class="token punctuation">&gt;</span></span>Tuesday<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>del</span><span class="token punctuation">&gt;</span></span> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>ins</span><span class="token punctuation">&gt;</span></span>Wednesday<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>ins</span><span class="token punctuation">&gt;</span></span>.<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">&gt;</span></span>H<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>sub</span><span class="token punctuation">&gt;</span></span>2<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>sub</span><span class="token punctuation">&gt;</span></span>O and E = mc<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>sup</span><span class="token punctuation">&gt;</span></span>2<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>sup</span><span class="token punctuation">&gt;</span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span></code></pre>
+
+      <h2 id="lists">Lists</h2>
+      <p>HTML has three kinds of list.</p>
+      <h3>Unordered lists</h3>
+      <p><code>&lt;ul&gt;</code> is a list in which order doesn’t matter. Each item is an <code>&lt;li&gt;</code>, and browsers mark each one
+        with a bullet.</p>
+      <pre class="language-html" tabindex="0"><code><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>ul</span><span class="token punctuation">&gt;</span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>li</span><span class="token punctuation">&gt;</span></span>HTML<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>li</span><span class="token punctuation">&gt;</span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>li</span><span class="token punctuation">&gt;</span></span>CSS<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>li</span><span class="token punctuation">&gt;</span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>li</span><span class="token punctuation">&gt;</span></span>JavaScript<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>li</span><span class="token punctuation">&gt;</span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>ul</span><span class="token punctuation">&gt;</span></span></code></pre>
+      <h3>Ordered lists</h3>
+      <p><code>&lt;ol&gt;</code> is a list in which order matters, such as steps. Browsers number the items.</p>
+      <pre class="language-html" tabindex="0"><code><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>ol</span><span class="token punctuation">&gt;</span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>li</span><span class="token punctuation">&gt;</span></span>Write the HTML.<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>li</span><span class="token punctuation">&gt;</span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>li</span><span class="token punctuation">&gt;</span></span>Add the CSS.<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>li</span><span class="token punctuation">&gt;</span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>li</span><span class="token punctuation">&gt;</span></span>Publish.<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>li</span><span class="token punctuation">&gt;</span></span>
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>ol</span><span class="token punctuation">&gt;</span></span></code></pre>
-      </div>
       <h3>Description lists</h3>
-      <p>A description list is a list of terms, with a description of each term. The <code>&lt;dl&gt;</code> tag defines
-        the description list, the <code>&lt;dt&gt;</code> tag defines the term (name), and the <code>&lt;dd&gt;</code>
-        tag describes each term.</p>
-      <div class="language-html">
-        <pre
-          class="language-html"><code><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>dl</span><span class="token punctuation">&gt;</span></span>
-  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>dt</span><span class="token punctuation">&gt;</span></span>Coffee<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>dt</span><span class="token punctuation">&gt;</span></span>
-  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>dd</span><span class="token punctuation">&gt;</span></span>- black hot drink<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>dd</span><span class="token punctuation">&gt;</span></span>
-  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>dt</span><span class="token punctuation">&gt;</span></span>Milk<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>dt</span><span class="token punctuation">&gt;</span></span>
-  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>dd</span><span class="token punctuation">&gt;</span></span>- white cold drink<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>dd</span><span class="token punctuation">&gt;</span></span>
+      <p><code>&lt;dl&gt;</code> pairs terms with descriptions: each <code>&lt;dt&gt;</code> is a term, and the <code>&lt;dd&gt;</code> after it describes
+        it. It suits glossaries and lists of names and values.</p>
+      <pre class="language-html" tabindex="0"><code><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>dl</span><span class="token punctuation">&gt;</span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>dt</span><span class="token punctuation">&gt;</span></span>HTML<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>dt</span><span class="token punctuation">&gt;</span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>dd</span><span class="token punctuation">&gt;</span></span>The structure of a page<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>dd</span><span class="token punctuation">&gt;</span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>dt</span><span class="token punctuation">&gt;</span></span>CSS<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>dt</span><span class="token punctuation">&gt;</span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>dd</span><span class="token punctuation">&gt;</span></span>How the page looks<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>dd</span><span class="token punctuation">&gt;</span></span>
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>dl</span><span class="token punctuation">&gt;</span></span></code></pre>
-      </div>
-      <h2>Hyperlinks</h2>
-      <p>Links are found on almost all web pages. Links allow users to click to travel from one page to another.</p>
-      <p>A link does not have to be text. A link can be an image or any other HTML element!</p>
-      <h3>Syntax</h3>
-      <div class="language-html">
-        <pre
-          class="language-html"><code><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>a</span> <span class="token attr-name">href</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>url<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>link text<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>a</span><span class="token punctuation">&gt;</span></span></code></pre>
-      </div>
-      <p>This example shows how to create a link to JustinChill.com:</p>
-      <div class="language-html">
-        <pre
-          class="language-html"><code><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>a</span> <span class="token attr-name">href</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>https://justinchill.com/<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>Visit JustinChill.com!<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>a</span><span class="token punctuation">&gt;</span></span></code></pre>
-      </div>
-      <h3>Destination attribute</h3>
-      <p>By default, the linked page will be displayed in the current browser window. To change this, you must specify
-        another destination for the link.</p>
+
+      <h2 id="links">Links</h2>
+      <p>Links are what make the web a web. The <code>&lt;a&gt;</code> element (for “anchor”) makes one: its <code>href</code>
+        attribute holds the URL it goes to, and its content is what you click. Anything can go inside a link: a word,
+        an image, a whole card.</p>
+      <pre class="language-html" tabindex="0"><code><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>a</span> <span class="token attr-name">href</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>https://justinchill.com/<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>Visit JustinChill.com<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>a</span><span class="token punctuation">&gt;</span></span></code></pre>
+      <h3>Opening a new tab</h3>
+      <p>A link opens in the same tab unless its <code>target</code> attribute says otherwise:</p>
       <ul>
-        <li><strong><code>_self</code></strong> Open the document in the same window or tab that was clicked. Default
-          option.</li>
-        <li><strong><code>_blank</code></strong> Open the document in a new window or tab.</li>
-        <li><strong><code>_parent</code></strong> Open the document in the main frame.</li>
-        <li><strong><code>_top</code></strong> Open the document throughout the window.</li>
+        <li><strong><code>_self</code></strong>: the same tab or frame. This is the default.</li>
+        <li><strong><code>_blank</code></strong>: a new tab or window.</li>
+        <li><strong><code>_parent</code></strong>: the frame that holds this one, for a page shown inside an
+          <code>&lt;iframe&gt;</code>.</li>
+        <li><strong><code>_top</code></strong>: the whole window, breaking out of any frames.</li>
       </ul>
-      <div class="language-html">
-        <pre
-          class="language-html"><code><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>a</span> <span class="token attr-name">href</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>https://www.w3schools.com/<span class="token punctuation">"</span></span> <span class="token attr-name">target</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>_blank<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>Visit W3Schools!<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>a</span><span class="token punctuation">&gt;</span></span></code></pre>
-      </div>
+      <p>A new tab takes away the reader’s back button, so save it for links they’ll want to come back from.
+        <code>rel="noopener"</code> stops the new page from taking control of this one; current browsers apply it to
+        <code>_blank</code> links on their own, but it does no harm.</p>
+      <pre class="language-html" tabindex="0"><code><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>a</span> <span class="token attr-name">href</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>https://developer.mozilla.org/<span class="token punctuation">"</span></span> <span class="token attr-name">target</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>_blank<span class="token punctuation">"</span></span> <span class="token attr-name">rel</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>noopener<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>MDN Web Docs<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>a</span><span class="token punctuation">&gt;</span></span></code></pre>
       <h3>Link titles</h3>
-      <p>The title attribute adds extra information about an element. The information is displayed when the mouse moves
-        over the link.</p>
-      <div class="language-html">
-        <pre
-          class="language-html"><code><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>a</span> <span class="token attr-name">href</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>https://www.w3schools.com/html/<span class="token punctuation">"</span></span> <span class="token attr-name">title</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Go to W3Schools HTML section<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>Visit our HTML Tutorial<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>a</span><span class="token punctuation">&gt;</span></span></code></pre>
-      </div>
-      <h3>Absolute URLs versus relative URLs</h3>
-      <p>Both of the above examples use an absolute URL (a complete web address) in the href attribute.</p>
-      <p>A local link (a link to a page within the same website) is specified with a relative URL (without the part
-        "https: // www")</p>
-      <div class="language-html">
-        <pre
-          class="language-html"><code><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h2</span><span class="token punctuation">&gt;</span></span>Absolute URLs<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h2</span><span class="token punctuation">&gt;</span></span>
-<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">&gt;</span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>a</span> <span class="token attr-name">href</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>https://www.w3.org/<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>W3C<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>a</span><span class="token punctuation">&gt;</span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span>
-<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">&gt;</span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>a</span> <span class="token attr-name">href</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>https://www.google.com/<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>Google<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>a</span><span class="token punctuation">&gt;</span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span>
+      <p>The <code>title</code> attribute adds a note that appears when the mouse rests on a link. Touch screens and
+        keyboards can’t show it, and many screen readers skip it, so never put anything essential there: make the link
+        text say where it goes.</p>
+      <pre class="language-html" tabindex="0"><code><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>a</span> <span class="token attr-name">href</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Bayes.html<span class="token punctuation">"</span></span> <span class="token attr-name">title</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>An explainer with a worked example<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>Bayes’ theorem<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>a</span><span class="token punctuation">&gt;</span></span></code></pre>
+      <h3>Absolute and relative URLs</h3>
+      <p>An <strong>absolute</strong> URL is the full address, scheme and host included. A <strong>relative</strong> URL
+        leaves them out, and the browser fills them in from the page it’s on, so relative links only work within the
+        same site. They keep working if the site moves to a new domain.</p>
+      <pre class="language-html" tabindex="0"><code><span class="token comment">&lt;!-- Absolute: another site --&gt;</span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>a</span> <span class="token attr-name">href</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>https://www.w3.org/<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>W3C<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>a</span><span class="token punctuation">&gt;</span></span>
 
-<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h2</span><span class="token punctuation">&gt;</span></span>Relative URLs<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h2</span><span class="token punctuation">&gt;</span></span>
-<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">&gt;</span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>a</span> <span class="token attr-name">href</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>html_images.asp<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>HTML Images<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>a</span><span class="token punctuation">&gt;</span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span>
-<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">&gt;</span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>a</span> <span class="token attr-name">href</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>/css/default.asp<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>CSS Tutorial<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>a</span><span class="token punctuation">&gt;</span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span></code></pre>
-      </div>
-      <h3>An image as link</h3>
-      <p>To use an image as a link, simply place an <code>&lt;img&gt;</code> tag within a <code>&lt;a&gt;</code> tag.
-      </p>
-      <div class="language-html">
-        <pre class="language-html"><code><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>a</span> <span class="token attr-name">href</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>default.asp<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>
-  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>img</span> <span class="token attr-name">src</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>smiley.gif<span class="token punctuation">"</span></span> <span class="token attr-name">alt</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>HTML tutorial<span class="token punctuation">"</span></span> <span class="token special-attr"><span class="token attr-name">style</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span><span class="token value css language-css"><span class="token property">width</span><span class="token punctuation">:</span>42px<span class="token punctuation">;</span><span class="token property">height</span><span class="token punctuation">:</span>42px<span class="token punctuation">;</span></span><span class="token punctuation">"</span></span></span><span class="token punctuation">&gt;</span></span>
-<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>a</span><span class="token punctuation">&gt;</span></span>
-      </code></pre>
-      </div>
-      <h3>Link to an email address</h3>
-      <p>Use <code>mailto:</code> within the attribute <code>href</code> to create a link that will open user's default
-        e-mail program and compose a new email.</p>
-      <div class="language-html">
-        <pre
-          class="language-html"><code><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>a</span> <span class="token attr-name">href</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>mailto:BarackObama@Whitehouse.gov<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>Send thanks<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>a</span><span class="token punctuation">&gt;</span></span></code></pre>
-      </div>
-      <h3>Button as a link</h3>
-      <p>To use an HTML button as a link, you must add some JavaScript code.</p>
-      <p>JavaScript allows you to specify what happens in certain events, such as when a button is pressed.</p>
-      <div class="language-html">
-        <pre
-          class="language-html"><code><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>button</span> <span class="token special-attr"><span class="token attr-name">onclick</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span><span class="token value javascript language-javascript">document<span class="token punctuation">.</span>location<span class="token operator">=</span><span class="token string">'default.asp'</span></span><span class="token punctuation">"</span></span></span><span class="token punctuation">&gt;</span></span>HTML Tutorial<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>button</span><span class="token punctuation">&gt;</span></span></code></pre>
-      </div>
-      <h2>Images</h2>
-      <p>Images can improve the design and appearance of a web page.</p>
-      <div class="language-html">
-        <pre
-          class="language-html"><code><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>img</span> <span class="token attr-name">src</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>monalisa.jpg<span class="token punctuation">"</span></span> <span class="token attr-name">alt</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Mona Lisa<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span></code></pre>
-      </div>
-      <h3>Syntax</h3>
-      <p>The <code>&lt;img&gt;</code> tag is used to embed an image in a web page. The images are not technically
-        inserted in a web page; rather, the images are linked to web pages. The label <code>&lt;img&gt;</code> creates a
-        space on the page waiting for the reference image.</p>
-      <p>Unlike other HTML elements, the <code>&lt;img&gt;</code> tag is self-closing, and does not have a
-        <code>&lt;/img&gt;</code> closing tag.
-      </p>
+<span class="token comment">&lt;!-- Relative: a page in the same folder --&gt;</span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>a</span> <span class="token attr-name">href</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>blog.html<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>Blog<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>a</span><span class="token punctuation">&gt;</span></span>
 
-      <h3>Images saved in a folder</h3>
-      <p>If you have your images in a subfolder, you must include the folder name in the
-        <strong><code>src</code></strong> attribute.
-      </p>
-      <div class="language-html">
-        <pre
-          class="language-html"><code><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>img</span> <span class="token attr-name">src</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>/images/html5.gif<span class="token punctuation">"</span></span> <span class="token attr-name">alt</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>HTML5 Icon<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span></code></pre>
-      </div>
-      <h3>Images on another server / website</h3>
-      <p>To point to an image on another server, you must specify an absolute (full) URL in
-        the<strong><code>src</code></strong> attribute.</p>
-      <div class="language-html">
-        <pre
-          class="language-html"><code><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>img</span> <span class="token attr-name">src</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>https://www.w3schools.com/images/w3schools_green.jpg<span class="token punctuation">"</span></span> <span class="token attr-name">alt</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>W3Schools.com<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span></code></pre>
-      </div>
+<span class="token comment">&lt;!-- Relative to the root of the site --&gt;</span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>a</span> <span class="token attr-name">href</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>/imgs/cover/html_cover.webp<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>Cover image<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>a</span><span class="token punctuation">&gt;</span></span></code></pre>
+      <h3>An image as a link</h3>
+      <p>Put an <code>&lt;img&gt;</code> inside the <code>&lt;a&gt;</code>. The image’s <code>alt</code> text then names the link, so describe
+        where the link goes rather than what the picture shows.</p>
+      <pre class="language-html" tabindex="0"><code><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>a</span> <span class="token attr-name">href</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>index.html<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>img</span> <span class="token attr-name">src</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>imgs/memoji.png<span class="token punctuation">"</span></span> <span class="token attr-name">alt</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Justin Chill’s homepage<span class="token punctuation">"</span></span> <span class="token attr-name">width</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>42<span class="token punctuation">"</span></span> <span class="token attr-name">height</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>42<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>a</span><span class="token punctuation">&gt;</span></span></code></pre>
+      <h3>Email links</h3>
+      <p>A <code>mailto:</code> URL opens a new message in the reader’s email app, already addressed.</p>
+      <pre class="language-html" tabindex="0"><code><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>a</span> <span class="token attr-name">href</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>mailto:hello@example.com<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>Email me<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>a</span><span class="token punctuation">&gt;</span></span></code></pre>
+      <h3>Links and buttons</h3>
+      <p>Links go somewhere; buttons do something, like sending a form or opening a menu. If a click takes the reader
+        to another page, use an <code>&lt;a&gt;</code>, even if it’s styled to look like a button: it then works without JavaScript,
+        and it can be opened in a new tab or bookmarked. Keep <code>&lt;button&gt;</code> for actions.</p>
+      <pre class="language-html" tabindex="0"><code><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>a</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>button<span class="token punctuation">"</span></span> <span class="token attr-name">href</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>blog.html<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>Read the blog<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>a</span><span class="token punctuation">&gt;</span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>button</span> <span class="token attr-name">type</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>button<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>Open menu<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>button</span><span class="token punctuation">&gt;</span></span></code></pre>
+
+      <h2 id="images">Images</h2>
+      <p>The <code>&lt;img&gt;</code> element puts an image on the page. It’s a void element, with no closing tag, and it needs two
+        attributes: <code>src</code>, the image’s URL, and <code>alt</code>, a description for anyone who can’t see it
+        and for when it doesn’t load. If an image is only decoration, give it an empty <code>alt=""</code> so screen
+        readers skip it.</p>
+      <p>The image isn’t part of the HTML file. The browser reads the <code>src</code> and fetches the image in a
+        request of its own. Giving the <code>width</code> and <code>height</code> lets the browser hold the space while
+        the image loads, so the text doesn’t jump.</p>
+      <pre class="language-html" tabindex="0"><code><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>img</span> <span class="token attr-name">src</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>first-server.webp<span class="token punctuation">"</span></span> <span class="token attr-name">alt</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>The NeXT computer that ran the first web server<span class="token punctuation">"</span></span> <span class="token attr-name">width</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>800<span class="token punctuation">"</span></span> <span class="token attr-name">height</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>600<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span></code></pre>
+      <h3>Images in a folder</h3>
+      <p>If the image is in a folder, the path includes the folder:</p>
+      <pre class="language-html" tabindex="0"><code><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>img</span> <span class="token attr-name">src</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>imgs/cover/html_cover.webp<span class="token punctuation">"</span></span> <span class="token attr-name">alt</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Cover of this article<span class="token punctuation">"</span></span> <span class="token attr-name">width</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>1600<span class="token punctuation">"</span></span> <span class="token attr-name">height</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>840<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span></code></pre>
+      <h3>Images from another site</h3>
+      <p>An image on another server needs its absolute URL. Only do this with images you have permission to use: the
+        other site pays to serve them, can change or remove them, and can see who loads them.</p>
+      <pre class="language-html" tabindex="0"><code><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>img</span> <span class="token attr-name">src</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>https://example.com/images/diagram.webp<span class="token punctuation">"</span></span> <span class="token attr-name">alt</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>A diagram of the client-server model<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span></code></pre>
       <h3>Common image formats</h3>
-      <p>These are the most common image file types, which are compatible with all browsers:</p>
+      <p>Every current browser supports all of these<a href="#formats" aria-describedby="footnote-label" id="formats-ref"></a>. For photos, AVIF and WebP make the smallest files;
+        this site uses WebP.</p>
       <table>
         <thead>
           <tr>
-            <th>Abbreviation</th>
-            <th>File format</th>
-            <th>File extension</th>
+            <th scope="col">Format</th>
+            <th scope="col">Name</th>
+            <th scope="col">Extension</th>
+            <th scope="col">Good for</th>
           </tr>
         </thead>
         <tbody>
           <tr>
+            <td>AVIF</td>
+            <td>AV1 Image File Format</td>
+            <td>.avif</td>
+            <td>Photos, at the smallest sizes</td>
+          </tr>
+          <tr>
             <td>GIF</td>
             <td>Graphics Interchange Format</td>
             <td>.gif</td>
+            <td>Short, simple animations</td>
           </tr>
           <tr>
             <td>ICO</td>
             <td>Microsoft Icon</td>
             <td>.ico, .cur</td>
+            <td>Favicons</td>
           </tr>
           <tr>
             <td>JPEG</td>
-            <td>Joint Photographic Expert Group image</td>
-            <td>.jpg, .jpeg, .jfif, .pjpeg, .pjp</td>
+            <td>Joint Photographic Experts Group</td>
+            <td>.jpg, .jpeg</td>
+            <td>Photos</td>
           </tr>
           <tr>
             <td>PNG</td>
             <td>Portable Network Graphics</td>
             <td>.png</td>
+            <td>Screenshots, and images with transparency</td>
           </tr>
           <tr>
             <td>SVG</td>
             <td>Scalable Vector Graphics</td>
             <td>.svg</td>
+            <td>Logos, icons and diagrams; sharp at any size</td>
           </tr>
           <tr>
             <td>WebP</td>
-            <td>WebP, developed by <a href="https://en.wikipedia.org/wiki/WebP">Google</a></td>
+            <td>WebP, from Google</td>
             <td>.webp</td>
+            <td>Photos and graphics, smaller than JPEG or PNG</td>
           </tr>
         </tbody>
       </table>
-      <h2>Tables</h2>
-      <p>Tables allow web developers to organize data into rows and columns.</p>
-      <p>An HTML table consists of table cells within rows and columns. Each cell of the table is defined by a
-        <code>&lt;td&gt;</code>, or table data, tag. Each row of the table start with a <code>&lt;tr&gt;</code> tag.
-      </p>
-      <div class="language-html">
-        <pre
-          class="language-html"><code><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>table</span><span class="token punctuation">&gt;</span></span>
-  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>tr</span><span class="token punctuation">&gt;</span></span>
-    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>th</span><span class="token punctuation">&gt;</span></span>Company<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>th</span><span class="token punctuation">&gt;</span></span>
-    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>th</span><span class="token punctuation">&gt;</span></span>Contact<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>th</span><span class="token punctuation">&gt;</span></span>
-    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>th</span><span class="token punctuation">&gt;</span></span>Country<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>th</span><span class="token punctuation">&gt;</span></span>
-  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>tr</span><span class="token punctuation">&gt;</span></span>
-  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>tr</span><span class="token punctuation">&gt;</span></span>
-    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>td</span><span class="token punctuation">&gt;</span></span>Alfreds Futterkiste<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>td</span><span class="token punctuation">&gt;</span></span>
-    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>td</span><span class="token punctuation">&gt;</span></span>Maria Anders<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>td</span><span class="token punctuation">&gt;</span></span>
-    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>td</span><span class="token punctuation">&gt;</span></span>Germany<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>td</span><span class="token punctuation">&gt;</span></span>
-  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>tr</span><span class="token punctuation">&gt;</span></span>
-  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>tr</span><span class="token punctuation">&gt;</span></span>
-    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>td</span><span class="token punctuation">&gt;</span></span>Centro comercial Moctezuma<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>td</span><span class="token punctuation">&gt;</span></span>
-    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>td</span><span class="token punctuation">&gt;</span></span>Francisco Chang<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>td</span><span class="token punctuation">&gt;</span></span>
-    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>td</span><span class="token punctuation">&gt;</span></span>Mexico<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>td</span><span class="token punctuation">&gt;</span></span>
-  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>tr</span><span class="token punctuation">&gt;</span></span>
+
+      <h2 id="tables">Tables</h2>
+      <p>Tables are for data in rows and columns. A table is built a row at a time: each <code>&lt;tr&gt;</code> is a row, and each
+        cell in it is a <code>&lt;td&gt;</code> (table data) or, for a heading, a <code>&lt;th&gt;</code> (table header). The headers tell
+        screen readers which row or column each value belongs to.</p>
+      <pre class="language-html" tabindex="0"><code><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>table</span><span class="token punctuation">&gt;</span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>caption</span><span class="token punctuation">&gt;</span></span>When image formats arrived<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>caption</span><span class="token punctuation">&gt;</span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>thead</span><span class="token punctuation">&gt;</span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>tr</span><span class="token punctuation">&gt;</span></span>
+      <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>th</span> <span class="token attr-name">scope</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>col<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>Format<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>th</span><span class="token punctuation">&gt;</span></span>
+      <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>th</span> <span class="token attr-name">scope</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>col<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>Introduced<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>th</span><span class="token punctuation">&gt;</span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>tr</span><span class="token punctuation">&gt;</span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>thead</span><span class="token punctuation">&gt;</span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>tbody</span><span class="token punctuation">&gt;</span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>tr</span><span class="token punctuation">&gt;</span></span>
+      <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>td</span><span class="token punctuation">&gt;</span></span>GIF<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>td</span><span class="token punctuation">&gt;</span></span>
+      <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>td</span><span class="token punctuation">&gt;</span></span>1987<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>td</span><span class="token punctuation">&gt;</span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>tr</span><span class="token punctuation">&gt;</span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>tr</span><span class="token punctuation">&gt;</span></span>
+      <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>td</span><span class="token punctuation">&gt;</span></span>PNG<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>td</span><span class="token punctuation">&gt;</span></span>
+      <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>td</span><span class="token punctuation">&gt;</span></span>1996<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>td</span><span class="token punctuation">&gt;</span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>tr</span><span class="token punctuation">&gt;</span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>tbody</span><span class="token punctuation">&gt;</span></span>
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>table</span><span class="token punctuation">&gt;</span></span></code></pre>
-      </div>
       <table>
         <thead>
           <tr>
-            <th>Tag</th>
-            <th>Description</th>
+            <th scope="col">Tag</th>
+            <th scope="col">What it is</th>
           </tr>
         </thead>
         <tbody>
           <tr>
             <td><strong><code>&lt;table&gt;</code></strong></td>
-            <td>Define a new table</td>
-          </tr>
-          <tr>
-            <td><strong><code>&lt;th&gt;</code></strong></td>
-            <td>Defines a header cell in a table</td>
-          </tr>
-          <tr>
-            <td><strong><code>&lt;tr&gt;</code></strong></td>
-            <td>Define a row in a table</td>
-          </tr>
-          <tr>
-            <td><strong><code>&lt;td&gt;</code></strong></td>
-            <td>Define a cell in a table</td>
+            <td>The table itself</td>
           </tr>
           <tr>
             <td><strong><code>&lt;caption&gt;</code></strong></td>
-            <td>Define a table caption</td>
+            <td>The table’s title</td>
           </tr>
           <tr>
-            <td><strong><code>&lt;colgroup&gt;</code></strong></td>
-            <td>Specifies a group of one or more columns for formatting</td>
+            <td><strong><code>&lt;thead&gt;</code></strong>, <strong><code>&lt;tbody&gt;</code></strong>, <strong><code>&lt;tfoot&gt;</code></strong></td>
+            <td>Group the header rows, the body rows and the footer rows</td>
           </tr>
           <tr>
-            <td><strong><code>&lt;col&gt;</code></strong></td>
-            <td>Specifies column properties for each column within a <strong><code>&lt;colgroup&gt;</code></strong>
-              element</td>
+            <td><strong><code>&lt;tr&gt;</code></strong></td>
+            <td>A row</td>
           </tr>
           <tr>
-            <td><strong><code>&lt;thead&gt;</code></strong></td>
-            <td>Groups the header content in a table</td>
+            <td><strong><code>&lt;th&gt;</code></strong></td>
+            <td>A header cell; <code>scope="col"</code> or <code>scope="row"</code> says what it heads</td>
           </tr>
           <tr>
-            <td><strong><code>&lt;tbody&gt;</code></strong></td>
-            <td>Groups the body content in a table</td>
+            <td><strong><code>&lt;td&gt;</code></strong></td>
+            <td>A data cell</td>
           </tr>
           <tr>
-            <td><strong><code>&lt;tfoot&gt;</code></strong></td>
-            <td>Groups the footer content in a table</td>
+            <td><strong><code>&lt;colgroup&gt;</code></strong>, <strong><code>&lt;col&gt;</code></strong></td>
+            <td>Columns, for styling a whole column at once</td>
           </tr>
         </tbody>
       </table>
-      <h2>Forms</h2>
-      <p>Web forms are one of the main points of interaction between a user and a website or application. Forms allow
-        users to enter data, which is usually sent to a web server for processing and storage.</p>
-      <p>The <code>form</code> tag defines the container for the form. It supports some specific attributes to configure
-        the way the form behaves. All its attributes are optional, but it is best practice to always establish at least
-        the action and method attributes:</p>
-      <div class="language-html">
-        <pre
-          class="language-html"><code><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>form</span> <span class="token attr-name">action</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span><span class="token punctuation">"</span></span> <span class="token attr-name">method</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span><span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>
 
+      <h2 id="forms">Forms</h2>
+      <p>Forms collect what people type and choose: a search box, a sign-up, a checkout. The <code>&lt;form&gt;</code> element
+        holds the fields. Its <code>action</code> attribute is the URL the answers go to when the form is sent, and
+        <code>method</code> says how: <code>get</code> puts them in the URL, which suits searches; <code>post</code>
+        sends them in the body of the request, which suits anything private or anything that changes data.</p>
+      <pre class="language-html" tabindex="0"><code><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>form</span> <span class="token attr-name">action</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>/search<span class="token punctuation">"</span></span> <span class="token attr-name">method</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>get<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>
+  …
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>form</span><span class="token punctuation">&gt;</span></span></code></pre>
-      </div>
-      <h3>The &lt;input&gt; Element</h3>
-      <p>The HTML <code>&lt;input&gt;</code> element is the most used form element. </p>
-      <p>An <code>&lt;input&gt;</code> element can be displayed in many ways, depending on the <code>type</code>
-        attribute.</p>
+      <h3>Inputs</h3>
+      <p><code>&lt;input&gt;</code> is the most common field. Its <code>type</code> attribute decides what kind: text, email,
+        number, date, checkbox, password and more. On a phone, <code>type="email"</code> brings up a keyboard with an @
+        key.</p>
       <ul>
-        <li><code>type</code> data that the input will receive.</li>
-        <li><code>placeholder</code> help text for the user.</li>
-        <li><code>id</code> a unique identifier.</li>
-        <li><code>name</code> the name of the input. Each input field must have a <code>name</code> attribute to be
-          submitted.</li>
+        <li><code>type</code>: the kind of data.</li>
+        <li><code>name</code>: the name the value is sent under. A field without one isn’t sent.</li>
+        <li><code>id</code>: a name for the field that’s unique on the page, which a label uses to point to it.</li>
+        <li><code>placeholder</code>: an example of what to type. It disappears as you type, so it can’t stand in for a
+          label.</li>
       </ul>
-      <div class="language-html">
-        <pre
-          class="language-html"><code><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>input</span> <span class="token attr-name">id</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>course<span class="token punctuation">"</span></span> <span class="token attr-name">type</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>text<span class="token punctuation">"</span></span> <span class="token attr-name">placeholder</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Name your class<span class="token punctuation">"</span></span> <span class="token attr-name">name</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>course<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span></code></pre>
-      </div>
-      <h3>Label</h3>
-      <p>Additional text that describes the input is why it has the for attribute where we enter the input id.</p>
-      <div class="language-html">
-        <pre
-          class="language-html"><code><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>label</span> <span class="token attr-name">for</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>course<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>Course: <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>label</span><span class="token punctuation">&gt;</span></span></code></pre>
-      </div>
-      <h3>Button</h3>
-      <p>A button to process our form that is why it has the attribute submit</p>
-      <div class="language-html">
-        <pre
-          class="language-html"><code><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>button</span> <span class="token attr-name">type</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>submit<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>Submit<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>button</span><span class="token punctuation">&gt;</span></span></code></pre>
-      </div>
+      <pre class="language-html" tabindex="0"><code><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>input</span> <span class="token attr-name">id</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>q<span class="token punctuation">"</span></span> <span class="token attr-name">name</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>q<span class="token punctuation">"</span></span> <span class="token attr-name">type</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>search<span class="token punctuation">"</span></span> <span class="token attr-name">placeholder</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>e.g. pagination<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span></code></pre>
+      <h3>Labels</h3>
+      <p><code>&lt;label&gt;</code> names a field. Its <code>for</code> attribute matches the field’s <code>id</code>, so screen
+        readers announce the label with the field, and clicking the label puts the cursor in the field.</p>
+      <pre class="language-html" tabindex="0"><code><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>label</span> <span class="token attr-name">for</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>q<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>Search the blog<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>label</span><span class="token punctuation">&gt;</span></span></code></pre>
+      <h3>Buttons</h3>
+      <p>A <code>&lt;button type="submit"&gt;</code> inside a form sends it.</p>
+      <pre class="language-html" tabindex="0"><code><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>button</span> <span class="token attr-name">type</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>submit<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>Search<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>button</span><span class="token punctuation">&gt;</span></span></code></pre>
       <h3>A complete form</h3>
-      <div class="language-html">
-        <pre
-          class="language-html"><code><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>form</span> <span class="token attr-name">action</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>receive.html<span class="token punctuation">"</span></span> <span class="token attr-name">method</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>GET<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>
-  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>label</span> <span class="token attr-name">for</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>course<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>Course: <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>label</span><span class="token punctuation">&gt;</span></span>
-  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>input</span> <span class="token attr-name">id</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>course<span class="token punctuation">"</span></span> <span class="token attr-name">type</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>text<span class="token punctuation">"</span></span> <span class="token attr-name">placeholder</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Enter your course<span class="token punctuation">"</span></span> <span class="token attr-name">name</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>course<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>
-  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>button</span> <span class="token attr-name">type</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>submit<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>Submit<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>button</span><span class="token punctuation">&gt;</span></span>
+      <pre class="language-html" tabindex="0"><code><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>form</span> <span class="token attr-name">action</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>/search<span class="token punctuation">"</span></span> <span class="token attr-name">method</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>get<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>label</span> <span class="token attr-name">for</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>q<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>Search the blog<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>label</span><span class="token punctuation">&gt;</span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>input</span> <span class="token attr-name">id</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>q<span class="token punctuation">"</span></span> <span class="token attr-name">name</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>q<span class="token punctuation">"</span></span> <span class="token attr-name">type</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>search<span class="token punctuation">"</span></span> <span class="token attr-name">placeholder</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>e.g. pagination<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>button</span> <span class="token attr-name">type</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>submit<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>Search<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>button</span><span class="token punctuation">&gt;</span></span>
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>form</span><span class="token punctuation">&gt;</span></span></code></pre>
-      </div>
-      <h2>Semantic HTML</h2>
+      <p>Searching for “pagination” loads <code>/search?q=pagination</code>: with <code>get</code>, each field’s name
+        and value become the URL’s query.</p>
+
+      <h2 id="semantic">Semantic HTML</h2>
+      <p>Semantic elements say what a part of the page is, not just that it’s a box. A <code>&lt;div&gt;</code> means nothing; a
+        <code>&lt;nav&gt;</code> means “these are the main links”. Screen readers let people jump straight to the navigation or the
+        main content, and search engines and reader modes use the same signals.</p>
       <table>
         <thead>
           <tr>
-            <th>Tag</th>
-            <th>Description</th>
+            <th scope="col">Tag</th>
+            <th scope="col">What it holds</th>
           </tr>
         </thead>
         <tbody>
           <tr>
             <td><strong><code>&lt;header&gt;</code></strong></td>
-            <td>It represents a group of introductory or navigation aids.</td>
+            <td>The introduction to a page or section: a logo, a title, navigation</td>
           </tr>
           <tr>
             <td><strong><code>&lt;nav&gt;</code></strong></td>
-            <td>Section of a page that links to other pages or parts of it.</td>
-          </tr>
-          <tr>
-            <td><strong><code>&lt;aside&gt;</code></strong></td>
-            <td>Section of a page that contains content related tangentially to that around it (e.g. sidebars).</td>
+            <td>A block of main navigation links</td>
           </tr>
           <tr>
             <td><strong><code>&lt;main&gt;</code></strong></td>
-            <td>It represents the predominant content of the page.</td>
+            <td>The main content of the page; one per page</td>
           </tr>
           <tr>
             <td><strong><code>&lt;article&gt;</code></strong></td>
-            <td>It represents a section of content that can be distributed independently.</td>
+            <td>A piece that makes sense on its own: a post, a news story, a comment</td>
           </tr>
           <tr>
             <td><strong><code>&lt;section&gt;</code></strong></td>
-            <td>Represents a generic section of a page. It groups content that has a thematic relationship with each
-              other.</td>
+            <td>A part of a page or article with its own topic, usually with a heading</td>
+          </tr>
+          <tr>
+            <td><strong><code>&lt;aside&gt;</code></strong></td>
+            <td>Content only loosely tied to what’s around it, like a sidebar or a note</td>
+          </tr>
+          <tr>
+            <td><strong><code>&lt;figure&gt;</code></strong>, <strong><code>&lt;figcaption&gt;</code></strong></td>
+            <td>An image, chart, diagram or code sample, with its caption</td>
           </tr>
           <tr>
             <td><strong><code>&lt;footer&gt;</code></strong></td>
-            <td>Represents a footer for the item that contains it. Usually contains information about who wrote it,
-              links to related documents, copyright data or similar</td>
+            <td>The end of a page or section: the author, copyright, related links</td>
           </tr>
         </tbody>
       </table>
-      <h2>The DOM</h2>
-      <p>The Document Object Model, or <strong>DOM</strong>, is how a web browser represents a web page internally. The
-        DOM determines what content should be on a page and how each element of the content relates to the other
-        elements. Let’s look at each word of the acronym.</p>
-      <h3>Document</h3>
-      <p>We can think of a document as a way to structure information, including articles, books, and scientific papers.
-        For Web Developers, a document is a name for a web page, and they consider the DOM as a model for all the stuff
-        on the web page. The DOM calls this stuff objects.</p>
-      <h3>Object</h3>
-      <p>The “stuff” on web pages are objects and are sometimes called elements or nodes. Here are some objects you may
-        run into on a web page:</p>
-      <ul>
-        <li><strong>Content.</strong> The most obvious objects on a web page are the content. These can include words,
-          videos, images, and more.</li>
-        <li><strong>Structural elements.</strong> These include divs, containers, and sections. You may not see these
-          elements, but you see how they affect the visible elements because they organize those elements on the web
-          page.</li>
-        <li><strong>Attributes.</strong> Every element on a web page has attributes. These include classes, styles, and
-          sizes, for example. These are objects in the DOM, but they’re not elements like the content and structural
-          elements.</li>
-      </ul>
-      <h3>Model</h3>
-      <p>A model is a representation of something, and it helps us understand how something is put together. There are
-        models for many things that need to be universally understood, analyzed, and used.</p>
-      <p>One example of a model being used is for instructions. Blueprints, floor plans, and IKEA directions are all
-        examples of this kind of model. They show the object being modeled with enough detail that it can be
-        recreated.<a href="#DOM" aria-describedby="footnote-label" id="DOM-ref"></a></p>
-      <p>Another example of a model is a description. This type of model is used to simplify big ideas or complex
-        systems so they can be understood more easily. These types of models help us to understand things like our
-        galaxy.</p>
-      <p>The <strong>DOM</strong> is a model for web pages. It acts as a set of instructions for web browsers.</p>
-      <img src="https://media.geeksforgeeks.org/wp-content/uploads/20210908120846/DOM.png" alt="Document Object Model" loading="lazy" decoding="async">
+
+      <h2 id="dom">The DOM</h2>
+      <p>When a browser reads HTML, it doesn’t keep it as text. It builds the <strong>Document Object Model</strong>, or
+        DOM: a tree of objects, one for each element and each run of text, with each object inside its parent the way
+        the elements nest in the HTML<a href="#mdn-dom" aria-describedby="footnote-label" id="mdn-dom-ref"></a>. The simple document from earlier becomes this tree:</p>
+      <figure class="diagram">
+        <ul class="tree">
+          <li><span class="node">document</span>
+            <ul>
+              <li><span class="node">html</span>
+                <ul>
+                  <li><span class="node">head</span>
+                    <ul>
+                      <li><span class="node">meta</span></li>
+                      <li><span class="node">title</span>
+                        <ul>
+                          <li><span class="text">“My first page”</span></li>
+                        </ul>
+                      </li>
+                    </ul>
+                  </li>
+                  <li><span class="node">body</span>
+                    <ul>
+                      <li><span class="node">h1</span>
+                        <ul>
+                          <li><span class="text">“Hello, web”</span></li>
+                        </ul>
+                      </li>
+                      <li><span class="node">p</span>
+                        <ul>
+                          <li><span class="text">“This is my first paragraph.”</span></li>
+                        </ul>
+                      </li>
+                    </ul>
+                  </li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+        </ul>
+        <figcaption>The DOM of the simple document: elements are boxed, text is in quotes.</figcaption>
+      </figure>
+      <p>The tree is what the browser draws, and it’s what JavaScript works on. A script can find a node, change its
+        text, add nodes or remove them, and the page updates on the spot, with no new request to the server:</p>
+      <pre class="language-js" tabindex="0"><code><span class="token keyword">const</span> heading <span class="token operator">=</span> document<span class="token punctuation">.</span><span class="token function">querySelector</span><span class="token punctuation">(</span><span class="token string">"h1"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+heading<span class="token punctuation">.</span>textContent <span class="token operator">=</span> <span class="token string">"Hello, DOM"</span><span class="token punctuation">;</span></code></pre>
+      <p>That’s how the three languages meet: HTML builds the tree, CSS styles the nodes in it, and JavaScript changes
+        it.</p>
     </article>
   </main>
   <footer>
     <h2 id="footnote-label">Footnotes</h2>
     <ol>
-      <li id="DOM">Reference: <a href="https://www.codecademy.com/resources/blog/what-is-dom/">Stephen Miller, <em>What
-            Is DOM?</em></a> <a href="#DOM-ref" aria-label="Back to content">↩</a></li>
+      <li id="cern"><small>CERN</small>, <a href="https://home.cern/science/computing/the-birth-of-the-web/short-history-web/"
+          target="_blank" rel="noopener">“A short history of the Web”</a>.<a href="#cern-ref"
+          aria-label="Back to content">↩</a></li>
+      <li id="schemes"><small>MDN</small> Web Docs, <a href="https://developer.mozilla.org/en-US/docs/Web/URI/Reference/Schemes"
+          target="_blank" rel="noopener">“URI schemes”</a>.<a href="#schemes-ref" aria-label="Back to content">↩</a></li>
+      <li id="whatwg"><small>WHATWG</small>, <a href="https://html.spec.whatwg.org/multipage/" target="_blank" rel="noopener">“HTML
+          Living Standard”</a>.<a href="#whatwg-ref" aria-label="Back to content">↩</a></li>
+      <li id="formats"><small>MDN</small> Web Docs, <a href="https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types"
+          target="_blank" rel="noopener">“Image file type and format guide”</a>.<a href="#formats-ref"
+          aria-label="Back to content">↩</a></li>
+      <li id="mdn-dom"><small>MDN</small> Web Docs, <a href="https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model/Introduction"
+          target="_blank" rel="noopener">“Introduction to the DOM”</a>.<a href="#mdn-dom-ref"
+          aria-label="Back to content">↩</a></li>
     </ol>
 
     <div>
       <p>Justin Chill &copy; 2026</p>
-      <span><a href="https://github.com/JustinChill/JustinChill.github.io" target="_blank" rel="noopener"><img src="imgs/github.svg"
-            alt="GitHub logo" class="icon" loading="lazy" decoding="async">Source code</a></span>
+      <span><a href="https://github.com/JustinChill/JustinChill.github.io" target="_blank" rel="noopener noreferrer"><img src="imgs/github.svg"
+            alt="" class="icon" width="16" height="16" loading="lazy" decoding="async">Source code<span class="visually-hidden"> (opens in new tab)</span></a></span>
     </div>
   </footer>
   <script type="text/javascript">

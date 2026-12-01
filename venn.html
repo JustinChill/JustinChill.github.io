@@ -45,7 +45,7 @@
   <meta content="CSS Venn Diagrams" property="og:image:alt">
 
   <meta name="datePublished" content="2021-02-28">
-  <meta name="dateModified" content="2026-07-28">
+  <meta name="dateModified" content="2026-11-30">
 
   <!-- Twitter tags -->
   <meta name="twitter:card" content="summary_large_image">
@@ -862,7 +862,8 @@
       margin: 0;
       padding: 0;
       max-width: 90%;
-      max-height: 55%;
+      /* room for every symbol on a phone, so the list doesn't scroll inside the circle */
+      max-height: 62%;
       overflow-y: auto;
     }
 
@@ -912,7 +913,7 @@
     }
   },
   "datePublished": "2021-02-28",
-  "dateModified": "2026-07-28",
+  "dateModified": "2026-11-30",
   "inLanguage": "en-US",
   "isAccessibleForFree": true,
   "articleSection": "Web Development",
@@ -984,33 +985,30 @@
 
 <body>
   <a class="skip-link screen-reader-text" href="#content">Skip to content</a>
-  <nav class="nav" role="navigation">
+  <nav class="nav" aria-label="Main">
     <div class="nav__list">
       <a href="index.html" class="nav__item" aria-label="Homepage">Home</a>
       <a href="blog.html" class="nav__item" aria-label="Blog section">Blog</a>
-
+      <a href="now.html" class="nav__item" aria-label="Now page">Now</a>
+    
       <!-- Theme Toggle Button -->
-      <button id="theme-toggle" class="nav__item focus:outline-none flex items-center justify-center p-0.5"
-        aria-label="Toggle theme" style="background: transparent; border: none; cursor: pointer;">
+      <button id="theme-toggle" class="nav__item focus:outline-none flex items-center justify-center p-0.5" aria-label="Toggle theme" aria-pressed="false" style="background: transparent; border: none; cursor: pointer;">
         <span id="theme-toggle-light-icon" class="hidden">
           <!-- Sun Icon -->
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-              d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m12.728 12.728l.707.707M12 8a4 4 0 100 8 4 4 0 000-8z">
-            </path>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m12.728 12.728l.707.707M12 8a4 4 0 100 8 4 4 0 000-8z"></path>
           </svg>
         </span>
         <span id="theme-toggle-dark-icon" class="hidden">
           <!-- Moon Icon -->
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-              d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
           </svg>
         </span>
       </button>
     </div>
     <div class="nav__list">
-      <a href="https://linkedin.com/in/justinrichardhill/" class="nav__item" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://linkedin.com/in/justinrichardhill/" class="nav__item" target="_blank" rel="noopener noreferrer">LinkedIn<span class="visually-hidden"> (opens in new tab)</span></a>
       <a href="#" class="nav__item js-email-link">Email</a>
     </div>
   </nav>
@@ -1023,7 +1021,7 @@
         <h2 class="article-subtitle">CSS Venn Diagrams</h2>
       </div>
 
-      <figure class="Venn">
+      <figure class="Venn" role="img" aria-label="Venn diagram: “Incel” and “Excel” overlap in “Incorrectly assuming something is a date”">
         <div class="circle one">
           <span></span>
           <span></span>
@@ -1046,32 +1044,30 @@
         a combination of CSS Grid for positioning, Flexbox with crescent padding for text centering, and Container Queries
         for responsive font scaling.</p>
 
-      <figure class="Venn">
+      <figure class="Venn" role="img" aria-label="Venn diagram: “Smart enough to make meth” and “Dumb enough to make meth” overlap in “Meth lab operators”">
         <div class="circle one">
           <span></span>
           <span></span>
-          <h3>Dumb enough to make meth</h3>
+          <h3>Smart enough to make meth</h3>
         </div>
         <div class="circle two">
           <span></span>
           <span></span>
-          <h3>Meth Lab Operators</h3>
+          <h3>Dumb enough to make meth</h3>
 
         </div>
 
         <div class="shape onetwo">
           <span></span>
           <span></span>
-          <h3>Smart enough to make meth</h3>
-          <p aria-hidden="true">Smart enough to make meth</p>
+          <h3>Meth lab operators</h3>
+          <p aria-hidden="true">Meth lab operators</p>
         </div>
       </figure>
 
       <h2>1. The Layout: CSS Grid</h2>
       <p>The "canvas" for the diagram is a CSS Grid. The <code>.Venn</code> container is divided into a 5x2 grid:</p>
-      <pre>
-        <code>
-figure.Venn {
+      <pre><code>figure.Venn {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   grid-template-rows: repeat(2, 1fr);
@@ -1080,12 +1076,11 @@ figure.Venn {
   margin: 0 auto;
   container-type: inline-size;
   align-content: center;
-}</code>
-      </pre>
+}</code></pre>
       <p>This specific aspect ratio (5/3 or ~1.67) is critical. Since the grid is 5 columns wide and 2 rows tall, this
         ratio ensures that a 1x1 unit in the grid is not square, but a 3x2 block (which the circles use) becomes a
         perfect square.</p>
-      <figure class="Venn">
+      <figure class="Venn" role="img" aria-label="Venn diagram: “Drive-time DJs” and “Sisyphus” overlap in “Bringing you the same great classic rock night after night”">
         <div class="circle one">
           <span></span>
           <span></span>
@@ -1115,38 +1110,35 @@ figure.Venn {
       </ul>
       <p>By placing two generic divs into these overlapping grid areas, they naturally form the visual structure of a
         Venn diagram.</p>
-      <figure class="Venn elements-states">
+      <figure class="Venn elements-states" role="img" aria-label="Venn diagram of chemical element symbols and US state abbreviations. Seventeen are both: Ne, Al, Ar, Ca, Sc, Mn, Co, Ga, Mo, In, Pa, La, Nd, Mt, Md, Fl and Nh">
         <div class="circle one">
           <span></span>
           <span></span>
           <h3>Chemical elements</h3>
-          <p>H He Li Be B C N O F Na Mg Si P S Cl K Ti V Cr Fe Ni Cu Zn Ge As Se Br Kr Rb Sr Y Zr Nb Tc Ru Rn Pd Ag Cd
+          <p>H He Li Be B C N O F Na Mg Si P S Cl K Ti V Cr Fe Ni Cu Zn Ge As Se Br Kr Rb Sr Y Zr Nb Tc Ru Rh Pd Ag Cd
             Sn Sb Te I Xe Cs Ba Ce Pr Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu Hf Ta W Re Os Ir Pt Au Hg Tl Pb Bi Po At Rn Fr Ra
-            Ac Th U Np Pu Am Cm Bk Lv Uup Uut Cn Rg Ds Hs Bh Sg Db Rf Lr No Fm Es Cf Uus Uuo</p>
+            Ac Th U Np Pu Am Cm Bk Lv Mc Cn Rg Ds Hs Bh Sg Db Rf Lr No Fm Es Cf Ts Og</p>
         </div>
         <div class="circle two">
           <span></span>
           <span></span>
           <h3>US States</h3>
-          <p>Ak Az Ct De Hi Id Il Ia Ks Ky Me Ma Mi Ms Nv Nh Nj Nm Ny Nc Oh Ok Or Ri Sd Tn Tx Ut Vt Va Wa Wv Wi Wy</p>
+          <p>Ak Az Ct De Hi Id Il Ia Ks Ky Me Ma Mi Ms Nv Nj Nm Ny Nc Oh Ok Or Ri Sd Tn Tx Ut Vt Va Wa Wv Wi Wy</p>
         </div>
 
         <div class="shape onetwo">
           <span></span>
           <span></span>
-          <p>Ne Al Ar Ca Sc Mn Co Ga Mo In Pa La Nd Mt Md Fl</p>
+          <p>Ne Al Ar Ca Sc Mn Co Ga Mo In Pa La Nd Mt Md Fl Nh</p>
         </div>
       </figure>
       <h2>3. Rendering Circles</h2>
       <p>The circles themselves are simple divs turned into circles:</p>
-      <pre>
-        <code>
-.Venn > .circle {
+      <pre><code>.Venn > .circle {
   border-radius: 50%; /* Makes the square div a circle */
   aspect-ratio: 1; /* Enforces 1:1 width-to-height ratio */
-}</code>
-      </pre>
-      <figure class="Venn cats">
+}</code></pre>
+      <figure class="Venn cats" role="img" aria-label="Venn diagram: “Strippers” and “Cats” overlap in “I’m going to sit on your lap, but don’t touch me”">
         <div class="circle one">
           <span></span>
           <span></span>
@@ -1166,24 +1158,20 @@ figure.Venn {
           <p aria-hidden="true">I'm going to sit on your lap, but don't touch me.</p>
         </div>
       </figure>
-      <h2>4. The "Magic": Text Wrapping
-      </h2>
+      <h2>4. The “Magic”: Text Wrapping</h2>
       <p>This is the most complex part. Normally, text inside a div flows in a rectangle. To make the text "flow" inside
         the curves of the circles or the leaf-shape of the intersection, the code uses shape-outside.</p>
       <p>Inside each <code>.circle</code> or <code>.shape</code> div, there are two empty &lt;span&gt; elements that are
         floated to the left and right.
       </p>
-      <pre>
-        <code>
-.Venn .one > span {
+      <pre><code>.Venn .one > span {
   float: left;
   width: 32%;
   shape-outside: polygon(...); /* Defines an invisible jagged line */
-}</code>
-      </pre>
+}</code></pre>
       <p>These invisible floated spans push the text content away from the edges, effectively "carving out" the negative
         space so the text appears to fill a circular shape.</p>
-      <figure class="Venn">
+      <figure class="Venn" role="img" aria-label="Venn diagram: “Scooby dooby doo” and “Blink-182” overlap in “Where are you?”">
         <div class="circle one">
           <span></span>
           <span></span>
@@ -1192,7 +1180,7 @@ figure.Venn {
         <div class="circle two">
           <span></span>
           <span></span>
-          <h3>Blink 182</h3>
+          <h3>Blink-182</h3>
 
         </div>
 
@@ -1208,15 +1196,17 @@ figure.Venn {
       <ul>
         <li>Container: The <code>.Venn</code> element is defined as a container (container-type: inline-size).
         </li>
-        <li>Font Size: Instead of using fixed pixels (px) or viewport width (vw), we use cqi (<a
-            href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Containment/Container_queries">Container
-            Queries Inline</a> units<a href="#css" aria-describedby="footnote-label" id="css-ref"></a>). <code>font-size: 5cqi</code> means "5% of the container's current width".
+        <li>Font size: instead of pixels or viewport units, the text is sized in <code>cqi</code>, a <a
+            href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Containment/Container_queries">container
+            query</a> unit<a href="#css" aria-describedby="footnote-label" id="css-ref"></a>: <code>1cqi</code> is 1%
+          of the container’s width. The circles’ labels use <code>font-size: clamp(0.75rem, 5cqi, 1.25rem)</code>, 5%
+          of the diagram’s width, but never smaller than 12px or larger than 20px.
         </li>
       </ul>
-      <p>This is why the text size perfectly matches the diagram size. If the diagram creates a 200px wide container,
-        the font is 10px. If it grows to 300px, the font automatically grows to 15px.</p>
+      <p>So the text grows and shrinks with the diagram. In a 300px-wide diagram the labels are 15px; at 200px, 5% would
+        be 10px, so the 12px floor applies.</p>
 
-      <figure class="Venn">
+      <figure class="Venn" role="img" aria-label="Venn diagram: “Your crush” and “Windows 10” overlap in “Not responding”">
         <div class="circle one">
           <span></span>
           <span></span>
@@ -1248,7 +1238,7 @@ figure.Venn {
     <div>
       <p>Justin Chill &copy; 2026</p>
       <span><a href="https://github.com/JustinChill/JustinChill.github.io" target="_blank" rel="noopener noreferrer"><img src="imgs/github.svg"
-            alt="GitHub logo" class="icon" loading="lazy" decoding="async">Source code</a></span>
+            alt="" class="icon" width="16" height="16" loading="lazy" decoding="async">Source code<span class="visually-hidden"> (opens in new tab)</span></a></span>
     </div>
   </footer>
   <script src="js/site.js" defer></script>

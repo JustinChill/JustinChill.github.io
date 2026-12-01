@@ -96,6 +96,17 @@ are ordered newest first by the linked page's date modified: after adding a
 card or editing a post, run `python3 scripts/sort_blog.py` (it also sets the
 cover `loading` hints; `--check` exits 1 if the order is stale).
 
+`index.html` loads `js/home-cards.js`, which fetches `blog.html` and refills the
+homepage's lower sections (`data-pool` containers, `data-card` slots, `data-part`
+fields) with random cards from the matching blog sections on each visit; without
+JavaScript the cards written into `index.html` stay. It reads the blog cards'
+link, image, `.kicker`, `<h3>` and description, so keep that card structure.
+Lit Crit cards on `blog.html` carry `data-author` for the homepage's author chip.
+The homepage hero and the three stories beside it rotate through the long reads
+listed in the `long-reads` JSON block right after the top section (an inline
+script picks them before the page is drawn); `"hero": false` keeps an entry with
+a map or chart cover out of the hero.
+
 ## Images
 
 - Prefer `.webp`; store under `imgs/` (covers under `imgs/cover/`).

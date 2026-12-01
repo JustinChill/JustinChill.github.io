@@ -44,7 +44,7 @@
     property="og:image:alt">
 
   <meta name="datePublished" content="2024-03-06">
-  <meta name="dateModified" content="2026-08-26">
+  <meta name="dateModified" content="2026-12-01">
 
   <!-- Twitter tags -->
   <meta name="twitter:card" content="summary_large_image">
@@ -72,12 +72,15 @@
       padding: var(--spacer-4);
     }
 
+    .wwdc {
+      font-size: 24px;
+    }
+
     .wwdc,
     .wwdc>* {
       background: #292b37;
       color: #52bc57;
       font-family: "Roboto Mono", monospace;
-      font-size: 24px;
       line-height: 1.6;
       position: relative;
       -webkit-font-smoothing: antialiased;
@@ -88,6 +91,18 @@
       margin-top: 0;
       min-height: 100vh;
       width: 100%;
+    }
+
+    .wwdc>* {
+      font-size: inherit;
+    }
+
+    /* style.css gives every span the body font and size; the coloured lines keep the terminal's */
+    .wwdc span,
+    article pre span {
+      font-family: inherit;
+      font-size: inherit;
+      line-height: inherit;
     }
 
     .wwdc__marketingfoobar {
@@ -128,12 +143,9 @@
       white-space: pre-wrap;
       word-break: break-word;
       padding: 1rem;
-      background: rgba(0, 0, 0, 0.2);
+      background: var(--code-bg);
+      color: var(--code-text);
       border-radius: 4px;
-    }
-
-    pre span {
-      font-size: inherit;
     }
 
     pre:before {
@@ -177,7 +189,7 @@
     }
   },
   "datePublished": "2024-03-06",
-  "dateModified": "2026-08-26",
+  "dateModified": "2026-12-01",
   "inLanguage": "en-US",
   "isAccessibleForFree": true,
   "articleSection": "Technology",
@@ -298,34 +310,30 @@
 
 <body>
   <a class="skip-link screen-reader-text" href="#content">Skip to content</a>
-  <nav class="nav">
+  <nav class="nav" aria-label="Main">
     <div class="nav__list">
       <a href="index.html" class="nav__item" aria-label="Homepage">Home</a>
       <a href="blog.html" class="nav__item" aria-label="Blog section">Blog</a>
       <a href="now.html" class="nav__item" aria-label="Now page">Now</a>
-
+    
       <!-- Theme Toggle Button -->
-      <button id="theme-toggle" class="nav__item focus:outline-none flex items-center justify-center p-0.5"
-        aria-label="Toggle theme" style="background: transparent; border: none; cursor: pointer;">
+      <button id="theme-toggle" class="nav__item focus:outline-none flex items-center justify-center p-0.5" aria-label="Toggle theme" aria-pressed="false" style="background: transparent; border: none; cursor: pointer;">
         <span id="theme-toggle-light-icon" class="hidden">
           <!-- Sun Icon -->
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-              d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m12.728 12.728l.707.707M12 8a4 4 0 100 8 4 4 0 000-8z">
-            </path>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m12.728 12.728l.707.707M12 8a4 4 0 100 8 4 4 0 000-8z"></path>
           </svg>
         </span>
         <span id="theme-toggle-dark-icon" class="hidden">
           <!-- Moon Icon -->
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-              d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
           </svg>
         </span>
       </button>
     </div>
     <div class="nav__list">
-      <a href="https://linkedin.com/in/justinrichardhill/" class="nav__item" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://linkedin.com/in/justinrichardhill/" class="nav__item" target="_blank" rel="noopener noreferrer">LinkedIn<span class="visually-hidden"> (opens in new tab)</span></a>
       <a href="#" class="nav__item js-email-link">Email</a>
     </div>
   </nav>
@@ -363,10 +371,9 @@
         <h1 class="article-title">Hello from WWDC16</h1>
         <h2 class="article-subtitle">Decoding Apple’s 2016 developer poem and keynote teasers</h2>
       </div>
-      <p>Beyond the usual feature announcements, Tim Cook reaffirmed Apple’s commitment to user privacy at WWDC16,
-        sharing some general info on the company’s use of “differential privacy” (which anonymizes user data while
-        giving Apple’s engineers access to just enough data to identify trends), and highlighted its focus on
-        education with the announcement of the Swift Playgrounds app, aimed at teaching kids the Swift programming language.</p>
+      <p>At WWDC16, in June 2016, Tim Cook used the keynote to restate Apple’s commitment to privacy. He described its
+        use of “differential privacy”, which lets Apple spot trends across many users without learning about any one of
+        them, and announced Swift Playgrounds, an iPad app that teaches children to code in Swift.</p>
 
       <figure class="mid-size">
         <figcaption class="right">Photo: Apple</figcaption>
@@ -374,7 +381,8 @@
           alt="Tim Cook kicks off the keynote presentation at WWDC16." width="1142" height="644" loading="lazy" decoding="async">
       </figure>
       <h2>Apps referenced</h2>
-      <p>Apple sent out the following cryptic poem leading up to WWDC16. I’ve added the apps they alluded to:</p>
+      <p>Before the conference, Apple sent out this cryptic poem. I’ve added the app I think each line alludes
+        to:</p>
       <pre aria-label="Apple WWDC16 poem decoded with referenced apps">
   print("Hello, WWDC!")
   Hello love at first swipe. <span class="unicorn3">Tinder</span>
@@ -389,23 +397,23 @@
   Hello 6 seconds of fame. <span class="unicorn1">Vine</span>
   Hello big idea. <span class="unicorn4">The next big thing...</span>
       </pre>
-      <p>The fact that Apple would highlight these specific apps is not surprising. Many of them have been featured by
-        Apple on the front page of the App Store, and some of them have even made appearances during Apple keynotes in
-        the past.</p>
-      <p>The most interesting app on the list is Snapchat (now Snap Inc.), which had never previously been featured as
-        part of an Apple keynote. Apple has added it to its “essential” app collection, but the inclusion in the poem
-        indicates the potential for a closer relationship.</p>
-      <p>Being named an Apple “Editor’s Choice” can be worth between $100,000 and $300,000, according to <a
-          href="https://www.theinformation.com/articles/how-apple-gives-some-apps-an-edge" target="_blank" rel="noopener noreferrer">The Information</a>.
-        Based on the poem, these apps seem to have an inside track — and they may already know what Apple’s
-        “big idea” for WWDC is.</p>
+      <p>It wasn’t surprising that Apple would highlight these apps. Many had been featured on the front page of the
+        App Store, and some had appeared in Apple keynotes before. Two are gone now: Vine shut down in 2017, and Dark
+        Sky closed in 2023, three years after Apple bought it.</p>
+      <p>The most interesting app on the list was Snapchat, whose maker renamed itself Snap Inc. later that year. It
+        had never been featured in an Apple keynote. Apple had added it to its “essentials” collection, and its place in
+        the poem hinted at a closer relationship.</p>
+      <p>Being named an Apple “Editors’ Choice” could be worth $100,000 to $300,000, according to <a
+          href="https://www.theinformation.com/articles/how-apple-gives-some-apps-an-edge" target="_blank"
+          rel="noopener noreferrer">The Information</a>. Going by the poem, these apps seemed to have an inside track,
+        and may have known Apple’s “big idea” for WWDC before anyone else.</p>
     </article>
   </main>
   <footer>
     <div>
       <p>Justin Chill &copy; 2026</p>
       <span><a href="https://github.com/JustinChill/JustinChill.github.io" target="_blank" rel="noopener noreferrer"><img src="imgs/github.svg"
-            alt="GitHub logo" class="icon" loading="lazy" decoding="async">Source code</a></span>
+            alt="" class="icon" width="16" height="16" loading="lazy" decoding="async">Source code<span class="visually-hidden"> (opens in new tab)</span></a></span>
     </div>
   </footer>
   <script src="js/site.js" defer></script>

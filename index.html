@@ -38,12 +38,12 @@
   <meta property="og:region" content="NY">
   <meta property="og:country_name" content="USA">
   <meta content="https://justinchill.com/imgs/cover/index_cover.webp" property="og:image">
-  <meta content="1280" property="og:image:width">
-  <meta content="1280" property="og:image:height">
+  <meta content="1200" property="og:image:width">
+  <meta content="676" property="og:image:height">
   <meta content="Justin Chill website homepage. July 2026." property="og:image:alt">
 
   <meta name="datePublished" content="2018-01-30">
-  <meta name="dateModified" content="2026-08-26">
+  <meta name="dateModified" content="2026-11-30">
 
   <!-- Twitter tags -->
   <meta name="twitter:card" content="summary_large_image">
@@ -54,9 +54,7 @@
     content="Personal blog featuring research, visualization, and interactive insights on politics, technology, and history.">
   <meta content="https://justinchill.com/imgs/cover/index_cover.webp" property="twitter:image">
 
-  <link rel="preload" as="image" href="imgs/cover/on_war_hero.webp" fetchpriority="high">
   <link rel="canonical" href="https://justinchill.com/">
-  <link rel="preload" href="fonts/CamphorPro-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/CamphorPro-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/CamphorPro-Heavy.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css" />
@@ -1104,9 +1102,11 @@
       margin-left: 1rem;
     }
 
+    /* the grid's post titles: Camphor Regular, not bold, like the hero's */
     .card-title {
-      font-weight: 600;
-      font-size: 0.9375rem;
+      font-family: var(--font-main);
+      font-weight: var(--weight-regular);
+      font-size: 1.0625rem;
       margin-top: 0.75rem;
       margin-bottom: 0.25rem;
       color: var(--heading-color);
@@ -1117,7 +1117,7 @@
 
     @media (min-width: 640px) {
       .card-title {
-        font-size: 1.125rem;
+        font-size: 1.375rem;
         white-space: normal;
         overflow: visible;
         text-overflow: clip;
@@ -1835,6 +1835,8 @@
       font-size: inherit;
       font-family: inherit;
       font-weight: inherit;
+      /* the site's code style sets a tight line-height, which the value's overflow: hidden then clipped */
+      line-height: inherit;
       background: none;
       padding: 0;
     }
@@ -2039,6 +2041,19 @@
       z-index: 99;
     }
 
+    /* On phones the button sat over the page's own links; the footer has GitHub too */
+    @media (max-width: 600px) {
+      .floating-github-btn {
+        display: none;
+      }
+    }
+
+    /* the 3D cards are links now */
+    a.article {
+      color: inherit;
+      text-decoration: none;
+    }
+
     .floating-github-btn:hover {
       color: #2563eb;
       transform: translateY(-2px);
@@ -2078,7 +2093,7 @@
         <nav class="site-nav" role="navigation">
           <div class="nav-brand">
             <img src="imgs/memoji.png" alt="Justin Chill logo featuring memoji 3D avatar profile picture."
-              loading="lazy" fetchpriority="high" class="nav-avatar" width="270" height="367" />
+              fetchpriority="high" class="nav-avatar" width="270" height="367" />
             <h1 class="nav-title">
               <span class="wordmark">
                 <span class="screen-reader-text">Justin Chill</span>
@@ -2164,7 +2179,7 @@
             <div class="featured-mini-item">
               <span class="mini-badge">
                 <span class="badge-dot"></span>
-                Gaming
+                Grand Theft Americana
               </span>
               <a href="gta.html" class="mini-title">GTA V turns 10</a>
               <p class="mini-meta">Filed under <a href="blog.html">Culture</a></p>
@@ -2188,49 +2203,51 @@
 
           <!-- Right Column: Sidebar Tabs -->
           <div class="col-right sidebar-tabs">
-            <div class="tab-header">
-              <button class="tab-btn active" onclick="showSection('latest')">LATEST</button>
-              <button class="tab-btn" onclick="showSection('popular')">POPULAR</button>
-              <button class="tab-btn" onclick="showSection('hot')">HOT TOPIC</button>
+            <div class="tab-header" role="tablist" aria-label="Featured posts">
+              <button class="tab-btn active" id="tab-latest" role="tab" aria-selected="true" aria-controls="latest"
+                onclick="showSection('latest')">LATEST</button>
+              <button class="tab-btn" id="tab-popular" role="tab" aria-selected="false" aria-controls="popular"
+                onclick="showSection('popular')">POPULAR</button>
+              <button class="tab-btn" id="tab-hot" role="tab" aria-selected="false" aria-controls="hot"
+                onclick="showSection('hot')">HOT TOPIC</button>
             </div>
 
-            <div class="tab-panel" id="latest">
+            <div class="tab-panel" id="latest" role="tabpanel" aria-labelledby="tab-latest">
               <div class="tab-article-card">
-                <a href="venn.html"><img src="imgs/cover/venn_cover.webp"
-                    alt="Three overlapping circles creating a Venn diagram." loading="lazy" class="tab-thumb" width="600" height="401" /></a>
+                <a href="original-sin.html"><img src="imgs/cover/original_sin_cover.webp"
+                    alt="Cover of Original Sin book by Jake Tapper and Alex Thompson." class="tab-thumb" loading="lazy" decoding="async" width="350" height="550" /></a>
                 <div class="tab-article-info">
-                  <a href="venn.html" class="tab-article-title">Venn diagrams in CSS</a>
-                  <p class="mini-meta">Filed under <a href="blog.html">Code</a></p>
+                  <a href="original-sin.html" class="tab-article-title">Original Sin</a>
+                  <p class="mini-meta">Filed under <a href="blog.html">Lit Crit</a></p>
                 </div>
               </div>
               <div class="tab-article-card">
-                <a href="famous-women.html"><img src="imgs/downloaded_image_4.jpg"
-                    alt="Images of the 100 most famous women in history." class="tab-thumb" loading="lazy" decoding="async" width="640" height="400"></a>
+                <a href="progress.html"><img src="imgs/cover/progress_cover.webp"
+                    alt="Illustration of progress indicators across user interfaces." class="tab-thumb" loading="lazy" decoding="async" width="800" height="449" /></a>
                 <div class="tab-article-info">
-                  <a href="famous-women.html" class="tab-article-title">Famous Women in History</a>
-                  <p class="mini-meta">Filed under <a href="blog.html">History</a></p>
+                  <a href="progress.html" class="tab-article-title">Progress</a>
+                  <p class="mini-meta">Filed under <a href="blog.html">Time</a></p>
                 </div>
               </div>
               <div class="tab-article-card">
-                <a href="rhcp.html"><img src="imgs/RHCP_Logo.svg" alt="The Red Hot Chili Peppers logo."
-                    class="tab-thumb" loading="lazy" decoding="async" /></a>
+                <a href="checklist.html"><img src="imgs/cover/checklist_cover.webp"
+                    alt="Illustration of life goals and checklist items." class="tab-thumb" loading="lazy" decoding="async" width="270" height="367" /></a>
                 <div class="tab-article-info">
-                  <a href="rhcp.html" class="tab-article-title">Red Hot Chili Peppers</a>
-                  <p class="mini-meta">Filed under <a href="blog.html">Music</a></p>
+                  <a href="checklist.html" class="tab-article-title">Life Checklist</a>
+                  <p class="mini-meta">Filed under <a href="blog.html">Milestones</a></p>
                 </div>
               </div>
               <div class="tab-article-card">
-                <a href="stack-overflow.html"><img src="imgs/cover/stack_overflow_cover.webp"
-                    alt="Illustration of a digital brain and a globe with a large HTML code symbol." class="tab-thumb"
-                    loading="lazy" decoding="async" width="600" height="337" /></a>
+                <a href="AI-trends.html"><img src="imgs/0_eus4cppn_uwmnofd.webp"
+                    alt="AI in the future." class="tab-thumb" loading="lazy" decoding="async" width="1024" height="1024" /></a>
                 <div class="tab-article-info">
-                  <a href="stack-overflow.html" class="tab-article-title">The demise of Stack Overflow</a>
-                  <p class="mini-meta">Filed under <a href="blog.html">Code</a></p>
+                  <a href="AI-trends.html" class="tab-article-title">AI Trends</a>
+                  <p class="mini-meta">Filed under <a href="blog.html">Resources</a></p>
                 </div>
               </div>
             </div>
 
-            <div class="tab-panel hidden" id="popular">
+            <div class="tab-panel hidden" id="popular" role="tabpanel" aria-labelledby="tab-popular">
               <div class="tab-article-card">
                 <a href="popcorn.html"><img src="imgs/cover/popcorn_cover.webp"
                     alt="Data visualization of popcorn ratings by arena." class="tab-thumb" loading="lazy" decoding="async" width="1200" height="720" /></a>
@@ -2266,7 +2283,7 @@
               </div>
             </div>
 
-            <div class="tab-panel hidden" id="hot">
+            <div class="tab-panel hidden" id="hot" role="tabpanel" aria-labelledby="tab-hot">
               <div class="tab-article-card">
                 <a href="black-sea-fleet.html"><img src="imgs/cover/blacksea_cover.webp"
                     alt="Map depicting strikes in Black Sea." class="tab-thumb" loading="lazy" decoding="async" width="1200" height="632" /></a>
@@ -2295,18 +2312,123 @@
           </div>
         </section>
 
+        <!-- The hero and the three stories beside it rotate through these long reads, a new pick on each visit
+             ("hero": false keeps a map or chart cover out of the hero).
+             This runs as the page loads, so the swap isn't seen; without JavaScript the ones written above stay. -->
+        <script type="application/json" id="long-reads">
+          [
+            {
+              "href": "on-war.html",
+              "img": "imgs/cover/on_war_hero.webp",
+              "tag": "Shock and Owe",
+              "title": "On War",
+              "sub": "Why does America keep losing wars?",
+              "filed": "Post"
+            },
+            {
+              "href": "grim-beeper.html",
+              "img": "imgs/cover/grim_beeper_cover.webp",
+              "tag": "Message Received",
+              "title": "Operation Grim Beeper",
+              "sub": "How Israel turned batteries into bombs",
+              "filed": "Post"
+            },
+            {
+              "href": "drones.html",
+              "img": "imgs/cover/drones_cover.webp",
+              "tag": "Buzzkill",
+              "title": "Drones in Ukraine",
+              "sub": "A thousand snipers in the sky",
+              "filed": "Post"
+            },
+            {
+              "href": "black-sea-fleet.html",
+            "hero": false,
+              "img": "imgs/cover/blacksea_cover.webp",
+              "tag": "Sea Change",
+              "title": "The War on the Waves",
+              "sub": "Black Sea Fleet losses in the Russo-Ukrainian War",
+              "filed": "Post"
+            },
+            {
+              "href": "lethal-passage.html",
+            "hero": false,
+              "img": "imgs/cover/lethal_cover.webp",
+              "tag": "Trigger Warning",
+              "title": "Lethal Passage",
+              "sub": "Concrete solutions to the national firearm epidemic",
+              "filed": "Post"
+            },
+            {
+              "href": "gta.html",
+              "img": "imgs/cover/gta_cover.webp",
+              "tag": "Grand Theft Americana",
+              "title": "GTA V turns 10",
+              "sub": "A satirical exploration of American culture",
+              "filed": "Culture"
+            },
+            {
+              "href": "careless-people.html",
+              "img": "imgs/cover/careless_people_cover.webp",
+              "tag": "Unfriended",
+              "title": "Careless People",
+              "sub": "A tell-all memoir exposes Facebook’s feckless leadership",
+              "filed": "Culture"
+            },
+            {
+              "href": "women-in-stem.html",
+              "img": "imgs/cover/women_in_stem_cover.webp",
+              "tag": "Hidden Figures",
+              "title": "Women in STEM",
+              "sub": "Personal heroes of science, technology, engineering and math",
+              "filed": "Post"
+            }
+          ]
+        </script>
+        <script>
+          (function () {
+            let reads;
+            try { reads = JSON.parse(document.getElementById("long-reads").textContent); } catch (e) { return; }
+            for (let i = reads.length - 1; i > 0; i--) {
+              const j = Math.floor(Math.random() * (i + 1));
+              [reads[i], reads[j]] = [reads[j], reads[i]];
+            }
+            // the hero needs a photo or artwork behind its text; covers that are maps or charts only go beside it
+            const lead = reads.find(r => r.hero !== false);
+            const rest = reads.filter(r => r !== lead);
+            const hero = document.querySelector(".main-hero-card");
+            if (hero && lead) {
+              hero.style.backgroundImage = "url('" + lead.img + "')";
+              hero.querySelector(".hero-tag").textContent = lead.tag;
+              [[".hero-title", lead.title], [".hero-subtitle", lead.sub]].forEach(([sel, text]) => {
+                const a = hero.querySelector(sel);
+                a.href = lead.href;
+                a.textContent = text;
+              });
+            }
+            document.querySelectorAll(".col-left .featured-mini-item").forEach((item, i) => {
+              const r = rest[i];
+              if (!r) return;
+              // the badge's label is the text after its dot
+              const label = [...item.querySelector(".mini-badge").childNodes].filter(n => n.nodeType === 3 && n.textContent.trim()).pop();
+              if (label) label.textContent = r.tag;
+              const title = item.querySelector(".mini-title");
+              title.href = r.href;
+              title.textContent = r.title;
+              const filed = item.querySelector(".mini-meta a");
+              if (filed) filed.textContent = r.filed;
+            });
+          })();
+        </script>
+
         <!-- Hero Intro & Asymmetric Card Grid -->
         <section class="intro-grid">
           <div class="intro-text-box">
             <h2>A pretty <span class="text-chill">chill</span> blog</h2>
             <p class="intro-desc">A personal blog featuring research, data visualizations, and interactive insights on
               politics, technology, and history. Thanks for visiting!</p>
-            <form action="blog.html" style="display:inline-block;">
-              <button class="btn-primary">Blog</button>
-            </form>
-            <form action="now.html" style="display:inline-block;">
-              <button class="btn-secondary">learn more</button>
-            </form>
+            <a href="blog.html" class="btn-primary">Blog</a>
+            <a href="now.html" class="btn-secondary">learn more</a>
             <div class="stats-container">
               <div>
                 <span class="stat-number">100&nbsp;+</span>
@@ -2314,7 +2436,7 @@
               </div>
               <div class="stat-divider"></div>
               <div>
-                <span class="stat-number">9&nbsp;+</span>
+                <span class="stat-number" id="years-running">8&nbsp;+</span>
                 <p class="stat-label">Years running</p>
               </div>
             </div>
@@ -2382,48 +2504,48 @@
             </div>
           </div>
 
-          <div class="media-thumb-col media-thumb-grid">
-            <div class="media-thumb-card">
-              <a href="nics.html">
-                <div class="media-thumb-box" style="background-image: url('imgs/cover/nics_cover.webp')"
+          <div class="media-thumb-col media-thumb-grid" data-pool="posts">
+            <div class="media-thumb-card" data-card>
+              <a href="nics.html" data-part="link">
+                <div class="media-thumb-box" data-part="bg" style="background-image: url('imgs/cover/nics_cover.webp')"
                   title="FBI checks"></div>
               </a>
-              <a href="nics.html" class="media-thumb-link">FBI background checks</a>
+              <a href="nics.html" class="media-thumb-link" data-part="link title">FBI background checks</a>
             </div>
-            <div class="media-thumb-card">
-              <a href="weedlaws.html">
-                <div class="media-thumb-box" style="background-image: url('imgs/cover/weedlaws_cover.webp')"
+            <div class="media-thumb-card" data-card>
+              <a href="weedlaws.html" data-part="link">
+                <div class="media-thumb-box" data-part="bg" style="background-image: url('imgs/cover/weedlaws_cover.webp')"
                   title="Map of legal states"></div>
               </a>
-              <a href="weedlaws.html" class="media-thumb-link">Altered states</a>
+              <a href="weedlaws.html" class="media-thumb-link" data-part="link title">Altered states</a>
             </div>
-            <div class="media-thumb-card">
-              <a href="president-ages.html">
-                <div class="media-thumb-box" style="background-image: url('imgs/presidents.webp')"
+            <div class="media-thumb-card" data-card>
+              <a href="president-ages.html" data-part="link">
+                <div class="media-thumb-box" data-part="bg" style="background-image: url('imgs/presidents.webp')"
                   title="U.S. Presidents"></div>
               </a>
-              <a href="president-ages.html" class="media-thumb-link">U.S. Presidents by age</a>
+              <a href="president-ages.html" class="media-thumb-link" data-part="link title">U.S. Presidents by age</a>
             </div>
-            <div class="media-thumb-card">
-              <a href="windows-xp.html">
-                <div class="media-thumb-box" style="background-image: url('imgs/cover/xp_cover.webp')"
+            <div class="media-thumb-card" data-card>
+              <a href="windows-xp.html" data-part="link">
+                <div class="media-thumb-box" data-part="bg" style="background-image: url('imgs/cover/xp_cover.webp')"
                   title="Windows XP Bliss"></div>
               </a>
-              <a href="windows-xp.html" class="media-thumb-link">Windows XP: 25 Years of Bliss</a>
+              <a href="windows-xp.html" class="media-thumb-link" data-part="link title">Windows XP: 25 Years of Bliss</a>
             </div>
-            <div class="media-thumb-card">
-              <a href="shootings.html">
-                <div class="media-thumb-box" style="background-image: url('imgs/cover/shootings_cover.webp')"
+            <div class="media-thumb-card" data-card>
+              <a href="shootings.html" data-part="link">
+                <div class="media-thumb-box" data-part="bg" style="background-image: url('imgs/cover/shootings_cover.webp')"
                   title="Thoughts and prayers"></div>
               </a>
-              <a href="shootings.html" class="media-thumb-link">Thoughts and prayers</a>
+              <a href="shootings.html" class="media-thumb-link" data-part="link title">Thoughts and prayers</a>
             </div>
-            <div class="media-thumb-card">
-              <a href="global-warming.html">
-                <div class="media-thumb-box" style="background-image: url('imgs/cover/temps_cover.webp')"
+            <div class="media-thumb-card" data-card>
+              <a href="global-warming.html" data-part="link">
+                <div class="media-thumb-box" data-part="bg" style="background-image: url('imgs/cover/temps_cover.webp')"
                   title="Global temperatures"></div>
               </a>
-              <a href="global-warming.html" class="media-thumb-link">Global temperature trends</a>
+              <a href="global-warming.html" class="media-thumb-link" data-part="link title">Global temperature trends</a>
             </div>
           </div>
         </section>
@@ -2431,34 +2553,34 @@
         <!-- Opinion Section -->
         <section class="site-section">
           <h2 class="section-heading">Opinion</h2>
-          <div class="opinion-grid">
-            <div class="opinion-card">
+          <div class="opinion-grid" data-pool="posts">
+            <div class="opinion-card" data-card>
               <div class="opinion-header">
-                <h3><a href="AI-trends.html">AI Trends</a></h3>
-                <span class="opinion-tag">Analysis</span>
+                <h3><a href="AI-trends.html" data-part="link title">AI Trends</a></h3>
+                <span class="opinion-tag" data-part="kicker">Analysis</span>
               </div>
-              <p>Making sense of the rapidly developing generative AI space</p>
+              <p data-part="desc">Making sense of the rapidly developing generative AI space</p>
             </div>
-            <div class="opinion-card">
+            <div class="opinion-card" data-card>
               <div class="opinion-header">
-                <h3><a href="assassinations.html">Assassinations</a></h3>
-                <span class="opinion-tag">History</span>
+                <h3><a href="assassinations.html" data-part="link title">Assassinations</a></h3>
+                <span class="opinion-tag" data-part="kicker">History</span>
               </div>
-              <p>A visual history of political violence and its impact on society.</p>
+              <p data-part="desc">A visual history of political violence and its impact on society.</p>
             </div>
-            <div class="opinion-card">
+            <div class="opinion-card" data-card>
               <div class="opinion-header">
-                <h3><a href="corruption.html">Corrosive Corruption</a></h3>
-                <span class="opinion-tag">Data</span>
+                <h3><a href="corruption.html" data-part="link title">Corrosive Corruption</a></h3>
+                <span class="opinion-tag" data-part="kicker">Data</span>
               </div>
-              <p>Visualizing the Corruption Perceptions Index and global trends.</p>
+              <p data-part="desc">Visualizing the Corruption Perceptions Index and global trends.</p>
             </div>
-            <div class="opinion-card">
+            <div class="opinion-card" data-card>
               <div class="opinion-header">
-                <h3><a href="bank-failures.html">Bank Failures</a></h3>
-                <span class="opinion-tag">Finance</span>
+                <h3><a href="bank-failures.html" data-part="link title">Bank Failures</a></h3>
+                <span class="opinion-tag" data-part="kicker">Finance</span>
               </div>
-              <p>A comprehensive look at the history of bank failures in the United States.</p>
+              <p data-part="desc">A comprehensive look at the history of bank failures in the United States.</p>
             </div>
           </div>
         </section>
@@ -2466,30 +2588,30 @@
         <!-- Visual Journalism Section -->
         <section class="site-section">
           <h2 class="section-heading">Visual Journalism</h2>
-          <div class="journalism-grid">
-            <a href="charts.html" class="journalism-card">
+          <div class="journalism-grid" data-pool="dataviz">
+            <a href="charts.html" class="journalism-card" data-card data-part="link">
               <div class="journalism-img-wrap">
-                <img src="imgs/cover/charts_cover.webp" alt="Charts cover" loading="lazy" decoding="async" width="1200" height="466">
+                <img data-part="img" src="imgs/cover/charts_cover.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" width="1200" height="466">
               </div>
-              <h3>Charts & Data Visualizations</h3>
+              <h3 data-part="title">Charts & Data Visualizations</h3>
             </a>
-            <a href="solar-system.html" class="journalism-card">
+            <a href="solar-system.html" class="journalism-card" data-card data-part="link">
               <div class="journalism-img-wrap">
-                <img src="imgs/cover/solar_cover.webp" alt="Solar system cover" loading="lazy" decoding="async" width="1200" height="834">
+                <img data-part="img" src="imgs/cover/solar_cover.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" width="1200" height="834">
               </div>
-              <h3>Our Solar System</h3>
+              <h3 data-part="title">Our Solar System</h3>
             </a>
-            <a href="population.html" class="journalism-card">
+            <a href="population.html" class="journalism-card" data-card data-part="link">
               <div class="journalism-img-wrap">
-                <img src="imgs/cover/population_cover.webp" alt="Population cover" loading="lazy" decoding="async" width="640" height="400">
+                <img data-part="img" src="imgs/cover/population_cover.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" width="640" height="400">
               </div>
-              <h3>World Population</h3>
+              <h3 data-part="title">World Population</h3>
             </a>
-            <a href="flights.html" class="journalism-card">
+            <a href="flights.html" class="journalism-card" data-card data-part="link">
               <div class="journalism-img-wrap">
-                <img src="imgs/cover/flights_cover.webp" alt="Flights cover" loading="lazy" decoding="async" width="640" height="400">
+                <img data-part="img" src="imgs/cover/flights_cover.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" width="640" height="400">
               </div>
-              <h3>Flights</h3>
+              <h3 data-part="title">Flights</h3>
             </a>
           </div>
         </section>
@@ -2497,50 +2619,50 @@
         <!-- Lit Crit Section -->
         <section class="site-section">
           <h2 class="section-heading">Lit Crit</h2>
-          <div class="lit-crit-grid">
-            <a href="careless-people.html" class="lit-crit-card">
+          <div class="lit-crit-grid" data-pool="litcrit">
+            <a href="careless-people.html" class="lit-crit-card" data-card data-part="link">
               <div class="lit-crit-img-wrap">
-                <img src="imgs/cover/careless_people_cover.webp"
+                <img data-part="img" src="imgs/cover/careless_people_cover.webp"
                   alt="Cover of Careless People book by Sarah Wynn-Williams, featuring a shark fin." loading="lazy" decoding="async" width="600" height="382">
               </div>
               <div class="lit-crit-meta">
-                <span class="opinion-tag">Sarah Wynn-Williams</span>
+                <span class="opinion-tag" data-part="author">Sarah Wynn-Williams</span>
               </div>
-              <h3>Careless People</h3>
-              <p>A tell-all memoir exposes Facebook's feckless leadership and culture of reckless scale.</p>
+              <h3 data-part="title">Careless People</h3>
+              <p data-part="desc">A tell-all memoir exposes Facebook's feckless leadership and culture of reckless scale.</p>
             </a>
-            <a href="nexus.html" class="lit-crit-card">
+            <a href="nexus.html" class="lit-crit-card" data-card data-part="link">
               <div class="lit-crit-img-wrap">
-                <img src="imgs/cover/nexus_cover.webp"
+                <img data-part="img" src="imgs/cover/nexus_cover.webp"
                   alt="Nexus book cover depicting an open book across historical mediums." loading="lazy" decoding="async" width="800" height="450">
               </div>
               <div class="lit-crit-meta">
-                <span class="opinion-tag">Yuval Noah Harari</span>
+                <span class="opinion-tag" data-part="author">Yuval Noah Harari</span>
               </div>
-              <h3>Nexus</h3>
-              <p>A brief history of information networks and the existential crisis of unconstrained AI.</p>
+              <h3 data-part="title">Nexus</h3>
+              <p data-part="desc">A brief history of information networks and the existential crisis of unconstrained AI.</p>
             </a>
-            <a href="paved-paradise.html" class="lit-crit-card">
+            <a href="paved-paradise.html" class="lit-crit-card" data-card data-part="link">
               <div class="lit-crit-img-wrap">
-                <img src="imgs/cover/paved_paradise_cover.webp" alt="Paved Paradise book cover illustration."
+                <img data-part="img" src="imgs/cover/paved_paradise_cover.webp" alt="Paved Paradise book cover illustration."
                   loading="lazy" decoding="async" width="600" height="338">
               </div>
               <div class="lit-crit-meta">
-                <span class="opinion-tag">Henry Grabar</span>
+                <span class="opinion-tag" data-part="author">Henry Grabar</span>
               </div>
-              <h3>Paved Paradise</h3>
-              <p>How the relentless quest for parking shaped American cities and explains the modern world.</p>
+              <h3 data-part="title">Paved Paradise</h3>
+              <p data-part="desc">How the relentless quest for parking shaped American cities and explains the modern world.</p>
             </a>
-            <a href="demon.html" class="lit-crit-card">
+            <a href="demon.html" class="lit-crit-card" data-card data-part="link">
               <div class="lit-crit-img-wrap">
-                <img src="imgs/cover/demon_cover.webp" alt="Illustration of a red-haired boy standing in the coils of a red and white snake."
+                <img data-part="img" src="imgs/cover/demon_cover.webp" alt="Illustration of a red-haired boy standing in the coils of a red and white snake."
                   loading="lazy" decoding="async" width="600" height="745">
               </div>
               <div class="lit-crit-meta">
-                <span class="opinion-tag">Barbara Kingsolver</span>
+                <span class="opinion-tag" data-part="author">Barbara Kingsolver</span>
               </div>
-              <h3>Demon Copperhead</h3>
-              <p>A harrowing journey confronting poverty and the opioid epidemic in Appalachia.</p>
+              <h3 data-part="title">Demon Copperhead</h3>
+              <p data-part="desc">A harrowing journey confronting poverty and the opioid epidemic in Appalachia.</p>
             </a>
           </div>
         </section>
@@ -2548,49 +2670,49 @@
         <!-- Life & Arts Section -->
         <section class="site-section">
           <h2 class="section-heading">Life & Arts</h2>
-          <div class="life-arts-grid">
-            <div class="life-arts-feature">
-              <a href="drunk.html">
-                <img src="imgs/cover/drunk_cover.webp"
+          <div class="life-arts-grid" data-pool="culture">
+            <div class="life-arts-feature" data-card>
+              <a href="drunk.html" data-part="link">
+                <img data-part="img" src="imgs/cover/drunk_cover.webp"
                   alt="The Bacchanal of the Andrians painting by Titian depicting a festive feast with wine and celebration." loading="lazy" decoding="async" width="600" height="424">
                 <div class="life-arts-caption">
-                  <span style="font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.1em;">Lit
+                  <span data-part="kicker" style="font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.1em;">Lit
                     Crit</span>
-                  <h3 style="font-size:1.875rem; font-weight:700; margin-top:0.25rem;">A history of getting hammered
+                  <h3 data-part="title" style="font-size:1.875rem; font-weight:700; margin-top:0.25rem;">A history of getting hammered
                   </h3>
                 </div>
               </a>
             </div>
 
             <div class="life-arts-side">
-              <a href="simpsons.html" class="side-story">
-                <img src="imgs/cover/simpsons_cover.webp" alt="Simpsons" class="side-story-img" loading="lazy" decoding="async" width="712" height="640">
+              <a href="simpsons.html" class="side-story" data-card data-part="link">
+                <img data-part="img" src="imgs/cover/simpsons_cover.webp" alt="" aria-hidden="true" class="side-story-img" loading="lazy" decoding="async" width="712" height="640">
                 <div>
                   <div class="side-story-header">
-                    <h4>The Simpsons</h4>
-                    <span class="opinion-tag">TV</span>
+                    <h4 data-part="title">The Simpsons</h4>
+                    <span class="opinion-tag" data-part="kicker">TV</span>
                   </div>
-                  <p>Analysis of the longest-running scripted primetime TV show.</p>
+                  <p data-part="desc">Analysis of the longest-running scripted primetime TV show.</p>
                 </div>
               </a>
-              <a href="dating.html" class="side-story">
-                <img src="imgs/cover/dating_cover.webp" alt="Dating" class="side-story-img" loading="lazy" decoding="async" width="1200" height="875">
+              <a href="dating.html" class="side-story" data-card data-part="link">
+                <img data-part="img" src="imgs/cover/dating_cover.webp" alt="" aria-hidden="true" class="side-story-img" loading="lazy" decoding="async" width="1200" height="875">
                 <div>
                   <div class="side-story-header">
-                    <h4>Dating Advice</h4>
-                    <span class="opinion-tag">Culture</span>
+                    <h4 data-part="title">Dating Advice</h4>
+                    <span class="opinion-tag" data-part="kicker">Culture</span>
                   </div>
-                  <p>Advice for modern romance.</p>
+                  <p data-part="desc">Advice for modern romance.</p>
                 </div>
               </a>
-              <a href="crossword.html" class="side-story">
-                <img src="imgs/cover/crossword_cover.webp" alt="Crossword" class="side-story-img" loading="lazy" decoding="async" width="1200" height="814">
+              <a href="crossword.html" class="side-story" data-card data-part="link">
+                <img data-part="img" src="imgs/cover/crossword_cover.webp" alt="" aria-hidden="true" class="side-story-img" loading="lazy" decoding="async" width="1200" height="814">
                 <div>
                   <div class="side-story-header">
-                    <h4>Crossword Stats</h4>
-                    <span class="opinion-tag">Games</span>
+                    <h4 data-part="title">Crossword Stats</h4>
+                    <span class="opinion-tag" data-part="kicker">Games</span>
                   </div>
-                  <p>The history and evolution of the crossword puzzle.</p>
+                  <p data-part="desc">The history and evolution of the crossword puzzle.</p>
                 </div>
               </a>
             </div>
@@ -2598,37 +2720,37 @@
         </section>
 
         <!-- 3D Perspective Articles Section -->
-        <section class="articles">
-          <button class="article" onclick="window.location.href='inequality.html';">
+        <section class="articles" data-pool="code">
+          <a class="article" href="inequality.html" data-card data-part="link bg">
             <span class="overlay"></span>
-            <span class="wrap-cat"><span class="cat" data-hover="Data viz">Data viz</span></span>
-            <span class="title">4 Decades of Inequality</span>
-          </button>
-          <button class="article" onclick="window.location.href='feeling-wheel.html';">
+            <span class="wrap-cat"><span class="cat" data-part="kicker" data-hover="Data viz">Data viz</span></span>
+            <span class="title" data-part="title">4 Decades of Inequality</span>
+          </a>
+          <a class="article" href="feeling-wheel.html" data-card data-part="link bg">
             <span class="overlay"></span>
-            <span class="wrap-cat"><span class="cat" data-hover="Design">Design</span></span>
-            <span class="title">The Feeling Wheel</span>
-          </button>
-          <button class="article" onclick="window.location.href='congress.html';">
+            <span class="wrap-cat"><span class="cat" data-part="kicker" data-hover="Design">Design</span></span>
+            <span class="title" data-part="title">The Feeling Wheel</span>
+          </a>
+          <a class="article" href="congress.html" data-card data-part="link bg">
             <span class="overlay"></span>
-            <span class="wrap-cat"><span class="cat" data-hover="Data viz">Data viz</span></span>
-            <span class="title">How Democratic is Congress?</span>
-          </button>
-          <button class="article" onclick="window.location.href='domestic-extremism.html';">
+            <span class="wrap-cat"><span class="cat" data-part="kicker" data-hover="Data viz">Data viz</span></span>
+            <span class="title" data-part="title">How Democratic is Congress?</span>
+          </a>
+          <a class="article" href="domestic-extremism.html" data-card data-part="link bg">
             <span class="overlay"></span>
-            <span class="wrap-cat"><span class="cat" data-hover="Data Viz">Data Viz</span></span>
-            <span class="title">Domestic Extremism in America</span>
-          </button>
-          <button class="article" onclick="window.location.href='HTML.html';">
+            <span class="wrap-cat"><span class="cat" data-part="kicker" data-hover="Data Viz">Data Viz</span></span>
+            <span class="title" data-part="title">Domestic Extremism in America</span>
+          </a>
+          <a class="article" href="HTML.html" data-card data-part="link bg">
             <span class="overlay"></span>
-            <span class="wrap-cat"><span class="cat" data-hover="Code">Code</span></span>
-            <span class="title">Frontend Fundamentals</span>
-          </button>
-          <button class="article" onclick="window.location.href='penguins.html';">
+            <span class="wrap-cat"><span class="cat" data-part="kicker" data-hover="Code">Code</span></span>
+            <span class="title" data-part="title">Frontend Fundamentals</span>
+          </a>
+          <a class="article" href="penguins.html" data-card data-part="link bg">
             <span class="overlay"></span>
-            <span class="wrap-cat"><span class="cat" data-hover="Data viz">Data viz</span></span>
-            <span class="title">Palmer's Penguins</span>
-          </button>
+            <span class="wrap-cat"><span class="cat" data-part="kicker" data-hover="Data viz">Data viz</span></span>
+            <span class="title" data-part="title">Palmer's Penguins</span>
+          </a>
         </section>
 
         <!-- Metadata Section -->
@@ -2638,9 +2760,9 @@
               <div class="metadata-item">
                 <span class="metadata-label">Commit</span>
                 <span class="metadata-value">
-                  <a href="https://github.com/JustinChill/JustinChill.github.io/commit/main" target="_blank"
+                  <a href="https://github.com/JustinChill/JustinChill.github.io/commits/main" target="_blank"
                     rel="noopener" class="metadata-link" id="meta-commit">
-                    <code>025cd92</code>
+                    <code>main</code>
                     <svg class="external-icon" viewBox="0 0 24 24" width="12" height="12" fill="none"
                       stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
                       aria-hidden="true">
@@ -2778,6 +2900,7 @@
   </a>
 
   <script src="js/site.js" defer></script>
+  <script src="js/home-cards.js" defer></script>
   <script>
     // Responsive mobile header menu
     const menuButton = document.getElementById("menu-button");
@@ -2811,7 +2934,9 @@
         }
       });
       document.querySelectorAll('.tab-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.getAttribute('onclick').includes(sectionId));
+        const on = btn.getAttribute('aria-controls') === sectionId;
+        btn.classList.toggle('active', on);
+        btn.setAttribute('aria-selected', on);
       });
     }
 
@@ -2838,6 +2963,15 @@
         }
       });
     });
+
+    // Whole years since the first post, January 30, 2018
+    (function () {
+      const el = document.getElementById("years-running");
+      const start = new Date(2018, 0, 30), now = new Date();
+      let years = now.getFullYear() - start.getFullYear();
+      if (now < new Date(now.getFullYear(), 0, 30)) years--;
+      if (el) el.textContent = years + "\u00a0+";
+    })();
 
     // Dynamic Footer Metadata Updater
     (function initFooterMetadata() {

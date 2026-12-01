@@ -36,8 +36,8 @@
     property="og:image">
   <meta content="Modern home interior." property="og:image:alt">
 
-  <meta name="datePublished" content="2019-02-03">
-  <meta name="dateModified" content="2025-11-06">
+  <meta name="datePublished" content="2021-08-31">
+  <meta name="dateModified" content="2026-11-30">
 
   <!-- Twitter tags -->
   <meta name="twitter:card" content="summary_large_image">
@@ -50,8 +50,7 @@
   <link rel="preload" href="fonts/CamphorPro-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/CamphorPro-Heavy.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css" />
-  <link rel="icon" type="image/x-icon" href="imgs/jukebox_favicon.ico">
-  <link rel="shortcut icon" type="image/jpg" href="imgs/jukebox_favicon.ico" />
+  <link rel="icon" href="favicon.ico">
   <link type="text/plain" href="humans.txt" rel="author">
 
   <meta name="theme-color" content="#fac5cb">
@@ -220,19 +219,34 @@
     }
 
     .list ul {
-      display: flex;
-      flex-wrap: wrap;
+      columns: 2;
+      column-gap: 2rem;
       margin-top: 2rem;
     }
 
-    .list ul div {
-      width: 50%;
+    .list ul li {
+      break-inside: avoid;
     }
 
     .list ul li {
       list-style: none;
       color: #444;
       margin: 1rem 0;
+    }
+
+    /* the pale box would leave dark mode's light text unreadable */
+    html[data-theme="dark"] .list {
+      background: var(--surface-subtle);
+    }
+
+    html[data-theme="dark"] .list ul li {
+      color: var(--text-color);
+    }
+
+    .snapshot {
+      margin: var(--spacer-1) 0 var(--spacer-2);
+      padding-left: 1rem;
+      border-left: 3px solid var(--link-color);
     }
 
     .list ul li:before {
@@ -254,8 +268,8 @@
   "@type": "BlogPosting",
   "headline": "Jukebox Health | Justin Chill",
   "description": "Jukebox Health and Justin Hill",
-  "datePublished": "2019-02-03",
-  "dateModified": "2025-11-06",
+  "datePublished": "2021-08-31",
+  "dateModified": "2026-11-30",
   "author": {
     "@type": "Person",
     "name": "Justin Chill",
@@ -284,30 +298,30 @@
 
 <body>
   <a class="skip-link screen-reader-text" href="#content">Skip to content</a>
-  <nav class="nav" role="navigation">
+  <nav class="nav" aria-label="Main">
     <div class="nav__list">
       <a href="index.html" class="nav__item" aria-label="Homepage">Home</a>
       <a href="blog.html" class="nav__item" aria-label="Blog section">Blog</a>
       <a href="now.html" class="nav__item" aria-label="Now page">Now</a>
     
       <!-- Theme Toggle Button -->
-      <button id="theme-toggle" class="nav__item focus:outline-none flex items-center justify-center p-0.5" aria-label="Toggle theme" style="background: transparent; border: none; cursor: pointer;">
+      <button id="theme-toggle" class="nav__item focus:outline-none flex items-center justify-center p-0.5" aria-label="Toggle theme" aria-pressed="false" style="background: transparent; border: none; cursor: pointer;">
         <span id="theme-toggle-light-icon" class="hidden">
           <!-- Sun Icon -->
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m12.728 12.728l.707.707M12 8a4 4 0 100 8 4 4 0 000-8z"></path>
           </svg>
         </span>
         <span id="theme-toggle-dark-icon" class="hidden">
           <!-- Moon Icon -->
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
           </svg>
         </span>
       </button>
     </div>
     <div class="nav__list">
-      <a href="https://linkedin.com/in/justinrichardhill/" class="nav__item" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://linkedin.com/in/justinrichardhill/" class="nav__item" target="_blank" rel="noopener noreferrer">LinkedIn<span class="visually-hidden"> (opens in new tab)</span></a>
       <a href="#" class="nav__item js-email-link">Email</a>
     </div>
   </nav>
@@ -315,7 +329,6 @@
   <main role="main" id="content">
     <article>
       <div class="logo">
-        <?xml version="1.0" encoding="UTF-8" standalone="no"?>
         <!-- Created by Justin Hill on behalf of Jukebox Health -->
         <svg version="1.1" id="svg3047" width="338.66666" height="61.333332" viewBox="0 0 338.66666 61.333332"
           sodipodi:docname="jukebox-logo.svg" inkscape:version="1.1 (c4e8f9e, 2021-05-24)"
@@ -402,16 +415,21 @@
       </div>
       <header>
         <h1>Jukebox + Justin</h1>
-        <h2 class="subtitle caps"></h2>
-        <time date="2021-9-01">2021-8-31</time>
+        <time datetime="2021-08-31">August 31, 2021</time>
       </header>
 
+      <div class="snapshot" role="note">
+        <p><strong>Written at a moment.</strong> I wrote this in August 2021 for a job interview at Jukebox Health,
+          and it describes the company and my own job as they were then.</p>
+      </div>
+
       <p>According to 2019 U.S. Census population estimates, there are nearly 54 million Americans who are 65 years of
-        age or older, and by 2060, that number will surpass 98 million<a href="#census"
-          aria-describedby="footnote-label" id="footnotes-ref"></a>. In addition, the <strong><abbr
+        age or older<a href="#census" aria-describedby="footnote-label" id="footnotes-ref"></a>, and by 2060 the
+        Census Bureau projects about 95 million<a href="#projection" aria-describedby="footnote-label"
+          id="projection-ref"></a>. In addition, the <strong><abbr
             title="Centers for Disease Control and Prevention">CDC</abbr></strong> reports that older Americans
         experience 29 million falls a year, resulting in 7 million injuries – and finds that falls are the leading cause
-        of injury and death in older Americans.<a href="#falls" aria-describedby="footnote-label" id="falls-ref"></a>
+        of injury, and of death from injury, in older Americans.<a href="#falls" aria-describedby="footnote-label" id="falls-ref"></a>
       </p>
 
       <p>With so many people affected by mobility challenges in the U.S., many turn to modifying their homes as a way to
@@ -486,16 +504,12 @@
         <h3>Example home modifications:</h3>
 
         <ul>
-          <div>
-            <li>Zero-threshold doorways</li>
-            <li>Bright lighting by entries</li>
-            <li>Handrails on both sides of steps</li>
-          </div>
-          <div>
-            <li>Easy-glide drawers</li>
-            <li>Rocker-style light switches</li>
-            <li>Lever handle, anti-scald faucets on sink, bathtub, and shower</li>
-          </div>
+          <li>Zero-threshold doorways</li>
+          <li>Bright lighting by entries</li>
+          <li>Handrails on both sides of steps</li>
+          <li>Easy-glide drawers</li>
+          <li>Rocker-style light switches</li>
+          <li>Lever handle, anti-scald faucets on sink, bathtub, and shower</li>
         </ul>
       </div>
 
@@ -504,9 +518,7 @@
         find myself at the intersection of customer engagement and product teams. I enjoy turning customer feedback into
         actionable product features, initiating and delivering on company strategic objectives, and delivering positive
         customer experiences at scale.</p>
-      <p>If you're interested in learning more, check out <a download
-          href="https://github.com/JustinChill/JustinChill.github.io/raw/main/Justin%20Hill%20Resume%20%202021.pdf">my
-          résumé</a>. Or, if your name is Oren or Romanos, you can ask me at 1pm EST.</p>
+      <p>If you're interested in learning more and your name is Oren or Romanos, you can ask me at 1pm EST.</p>
 
       <h2>Additional resources</h2>
       <ul>
@@ -537,6 +549,9 @@
       <li id="census">2019 US census data from <a
           href="https://www.census.gov/newsroom/press-kits/2019/national-state-estimates.html">Census.gov</a> <a
           href="#footnotes-ref" aria-label="Back to content">↩</a></li>
+      <li id="projection">Jonathan Vespa, <a href="https://www.census.gov/library/stories/2018/03/graying-america.html">“The
+          Graying of America”</a>, US Census Bureau, from its 2017 National Population Projections. <a
+          href="#projection-ref" aria-label="Back to content">↩</a></li>
       <li id="falls"><a href="https://www.cdc.gov/mmwr/volumes/65/wr/mm6537a2.htm">Falls and Fall Injuries Among Adults
           Aged ≥65 Years</a> — United States, 2014. By Gwen Bergen, PhD, Mark R. Stevens, MA, MSPH, and Elizabeth R.
         Burns, MPH.<a href="#falls-ref" aria-label="Back to content">↩</a></li>
@@ -545,7 +560,7 @@
     <div>
       <p>Justin Chill &copy; 2026</p>
       <span><a href="https://github.com/JustinChill/JustinChill.github.io" target="_blank" rel="noopener noreferrer"><img src="imgs/github.svg"
-            alt="GitHub logo" class="icon" loading="lazy" decoding="async">Source code</a></span>
+            alt="" class="icon" width="16" height="16" loading="lazy" decoding="async">Source code<span class="visually-hidden"> (opens in new tab)</span></a></span>
     </div>
   </footer>
   <script src="js/site.js" defer></script>
