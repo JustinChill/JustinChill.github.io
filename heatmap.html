@@ -30,7 +30,10 @@
   <meta property="og:description"
     content="Create your own interactive market heatmap. Compare companies on market and execution strength, export high-quality quadrant charts, and customize your analysis.">
   <meta property="og:url" content="https://justinchill.com/heatmap.html">
-  <meta property="og:image" content="https://justinchill.com/imgs/heatmap_cover.png">
+  <meta property="og:image" content="https://justinchill.com/imgs/cover/heatmap_cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A quadrant chart titled Market Heatmap: coloured dots for companies placed by market strength and execution strength, in quadrants labelled Highflier, Leader, Challenger and Outperformer.">
 
   <!-- Twitter tags -->
   <meta name="twitter:card" content="summary_large_image">
@@ -39,8 +42,10 @@
   <meta name="twitter:title" content="Market Heatmap | Justin Chill">
   <meta name="twitter:description"
     content="Create your own interactive market heatmap. Compare companies on market and execution strength, export high-quality quadrant charts, and customize your analysis.">
-  <meta name="twitter:image" content="https://justinchill.com/imgs/heatmap_cover.png">
+  <meta name="twitter:image" content="https://justinchill.com/imgs/cover/heatmap_cover.webp">
 
+  <meta name="datePublished" content="2026-01-17">
+  <meta name="dateModified" content="2026-12-01">
   <link rel="canonical" href="https://justinchill.com/heatmap.html">
   <!-- styles -->
   <link rel="preload" href="fonts/CamphorPro-Regular.woff2" as="font" type="font/woff2" crossorigin>
@@ -121,7 +126,7 @@
 
         .chart-container {
             width: 100%;
-            height: 600px;
+            min-height: 300px;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -518,6 +523,59 @@
             transition: transform 0.2s;
         }
 
+        /* Dark theme: the cards were always white, and style.css turns chart text white in dark mode */
+        html[data-theme="dark"] .card {
+            background: var(--surface-subtle);
+            border-color: var(--rule-color);
+            box-shadow: none;
+        }
+
+        html[data-theme="dark"] .heatmap-figure svg text {
+            fill: #9ca3af !important;
+        }
+
+        /* the data and options cards, the buttons and the fields, in the dark theme */
+        html[data-theme="dark"] .btn-white,
+        html[data-theme="dark"] input[type="text"],
+        html[data-theme="dark"] input[type="number"],
+        html[data-theme="dark"] #autocomplete-list {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            border-color: var(--rule-color);
+        }
+
+        html[data-theme="dark"] .btn-white:hover {
+            background-color: var(--surface-subtle);
+        }
+
+        html[data-theme="dark"] .data-header {
+            border-bottom-color: var(--rule-color);
+        }
+
+        html[data-theme="dark"] .data-header h2,
+        html[data-theme="dark"] .company-details p.name {
+            color: var(--heading-color);
+        }
+
+        html[data-theme="dark"] .company-details p.stats {
+            color: var(--muted-color);
+        }
+
+        html[data-theme="dark"] .data-item {
+            background: transparent;
+            border-bottom-color: var(--rule-color);
+        }
+
+        html[data-theme="dark"] .data-item:hover {
+            background-color: var(--bg-color);
+        }
+
+        .sample-note {
+            margin: 0 auto var(--spacer-2);
+            color: var(--muted-color);
+            font-size: var(--type-scale--1);
+        }
+
         /* Quadrant labels styling */
         .quadrant-label {
             font-family: 'Inter', sans-serif;
@@ -533,10 +591,10 @@
 {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
-  "headline": "Market Heatmap | Justin Chill",
+  "headline": "Market Heatmap",
   "description": "Create your own interactive market heatmap. Compare companies on market and execution strength, export high-quality quadrant charts, and customize your analysis.",
   "datePublished": "2026-01-17",
-  "dateModified": "2026-11-26",
+  "dateModified": "2026-12-01",
   "author": {
     "@type": "Person",
     "name": "Justin Chill",
@@ -558,40 +616,40 @@
     ]
   },
   "mainEntityOfPage": "https://justinchill.com/heatmap.html",
-  "image": "https://justinchill.com/imgs/heatmap_cover.png"
+  "image": "https://justinchill.com/imgs/cover/heatmap_cover.webp"
 }
   </script>
 </head>
 
 <body>
   <a class="skip-link screen-reader-text" href="#content">Skip to content</a>
-    <nav class="nav" role="navigation">
-        <div class="nav__list">
-            <a href="index.html" class="nav__item" aria-label="Homepage">Home</a>
-            <a href="blog.html" class="nav__item" aria-label="Blog section">Blog</a>
-            <a href="now.html" class="nav__item" aria-label="Now page">Now</a>
-        
+    <nav class="nav" aria-label="Main">
+    <div class="nav__list">
+      <a href="index.html" class="nav__item" aria-label="Homepage">Home</a>
+      <a href="blog.html" class="nav__item" aria-label="Blog section">Blog</a>
+      <a href="now.html" class="nav__item" aria-label="Now page">Now</a>
+    
       <!-- Theme Toggle Button -->
-      <button id="theme-toggle" class="nav__item focus:outline-none flex items-center justify-center p-0.5" aria-label="Toggle theme" style="background: transparent; border: none; cursor: pointer;">
+      <button id="theme-toggle" class="nav__item focus:outline-none flex items-center justify-center p-0.5" aria-label="Toggle theme" aria-pressed="false" style="background: transparent; border: none; cursor: pointer;">
         <span id="theme-toggle-light-icon" class="hidden">
           <!-- Sun Icon -->
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m12.728 12.728l.707.707M12 8a4 4 0 100 8 4 4 0 000-8z"></path>
           </svg>
         </span>
         <span id="theme-toggle-dark-icon" class="hidden">
           <!-- Moon Icon -->
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
           </svg>
         </span>
       </button>
     </div>
-        <div class="nav__list">
-            <a href="https://linkedin.com/in/justinrichardhill/" class="nav__item" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            <a href="#" class="nav__item js-email-link">Email</a>
-        </div>
-    </nav>
+    <div class="nav__list">
+      <a href="https://linkedin.com/in/justinrichardhill/" class="nav__item" target="_blank" rel="noopener noreferrer">LinkedIn<span class="visually-hidden"> (opens in new tab)</span></a>
+      <a href="#" class="nav__item js-email-link">Email</a>
+    </div>
+  </nav>
 
     <main class="container" id="content">
         <article>
@@ -602,6 +660,9 @@
 
             <span class="header-tag mid-size"><img src="imgs/tag.svg" alt="" aria-hidden="true"></span>
             <h3 class="mid-size">Execution and market strength, by company</h3>
+            <!-- a div, so the article's drop cap doesn't land on this note -->
+            <div class="mid-size sample-note">The companies and scores shown are sample data. Add your own below, or import
+                a CSV.</div>
             <figure class="mid-size heatmap-figure">
 
                 <!-- Chart Column -->
@@ -847,6 +908,13 @@
                 performance.</p>
         </article>
     </main>
+  <footer>
+    <div>
+      <p>Justin Chill &copy; 2026</p>
+      <span><a href="https://github.com/JustinChill/JustinChill.github.io" target="_blank" rel="noopener noreferrer"><img src="imgs/github.svg"
+            alt="" class="icon" width="16" height="16" loading="lazy" decoding="async">Source code<span class="visually-hidden"> (opens in new tab)</span></a></span>
+    </div>
+  </footer>
 
     <script>
         // Chart Config State
@@ -915,56 +983,21 @@
         };
 
         // Helper: Get Logo URL Waterfall
-        const getBrandfetchUrl = (domain) => `https://corsproxy.io/?url=${encodeURIComponent(`https://asset.brandfetch.io/${domain}?types=icon&formats=png,svg`)}`;
         const getGoogleUrl = (domain) => `https://www.google.com/s2/favicons?domain=${domain}&sz=128`;
         const getInitialsUrl = (name) => `https://ui-avatars.com/api/?name=${encodeURIComponent(name)}&background=random&color=fff&rounded=true&bold=true`;
 
         // Helper: Logo Error Handler / Waterfall
+        // A logo that fails to load falls back, in order, to Google's favicon, DuckDuckGo's icon, then initials.
+        // (Clearbit's logo service has shut down, and Brandfetch needed a public proxy, so both are gone.)
         window.handleLogoError = function (img, domain, name) {
             const currentStep = img.dataset.step;
-
-            // Waterfall Sequence:
-            // 1. provided_logo (from API) -> Fail
-            // 2. brandfetch -> Fail
-            // 3. clearbit_logo -> Fail
-            // 4. google -> Fail
-            // 5. Company initials
-
-            if (currentStep === 'provided_logo') {
-                if (domain) {
-                    img.src = getBrandfetchUrl(domain);
-                    img.dataset.step = 'brandfetch';
-                } else {
-                    img.src = getInitialsUrl(name);
-                    img.dataset.step = 'initials';
-                }
-            } else if (currentStep === 'brandfetch') {
-                if (domain) {
-                    // Use Corsproxy for Clearbit too
-                    img.src = `https://corsproxy.io/?url=${encodeURIComponent(`https://logo.clearbit.com/${domain}`)}`;
-                    img.dataset.step = 'clearbit_logo';
-                } else {
-                    img.src = getInitialsUrl(name);
-                    img.dataset.step = 'initials';
-                }
-            } else if (currentStep === 'clearbit_logo') {
-                if (domain) {
-                    img.src = getGoogleUrl(domain);
-                    img.dataset.step = 'google';
-                } else {
-                    img.src = getInitialsUrl(name);
-                    img.dataset.step = 'initials';
-                }
-            } else if (currentStep === 'google') {
-                // Final hail mary: DuckDuckGo
-                if (domain) {
-                    img.src = `https://icons.duckduckgo.com/ip3/${domain}.ico`;
-                    img.dataset.step = 'ddg';
-                } else {
-                    img.src = getInitialsUrl(name);
-                    img.dataset.step = 'initials';
-                }
-            } else if (currentStep === 'ddg') {
+            if ((currentStep === 'provided_logo' || currentStep === 'override') && domain) {
+                img.src = getGoogleUrl(domain);
+                img.dataset.step = 'google';
+            } else if (currentStep === 'google' && domain) {
+                img.src = `https://icons.duckduckgo.com/ip3/${domain}.ico`;
+                img.dataset.step = 'ddg';
+            } else if (currentStep !== 'initials') {
                 img.src = getInitialsUrl(name);
                 img.dataset.step = 'initials';
             }
@@ -1004,8 +1037,8 @@
                     startStep = 'override'; // Special step that shouldn't error often, but if it does, handleLogoError will default to initials
                 } else if (!startSrc) {
                     if (company.domain) {
-                        startSrc = getBrandfetchUrl(company.domain);
-                        startStep = 'brandfetch';
+                        startSrc = getGoogleUrl(company.domain);
+                        startStep = 'google';
                     } else {
                         startSrc = getInitialsUrl(company.name);
                         startStep = 'initials';
@@ -1051,13 +1084,40 @@
             const xCenter = (chartConfig.xMin + chartConfig.xMax) / 2;
             const yCenter = (chartConfig.yMin + chartConfig.yMax) / 2;
 
+            const width = chartContainer.clientWidth;
+            const narrow = width < 560;
+            const height = narrow ? Math.round(width * 1.1) : 600;
+            const m = narrow ? { top: 56, right: 12, bottom: 44, left: 40 } : { top: 64, right: 40, bottom: 60, left: 80 }; // room for the top labels below the export button
+            const logo = narrow ? 20 : 32;
+            const labelSize = narrow ? 11 : 20;
+            const axisSize = narrow ? 11 : 14;
+
+            // Logos at the same spot (e.g. two companies with identical scores) are spread sideways, one logo-width
+            // apart; the tooltip still shows each company's exact scores
+            const pxX = (width - m.left - m.right) / (chartConfig.xMax - chartConfig.xMin);
+            const pxY = (height - m.top - m.bottom) / (chartConfig.yMax - chartConfig.yMin);
+            const placed = [];
+            const shown = companies.map(c => {
+                let x = c.market, k = 0;
+                const clash = () => placed.some(p => Math.abs(p.x - x) * pxX < logo * 0.9 && Math.abs(p.y - c.execution) * pxY < logo * 0.9);
+                while (clash() && k < 8) {
+                    k++;
+                    x = c.market + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * (logo * 0.95) / pxX;
+                }
+                // never past the frame
+                const pad = (logo / 2) / pxX;
+                x = Math.min(chartConfig.xMax - pad, Math.max(chartConfig.xMin + pad, x));
+                placed.push({ x, y: c.execution });
+                return { ...c, shownX: x };
+            });
+
             const plot = Plot.plot({
-                width: chartContainer.clientWidth,
-                height: 600,
-                marginTop: 40,
-                marginRight: 40,
-                marginBottom: 60,
-                marginLeft: 80,
+                width,
+                height,
+                marginTop: m.top,
+                marginRight: m.right,
+                marginBottom: m.bottom,
+                marginLeft: m.left,
                 ariaLabel: "Market Strength vs Execution Strength Heatmap",
                 ariaDescription: "A quadrant chart comparing companies based on their Market Strength (X-axis) and Execution Strength (Y-axis).",
                 // ... (rest of config)
@@ -1103,7 +1163,7 @@
                         y: chartConfig.yMin - (chartConfig.yMax - chartConfig.yMin) * 0.08,
                         text: "label",
                         fill: "#9ca3af",
-                        fontSize: 14,
+                        fontSize: axisSize,
                         fontWeight: "bold"
                     }),
                     Plot.text([{ label: chartConfig.yAxisLabel + " →" }], {
@@ -1111,29 +1171,37 @@
                         y: chartConfig.yCrosshair,
                         text: "label",
                         fill: "#9ca3af",
-                        fontSize: 14,
+                        fontSize: axisSize,
                         fontWeight: "bold",
                         rotate: -90
                     }),
 
-                    Plot.text([{ x: chartConfig.xMin + 0.2, y: chartConfig.yMax - 0.2, label: chartConfig.q2Label }], { x: "x", y: "y", text: "label", fill: "#9ca3af", fontSize: 20, fontWeight: "bold", textAnchor: "start", pointerEvents: "none" }),
-                    Plot.text([{ x: chartConfig.xMax - 0.2, y: chartConfig.yMax - 0.2, label: chartConfig.q1Label }], { x: "x", y: "y", text: "label", fill: "#9ca3af", fontSize: 20, fontWeight: "bold", textAnchor: "end", pointerEvents: "none" }),
-                    Plot.text([{ x: chartConfig.xMin + 0.2, y: chartConfig.yMin + 0.2, label: chartConfig.q3Label }], { x: "x", y: "y", text: "label", fill: "#9ca3af", fontSize: 20, fontWeight: "bold", textAnchor: "start", pointerEvents: "none" }),
-                    Plot.text([{ x: chartConfig.xMax - 0.2, y: chartConfig.yMin + 0.2, label: chartConfig.q4Label }], { x: "x", y: "y", text: "label", fill: "#9ca3af", fontSize: 20, fontWeight: "bold", textAnchor: "end", pointerEvents: "none" }),
+                    Plot.text([{ x: chartConfig.xMin, y: chartConfig.yMax, label: chartConfig.q2Label }], { x: "x", y: "y", text: "label", fill: "#9ca3af", fontSize: labelSize, fontWeight: "bold", textAnchor: "start", lineAnchor: "bottom", dx: 6, dy: -6, pointerEvents: "none" }),
+                    Plot.text([{ x: chartConfig.xMax, y: chartConfig.yMax, label: chartConfig.q1Label }], { x: "x", y: "y", text: "label", fill: "#9ca3af", fontSize: labelSize, fontWeight: "bold", textAnchor: "end", lineAnchor: "bottom", dx: -6, dy: -6, pointerEvents: "none" }),
+                    Plot.text([{ x: chartConfig.xMin, y: chartConfig.yMin, label: chartConfig.q3Label }], { x: "x", y: "y", text: "label", fill: "#9ca3af", fontSize: labelSize, fontWeight: "bold", textAnchor: "start", lineAnchor: "bottom", dx: 10, dy: -8, pointerEvents: "none" }),
+                    Plot.text([{ x: chartConfig.xMax, y: chartConfig.yMin, label: chartConfig.q4Label }], { x: "x", y: "y", text: "label", fill: "#9ca3af", fontSize: labelSize, fontWeight: "bold", textAnchor: "end", lineAnchor: "bottom", dx: -10, dy: -8, pointerEvents: "none" }),
 
                     // 5. Images (Google Favicons -> now robust)
-                    Plot.image(companies, {
-                        x: "market",
+                    // a white disc behind each logo, so dark logos stay visible on the dark theme's card
+                    Plot.dot(shown, {
+                        x: "shownX",
+                        y: "execution",
+                        r: logo / 2 + 4,
+                        fill: "white",
+                        stroke: "none"
+                    }),
+                    Plot.image(shown, {
+                        x: "shownX",
                         y: "execution",
                         src: d => d.logo || getGoogleUrl(d.domain),
-                        width: 32,
-                        height: 32,
+                        width: logo,
+                        height: logo,
                         title: "name"
                     }),
 
                     // 6. Tooltips
-                    Plot.tip(companies, Plot.pointer({
-                        x: "market",
+                    Plot.tip(shown, Plot.pointer({
+                        x: "shownX",
                         y: "execution",
                         title: d => `${d.name}\nMarket Strength: ${d.market}\nExecution Strength: ${d.execution}`,
                         fill: "white",
@@ -1269,27 +1337,16 @@
         let typingTimer;
         const autocompleteList = document.getElementById('autocomplete-list');
 
-        // Helper: Robust Company Fetch (with Proxy Fallback)
+        // Helper: company suggestions straight from Clearbit's autocomplete, which allows this site; no proxy
         async function fetchCompanyData(query) {
             const endpoint = `https://autocomplete.clearbit.com/v1/companies/suggest?query=${encodeURIComponent(query)}`;
-            // "corsproxy.io" often handles these requests better than allorigins
-            const proxyEndpoint = `https://corsproxy.io/?url=${encodeURIComponent(endpoint)}`;
-
             try {
-                // Try direct first
                 const response = await fetch(endpoint);
                 if (!response.ok) throw new Error('Network response was not ok');
                 return await response.json();
             } catch (err) {
-                // console.warn('Direct fetch blocked (CORS/Adblock), trying proxy...');
-                try {
-                    const response = await fetch(proxyEndpoint);
-                    if (!response.ok) throw new Error('Proxy network response was not ok');
-                    return await response.json();
-                } catch (proxyErr) {
-                    console.warn('Logo autocomplete unavailable (likely network blocked). Manual entry required.');
-                    return [];
-                }
+                console.warn('Logo autocomplete unavailable. Manual entry required.');
+                return [];
             }
         }
 
@@ -1365,35 +1422,22 @@
                 });
             };
 
-            // 1. Try provided URL (from Clearbit API) via Proxy
-            // Using corsproxy.io as Weserv is being blocked by upstream providers
+            // 1. The URL that came with the suggestion, as is
             if (providedUrl) {
                 const safeProvided = providedUrl.startsWith('http') ? providedUrl : `https://${providedUrl}`;
-                const proxyUrl = `https://corsproxy.io/?url=${encodeURIComponent(safeProvided)}`;
-                if (await check(proxyUrl)) return proxyUrl;
+                if (await check(safeProvided)) return safeProvided;
             }
 
             if (!domain) return null;
 
-            // 2. Try Brandfetch via Proxy
-            // Brandfetch often has high quality vector-like PNGs
-            const brandfetchUrl = `https://asset.brandfetch.io/${domain}?types=icon&formats=png,svg`;
-            const bfProxy = `https://corsproxy.io/?url=${encodeURIComponent(brandfetchUrl)}`;
-            if (await check(bfProxy)) return bfProxy;
-
-            // 3. Try Clearbit via Proxy
-            const clearbitUrl = `https://logo.clearbit.com/${domain}`;
-            const cbProxy = `https://corsproxy.io/?url=${encodeURIComponent(clearbitUrl)}`;
-            if (await check(cbProxy)) return cbProxy;
-
-            // 4. Fallback: Google Favicons (Very reliable, rarely blocked, good for small icons)
+            // 2. Fallback: Google Favicons (Very reliable, rarely blocked, good for small icons)
             // Requesting large size (128) to get best available quality
             const googleUrl = `https://www.google.com/s2/favicons?domain=${domain}&sz=128`;
             // Google usually returns a default globe icon on failure, so we accept it as better than nothing,
             // or we could check its dimensions. For now, let's try it as a last resort.
             if (await check(googleUrl)) return googleUrl;
 
-            // 5. Fallback: DuckDuckGo Icons (Alternative coverage)
+            // 3. Fallback: DuckDuckGo Icons (Alternative coverage)
             const ddgUrl = `https://icons.duckduckgo.com/ip3/${domain}.ico`;
             if (await check(ddgUrl)) return ddgUrl;
 
